@@ -33,7 +33,7 @@ export const story: { title: string; body: string }[] = [
 export const facts: { label: string; value: string }[] = [
   { label: "School", value: "Ateneo de Manila University, Philippines" },
   { label: "Program", value: "BS Management Engineering (honors program)" },
-  { label: "Grade average", value: "3.56 out of 4.00" },
+  { label: "Grade average", value: "3.61 out of 4.00" },
   { label: "Honors", value: "Director's List, 2x Dean's Lister" },
   { label: "Open to", value: "Remote roles in business systems, operations and automation" },
   { label: "Based in", value: "Manila, Philippines (UTC+8)" },
@@ -59,7 +59,7 @@ export const education: EducationItem[] = [
     school: "Ateneo de Manila University",
     program: "BS Management Engineering (honors program)",
     period: "2025 - Present",
-    highlight: "Grade average 3.56 out of 4.00 · Director's List · 2x Dean's Lister",
+    highlight: "Grade average 3.61 out of 4.00 · Director's List · 2x Dean's Lister",
   },
   {
     school: "Grace Christian College",
