@@ -25,12 +25,12 @@ export const eras: { year: string; label?: string; subtitle: string }[] = [
   },
   {
     "year": "2025",
-    "subtitle": "First year at Ateneo: hackathons, an online store for a student org, and freelance client work."
+    "subtitle": "First year of university: hackathons, an online store for a student org, and freelance client work."
   },
   {
     "year": "2024",
     "label": "Senior high school",
-    "subtitle": "Moved from bots to websites, and built software for the FIRST LEGO League team that won nationals."
+    "subtitle": "Moved from bots to websites, and built software for the FIRST LEGO League team that won the Philippine national championship."
   },
   {
     "year": "2023",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     "title": "HE Venue Explorer",
     "year": "2026",
     "category": "Tools",
-    "description": "Finds every free room in ADMU Higher Education at once by reading all 152 CFMO venue calendars, instead of checking them one by one. Prefills the CFMO reservation form so you can submit in seconds, before the day's capped slots run out minutes after the form opens.",
+    "description": "Finds every free room on Ateneo de Manila University's college campus at once by reading all 152 venue calendars kept by the facilities office, instead of checking them one by one. Prefills the room request form so you can submit in seconds, before the day's capped slots run out minutes after the form opens.",
     "github": "https://github.com/Koala3353/cldn-venue-explorer",
     "preview": "https://script.google.com/a/student.ateneo.edu/macros/s/AKfycbw_zN1l9PCFGz35TdrD-ClBp77L8Csi8Sd7rPUljYO7Z3L7uvLhKkhGQb2rvokNbfYB/exec#/",
     "featured": true
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     "title": "Celadon Website",
     "year": "2026",
     "category": "Web",
-    "description": "Celadon's first professional website, with an applicant portal, a project manager toolkit and a workshops library for members. Ateneo Celadon is the Filipino-Chinese student organization at Ateneo.",
+    "description": "Celadon's first professional website, with an applicant portal, a project manager toolkit and a workshops library for members. Ateneo Celadon is the Chinese-Filipino student organization of Ateneo de Manila University.",
     "github": "https://github.com/Koala3353/celadon-website",
     "preview": "https://ateneoceladon.com/",
     "featured": true
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     "title": "Celaville CTW",
     "year": "2026",
     "category": "Web",
-    "description": "A thank-you Wrapped for the core team behind Ateneo Celadon's Recruitment Week and Welcome Week, a companion to Celaville Wrapped.",
+    "description": "A thank-you Wrapped for the organizing team behind Ateneo Celadon's Recruitment Week and Welcome Week, a companion to Celaville Wrapped.",
     "github": "https://github.com/Koala3353/celaville-ctw",
     "preview": "https://ctw.ateneoceladon.com/"
   },
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     "title": "AISIS Enlistment Planner",
     "year": "2026",
     "category": "Tools",
-    "description": "Single-file web app for planning class enlistment at Ateneo. Paste your AISIS pre-enlistment page, block out personal time, and it ranks the schedule combinations that fit, scored by section priority, professor, and open slots.",
+    "description": "Single-file web app for planning class registration at Ateneo de Manila University. Paste your pre-registration page from AISIS, the university's enrollment system, block out personal time, and it ranks the schedule combinations that fit, scored by section priority, professor, and open slots.",
     "github": "https://github.com/Koala3353/enlistment-planner",
     "preview": "https://koala3353.github.io/enlistment-planner/"
   },
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     "title": "CEDA Request Desk",
     "year": "2026",
     "category": "AI",
-    "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DATA Wave 2026. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up."
+    "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DataWave 2026, a data competition run by the Bank of the Philippine Islands, where we finished in the top 5 of 200+ teams. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up."
   },
   {
     "slug": "kolmi",
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     "title": "Scht",
     "year": "2026",
     "category": "Tools",
-    "description": "Invite-only, local-first school and work planner. Current-term planning, IPS curriculum imports, and offline task persistence with owner-only operational metrics.",
+    "description": "Invite-only, local-first school and work planner. Current-term planning, imports of your degree's course plan, and offline task persistence with owner-only operational metrics.",
     "github": "https://github.com/Koala3353/scht",
     "preview": "https://scht-admu.vercel.app"
   },
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     "title": "Lutong Bahay Share",
     "year": "2026",
     "category": "Web",
-    "description": "School project, built as the demo for my STS 10 class presentation. Restaurants and bakeries post unsold food as discounted pickup bags near closing time. Phones in the room sync live through public Nostr relays, so it runs with no server of its own.",
+    "description": "Lutong bahay is Filipino for home-cooked food. A school project, built as the demo for a Science, Technology and Society class presentation. Restaurants and bakeries post unsold food as discounted pickup bags near closing time. Phones in the room sync live through public Nostr relays, so it runs with no server of its own.",
     "github": "https://github.com/Koala3353/lutong-bahay-share"
   },
   {
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     "title": "Bulok",
     "year": "2026",
     "category": "Tools",
-    "description": "An algorithmic ASCII art piece about the commodification of our food systems, written in Python. It was chosen as the top artwork of the class and displayed in an art exhibition.",
+    "description": "Bulok is Filipino for rotten. An algorithmic ASCII art piece about the commodification of our food systems, written in Python. It was chosen as the top artwork of the class and displayed in an art exhibition.",
     "github": "https://github.com/Koala3353/bulok"
   },
   {
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     "title": "Splurge",
     "year": "2026",
     "category": "Web",
-    "description": "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders through the phone's share sheet. Shares are worked out in whole centavos, so the parts always add up to the total. Everything stays on your device, with no account. I tested the receipt scanner on real receipt photos and raised the line items it recovers from 12.5% to about 57%.",
+    "description": "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders through the phone's share sheet. Shares are worked out in whole cents, so the parts always add up to the total. Everything stays on your device, with no account. I tested the receipt scanner on real receipt photos and raised the line items it recovers from 12.5% to about 57%.",
     "github": "https://github.com/Koala3353/splurge",
     "preview": "https://koala3353.github.io/splurge/"
   },
@@ -291,7 +291,7 @@ export const projects: Project[] = [
     "title": "POP Portal",
     "year": "2026",
     "category": "Web",
-    "description": "Automated payment verification system for Ateneo student organizations, cross-checking GCash, Maya, and BDO receipt screenshots against official transaction history.",
+    "description": "Automated payment verification system for Ateneo student organizations, cross-checking receipt screenshots from GCash, Maya and BDO (two Philippine e-wallets and a bank) against official transaction history.",
     "github": "https://github.com/Koala3353/pop-portal",
     "preview": "https://koala3353.github.io/pop-portal/"
   },
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     "title": "Celadon Rose Sale System",
     "year": "2025",
     "category": "Web",
-    "description": "Online store for Celadon's Rose Sale that replaced the old Google Forms ordering, with orders syncing live to Google Sheets. About 850 unique users used it.",
+    "description": "Online store for the annual Rose Sale of Ateneo Celadon, a student organization, that replaced the old Google Forms ordering, with orders syncing live to Google Sheets. About 850 unique users used it.",
     "github": "https://github.com/Koala3353/celadon-rose-sale",
     "preview": "https://koala3353.github.io/celadon-rose-sale/",
     "featured": true
@@ -344,7 +344,7 @@ export const projects: Project[] = [
     "title": "BlueHaven App",
     "year": "2025",
     "category": "AI",
-    "description": "Weather monitoring and marine life density tracking with Arduino sensors, Python/Tkinter GUI, and OpenAI integration. FLL 2025 submission.",
+    "description": "Weather monitoring and marine life density tracking with Arduino sensors, Python/Tkinter GUI, and OpenAI integration. FIRST LEGO League 2025 submission.",
     "github": "https://github.com/Koala3353/bluehaven-app"
   },
   {
@@ -369,7 +369,7 @@ export const projects: Project[] = [
     "title": "EJK Heatmap PH",
     "year": "2025",
     "category": "Web",
-    "description": "Interactive heatmap showcasing data from Duterte's Drug War killings (2016).",
+    "description": "Interactive heatmap of extrajudicial killings (EJK) in the Philippine drug war that began in 2016.",
     "github": "https://github.com/Koala3353/ejk-heatmap-ph",
     "preview": "https://koala3353.github.io/ejk-heatmap-ph/"
   },
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     "title": "FLL Website",
     "year": "2024",
     "category": "Web",
-    "description": "Platform for Spark Hobby Kit, providing tools and inspiration to spark creative projects. FLL 2024 submission.",
+    "description": "Platform for Spark Hobby Kit, providing tools and inspiration to spark creative projects. FIRST LEGO League 2024 submission.",
     "github": "https://github.com/Koala3353/FLL-website",
     "preview": "https://koala3353.github.io/FLL-website/"
   },
@@ -411,7 +411,7 @@ export const projects: Project[] = [
     "title": "SPARK Music App",
     "year": "2024",
     "category": "AI",
-    "description": "AI-powered chord detection engine helping users learn and practice chords accurately. FLL 2024 submission.",
+    "description": "AI-powered chord detection engine helping users learn and practice chords accurately. FIRST LEGO League 2024 submission.",
     "github": "https://github.com/Koala3353/SPARK-app"
   },
   {

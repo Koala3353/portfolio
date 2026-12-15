@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "Achievements",
   description:
-    "Case competition, robotics, hackathon, and academic results, from national semifinals to the FLL Open European Championship.",
+    "Case competition, robotics, hackathon, and academic results, from national semifinals to the FIRST LEGO League Open European Championship.",
 };
 
 function Meta({ a }: { a: Achievement }) {

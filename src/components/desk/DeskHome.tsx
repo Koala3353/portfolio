@@ -210,7 +210,7 @@ export default function DeskHome() {
         <h1 id="desk-title" className="desk-title">
           Keene Brigado
           <span className="desk-sub">
-            diagnoses how a business runs, then builds the fix. Open to tech, consulting, and FMCG internships.
+            fixes the systems businesses run on. Open to remote roles in business systems, operations and automation.
           </span>
         </h1>
       </div>

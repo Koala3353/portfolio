@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Keene Xander Brigado about internships, projects, or collaboration.",
+  description: "Get in touch with Keene Xander Brigado about roles, projects, or collaboration.",
 };
 
 const icons = { email: EnvelopeSimple, linkedin: LinkedinLogo, github: GithubLogo };

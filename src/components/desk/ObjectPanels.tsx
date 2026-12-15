@@ -35,7 +35,7 @@ function WhiteboardBody() {
           </li>
         ))}
       </ol>
-      <p className="wb-note">+ {leadershipCount} leadership roles in orgs at Ateneo</p>
+      <p className="wb-note">+ {leadershipCount} leadership roles in student organizations</p>
     </>
   );
 }
@@ -89,7 +89,7 @@ function PrinterBody({ reduceMotion }: { reduceMotion: boolean }) {
 function MatchaBody() {
   return (
     <>
-      <p className="mj-lede">Open to internships in tech, consulting, and FMCG.</p>
+      <p className="mj-lede">Open to remote roles in business systems, operations and automation.</p>
       <ul className="mj-paths">
         {paths.map((p) => (
           <li key={p.id}>

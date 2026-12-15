@@ -15,8 +15,8 @@ export default function Footer() {
         <div className="max-w-sm">
           <p className="font-semibold">{site.name}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Management Engineering at Ateneo de Manila, based in Manila. Open to internships in tech,
-            consulting, and FMCG.
+            Management Engineering at Ateneo de Manila University, based in Manila, Philippines. Open to remote
+            roles in business systems, operations and automation.
           </p>
           <div className="mt-5 flex gap-2">
             {socials.map(({ href, label, Icon }) => (

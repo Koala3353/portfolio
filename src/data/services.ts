@@ -1,10 +1,10 @@
 export const recruiterSummary =
-  "I'm a Management Engineering student at Ateneo who has built the systems a matcha supplier, a growth team, and several student organizations run on. I'm looking for an internship in tech, consulting, or FMCG operations.";
+  "I fix the systems businesses run on, usually the ones held together by spreadsheets. I'm looking for a remote role in business systems, operations or automation.";
 
 export const lookingFor = {
-  headline: "Open to internships in tech, consulting, and FMCG.",
-  workMode: "Hybrid or remote, based in Manila.",
-  areas: ["Software & business systems", "Consulting & strategy", "FMCG operations & supply chain"],
+  headline: "Open to remote roles in business systems, operations and automation.",
+  workMode: "Based in Manila, Philippines (UTC+8).",
+  areas: ["Business systems", "Operations", "Automation"],
 };
 
 export interface Service {
@@ -15,36 +15,36 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    title: "Software & business systems",
+    title: "Business systems",
     description:
-      "Internal tools and web apps that real teams use every day. At Ritual Matcha I unified 8+ Google Sheets into one Shopify-connected portal and I'm leading its move to Supabase and Cloudflare.",
+      "One database and web portal in place of scattered spreadsheets. At Ritual Matcha I proposed and led the move off 10+ Google Sheets, delivered in about 2 months with zero data lost.",
     highlights: [
-      "Google Apps Script, Python, SQL",
-      "React, Next.js, TypeScript",
-      "Supabase, Shopify, Cloudflare",
-      "n8n and AI-assisted development",
+      "SQL (Postgres) and Supabase",
+      "Google sign-in and role-based access",
+      "Shopify integration",
+      "Migrations checked record by record",
     ],
   },
   {
-    title: "Consulting & strategy",
+    title: "Operations",
     description:
-      "Diagnosing a problem, sizing it, and making the case for a fix. I built the financial model behind a joint venture GoRocky approved, and led teams to four case competition placements, including top 24 of 5,000+ teams at L'Oréal Brandstorm.",
+      "Inventory, purchasing and sales operations for a supplier serving 500+ cafés. I cut purchase-order turnaround from a week to same-day and receiving a delivery from 8 minutes to 1.",
     highlights: [
-      "Financial modeling",
-      "Market research",
-      "Process diagnosis and redesign",
-      "Stakeholder management",
+      "Inventory across 40+ SKUs and 3 locations",
+      "Purchase orders and receiving",
+      "Sales and restocking dashboards",
+      "Mapping a process before changing it",
     ],
   },
   {
-    title: "FMCG operations & supply chain",
+    title: "Automation",
     description:
-      "Inventory, procurement, and sales operations for a B2B matcha supplier serving 500+ cafés. I cut purchase-order turnaround from a week to same-day and gave the founders inventory data they could plan purchasing on.",
+      "Reports and outreach that used to be done by hand. At GoRocky I built an n8n pipeline sending 1,000+ messages a week, and for another client I cut a payroll report from one business day to under 20 minutes.",
     highlights: [
-      "Inventory and procurement systems",
-      "Demand-based purchasing",
-      "Sales operations dashboards",
-      "Process automation",
+      "Google Apps Script and Python",
+      "n8n workflows",
+      "Reporting and dashboards",
+      "AI coding agents, with everything reviewed and tested",
     ],
   },
 ];
@@ -63,14 +63,14 @@ export const reasons = [
   {
     title: "Other people depend on it",
     description:
-      "Systems in daily use at a growing supplier, 30+ international freelance clients since I was 13, and 9+ competition placements.",
+      "Systems in daily use at a growing supplier, 30+ clients across the US, UK and Singapore since I was 13, and 10 competition placements.",
   },
 ];
 
 /** Résumé-backed numbers, each with what changed and where. */
 export const quickFacts = [
-  { value: "Sheets → SQL", label: "Leading Ritual Matcha's move of its whole operations and client backend to Supabase, plus a new central web portal, with one intern" },
-  { value: "₱390K+", label: "Profit from the dev studio I founded at 13, across 30+ international clients" },
-  { value: "~850", label: "People who used the Rose Sale store I built for a student org" },
-  { value: "Top 24", label: "of 5,000+ teams at L'Oréal Brandstorm 2026, as team leader" },
+  { value: "10+ sheets → 1 database", label: "Ritual Matcha's records, moved in about 2 months with zero data lost" },
+  { value: "30+", label: "Clients in the US, UK and Singapore for the dev studio I founded at 13" },
+  { value: "~100 hrs", label: "Of manual reporting a year saved for a Ritual Matcha co-founder" },
+  { value: "Top 5", label: "of 200+ teams at BPI DataWave 2026, a data competition run by a major Philippine bank" },
 ];

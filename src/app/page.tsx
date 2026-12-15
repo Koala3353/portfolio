@@ -96,7 +96,7 @@ function ClassicHome() {
               Selected work
             </h2>
             <p className="mt-3 max-w-[58ch] leading-relaxed text-muted">
-              Booking a room at Ateneo meant checking 152 calendars, so I built one search. Also a lifting log
+              Booking a room at my university meant checking 152 calendars, so I built one search. Also a lifting log
               that works with no signal, two money apps I use myself, and a Mac app that puts weather and a pet on
               your desktop.
             </p>
@@ -287,7 +287,7 @@ function ClassicHome() {
             </figure>
           </Reveal>
           <Reveal delay={0.08} className="md:col-span-5">
-            <h3 className="text-sm font-medium text-subtle">Case competitions</h3>
+            <h3 className="text-sm font-medium text-subtle">Competitions</h3>
             <ul className="ruled-list mt-3">
               {topWins.map((w) => (
                 <li key={w.title} className="flex items-baseline justify-between gap-4 py-3">
@@ -344,7 +344,7 @@ function ClassicHome() {
       >
         <Reveal className="md:col-span-8">
           <h2 id="cta-title" className="max-w-[18ch] text-4xl leading-[1.05] md:text-6xl">
-            Hiring an intern for tech, consulting, or FMCG?
+            Hiring for business systems, operations or automation?
           </h2>
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">
             Email is the fastest way to reach me. If you&apos;d rather start with the résumé, it&apos;s one page.

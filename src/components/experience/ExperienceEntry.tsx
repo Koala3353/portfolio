@@ -17,6 +17,7 @@ export default function ExperienceEntry({ entry }: { entry: Entry }) {
           {entry.type && <span> · {entry.type}</span>}
           {entry.location && <span> · {entry.location}</span>}
         </p>
+        {entry.about && <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted">{entry.about}</p>}
         <ul className="mt-4 max-w-[65ch] list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-subtle">
           {head.map((b) => (
             <li key={b}>{b}</li>

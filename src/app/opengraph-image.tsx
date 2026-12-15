@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { MARK_SVG } from "@/components/brand/markSvg";
 
 export const dynamic = "force-static";
-export const alt = "Keene Brigado: diagnoses how a business runs, then builds the fix. Open to tech, consulting, and FMCG internships.";
+export const alt = "Keene Brigado: diagnoses how a business runs, then builds the fix. Open to remote roles in business systems, operations and automation.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 29, lineHeight: 1.35, color: "#d9d4e8" }}>
             <span>Diagnoses how a business runs, then builds the fix.</span>
-            <span>Open to tech, consulting, and FMCG internships.</span>
+            <span>Open to remote roles in business systems, operations and automation.</span>
           </div>
         </div>
       </div>

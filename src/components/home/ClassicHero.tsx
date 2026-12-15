@@ -35,8 +35,8 @@ export default function ClassicHero() {
             Keene Brigado builds the systems a business runs on
           </h1>
           <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-muted">
-            Management Engineering at Ateneo. Business Systems Consultant at Ritual Matcha, a B2B matcha supplier
-            serving 500+ cafés.
+            I fix the systems businesses run on, usually the ones held together by spreadsheets. Business Systems
+            Consultant at Ritual Matcha, which supplies matcha to 500+ cafés in the Philippines.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/contact" className="btn btn-primary">

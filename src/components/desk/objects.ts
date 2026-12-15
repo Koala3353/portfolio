@@ -126,7 +126,7 @@ export const deskObjects: DeskObject[] = [
 export const kobiIdleLines = [
   "Hi, I'm Kobi! This is Keene's desk. Click anything on it.",
   "Try the laptop. You can zoom right into the screen.",
-  "Keene's open to tech, consulting, and FMCG internships.",
+  "Keene's open to remote roles in business systems, operations and automation.",
   "The notebook has pages. You can flip them!",
   "Try the trophy shelf. I polish those every night.",
 ];

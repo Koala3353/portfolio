@@ -7,7 +7,7 @@ import { aboutIntro, education, facts, skillGroups, story } from "@/data/about";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Keene Xander Brigado, Management Engineering student at Ateneo de Manila University working across operations, strategy, and brand.",
+    "Keene Xander Brigado fixes the systems businesses run on. Business systems at Ritual Matcha and Management Engineering at Ateneo de Manila University, Philippines.",
 };
 
 export default function AboutPage() {

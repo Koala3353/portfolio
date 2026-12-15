@@ -8,62 +8,62 @@ export type EducationItem = {
 };
 
 export const aboutIntro =
-  "Management Engineering student at Ateneo de Manila University. I started a paid development studio at 13. These days I build and fix the operations systems behind a matcha supplier, a growth team, and several student organizations.";
+  "I fix the systems businesses run on, usually the ones held together by spreadsheets.";
 
 /** The About story in short titled blocks, so it scans instead of reading as one wall of text. */
 export const story: { title: string; body: string }[] = [
   {
-    title: "Work",
-    body: "I founded Klick n Code at 13 and built Discord bots and websites for 30+ international clients. At Ritual Matcha Co., a B2B matcha supplier, I turned 8+ scattered Google Sheets into one Shopify-connected portal behind seven-figure monthly sales, cut purchase-order turnaround from a week to same-day, and now lead the move to Supabase and Cloudflare. At GoRocky, I built the financial model for a joint venture projecting ₱1.7M in monthly EBITDA, and leadership approved it to launch.",
+    title: "How I started",
+    body: "I started at 13, building Discord bots and websites for clients in the US, UK and Singapore. None of them knew I was a kid, so they hired me on my pitch and portfolio alone. By the time I closed the studio in 2026, I'd worked with 30+ clients, several more than once. Along the way I also built a financial model and an n8n outreach pipeline at GoRocky, a German-founded men's health startup, and automated payroll and accounting reports for other businesses.",
   },
   {
-    title: "Student organizations",
-    body: "In student organizations I keep ending up rebuilding whatever the last team left behind. For Celadon's Rose Sale, I replaced the old Google Forms with an online store that about 850 people used, and built a delivery portal that raised delivery volume by 35%. For Celaball, I built a table reservation system for 70+ attendees. As an analyst in Celadon's research department, I write audit reports so the next team starts from a better system than I did.",
+    title: "Now",
+    body: "I run business systems at Ritual Matcha, which supplies matcha to 500+ cafés in the Philippines. I joined in March 2026 as a sales ops intern and fixed the Google Sheets the company ran on. Then I flagged that they'd start timing out within a year and proposed moving everything to one database. The founders put me in charge, with an intern to lead. Two months in, it handles 9-figure (PHP) Shopify sales and hundreds of transactions a day, and not one record was lost in the move.",
   },
   {
-    title: "Recruitment Week",
-    body: "I was Project Manager of Celadon's Recruitment Week, the first one run by project managers instead of the executive board. That meant recruiting a core team through open applications for the first time, and my primer drew more applicants than the organization's yearly projects. I led 44 people across 6 committees to 832 recruits, returning about 10x on project costs. We added a mobile-game tournament at twice the expected turnout, CelaWrapped (a Spotify Wrapped-style recap of each member's week), and a mahjong leaderboard with 350+ users and 1,000+ games in 4 days. Our creatives were voted the best design among all ADMU organizations.",
+    title: "School",
+    body: "I study Management Engineering at Ateneo de Manila University, an honors program in its business school open only to the top 10% of entrance exam takers. The program combines business management with decision science and data analytics. In practice, that means I learn how a team actually works before I build anything for it. I also use AI coding agents a lot, and I review and test everything they write.",
   },
   {
-    title: "How I lead",
-    body: "I want my team to leave knowing a tool or a way of working they didn't know before, so the fix outlasts my term. I also design for everyone a system touches: participants, the executive board, and my own core team. For the JADE Business Summit and LEADS 2627, that meant rebuilding the registration, tracking, and backend systems for 80+ and 100+ participants.",
+    title: "Outside work",
+    body: "I compete in hackathons and case competitions. This year I was a finalist at BPI DataWave, a data competition run by the Bank of the Philippine Islands (Top 5 of 200+ teams), and a L'Oréal Brandstorm national semifinalist in the Philippines (Top 24 of 5,000+ teams).",
   },
 ];
 
 export const facts: { label: string; value: string }[] = [
-  { label: "School", value: "Ateneo de Manila University" },
-  { label: "Program", value: "BS Management Engineering" },
-  { label: "QPI", value: "3.56" },
+  { label: "School", value: "Ateneo de Manila University, Philippines" },
+  { label: "Program", value: "BS Management Engineering (honors program)" },
+  { label: "Grade average", value: "3.56 out of 4.00" },
   { label: "Honors", value: "Director's List, 2x Dean's Lister" },
-  { label: "Open to", value: "Tech, consulting, FMCG" },
-  { label: "Work setup", value: "Hybrid or remote, Manila" },
+  { label: "Open to", value: "Remote roles in business systems, operations and automation" },
+  { label: "Based in", value: "Manila, Philippines (UTC+8)" },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Development",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS", "Python", "Java", "Google Apps Script", "SQL", "Supabase", "MongoDB", "Shopify", "Git", "Framer Motion", "Figma"],
+    items: ["SQL (Postgres)", "Google Apps Script", "Python", "React", "n8n", "Shopify", "Next.js", "TypeScript", "JavaScript", "Supabase", "Cloudflare", "HTML/CSS", "Tailwind CSS", "Java", "Swift", "MongoDB", "Git", "Figma"],
   },
   {
     title: "Operations and logic",
-    items: ["Market research", "Capacity modeling", "Process optimization", "Financial modeling", "Supply chain", "Data analytics"],
+    items: ["Process mapping", "Process optimization", "Inventory and purchasing", "Financial modeling", "Market research", "Data analytics"],
   },
   {
     title: "AI workflows",
-    items: ["Claude", "Claude Code", "Claude Cowork", "Gemini", "Agentic automation", "n8n", "OpenAI GPT-4 integration"],
+    items: ["Claude", "Claude Code", "Claude Cowork", "Gemini", "Agentic automation", "MCP tools", "OpenAI GPT-4 integration"],
   },
 ];
 
 export const education: EducationItem[] = [
   {
     school: "Ateneo de Manila University",
-    program: "BS Management Engineering",
+    program: "BS Management Engineering (honors program)",
     period: "2025 - Present",
-    highlight: "QPI 3.56 · Director's List · 2x Dean's Lister",
+    highlight: "Grade average 3.56 out of 4.00 · Director's List · 2x Dean's Lister",
   },
   {
     school: "Grace Christian College",
-    program: "Senior High School, STEM",
+    program: "Senior High School (grades 11 to 12), STEM",
     period: "2023 - 2025",
     highlight: "96.17% GPA, graduated top 4",
     details: [

@@ -19,11 +19,11 @@ export const heroStack = ["React", "Next.js", "TypeScript", "Python", "SQL", "Su
  */
 export const ledger = [
   { what: "Purchase-order turnaround", where: "Ritual Matcha Co.", before: "1 week", after: "same day" },
-  { what: "PO receiving and tracking stickers", where: "Ritual Matcha Co.", before: "8 min", after: "1 min" },
-  { what: "Monthly sales report", where: "Ritual Matcha Co.", before: "1+ day", after: "live" },
+  { what: "Receiving a delivery", where: "Ritual Matcha Co.", before: "8 min", after: "1 min" },
+  { what: "Where the company's records live", where: "Ritual Matcha Co.", before: "10+ sheets", after: "1 database" },
   { what: "Payroll data reporting", where: "Amada Corporation", before: "1 day", after: "< 20 min" },
-  { what: "Finding a free room", where: "Ateneo de Manila", before: "152 calendars", after: "1 search" },
-  { what: "LEADS camp applicants", where: "Ateneo MEA", before: "~85", after: "142, a record" },
+  { what: "Finding a free room", where: "Ateneo de Manila University", before: "152 calendars", after: "1 search" },
+  { what: "Leadership camp applicants", where: "Ateneo student organization", before: "~85", after: "142, a record" },
 ] as const;
 
 /** Derived from the newest work role in src/data/experience.ts. */
@@ -31,7 +31,8 @@ export const now = {
   role: latestRole.role,
   company: latestRole.org,
   period: formatRange(latestRole),
-  focus: latestRole.bullets[0],
+  focus:
+    "Moved the company off 10+ spreadsheets onto one central database and web portal in about 2 months, with zero data lost. It now handles hundreds of transactions a day.",
 };
 
 /**
@@ -58,7 +59,7 @@ export const caseStudies: { slug: string; blurb?: string; impact?: string; impac
   {
     slug: "splurge",
     blurb:
-      "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders from the share sheet. Shares are worked out in whole centavos, so the parts always add up.",
+      "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders from the share sheet. Shares are worked out in whole cents, so the parts always add up.",
     impact: "57%",
     impactLabel: "of receipt lines read by the scanner, up from 12.5%",
   },
@@ -81,38 +82,38 @@ export const alsoBuilt = ["celadon-website", "leads-applicant-portal", "celadon-
 export const paths = [
   {
     id: "tech",
-    title: "Tech",
-    kicker: "Software & business systems",
-    body: "Internal tools and web apps that teams use every day, from the first sketch to keeping them running.",
+    title: "Business systems",
+    kicker: "Databases, portals and internal tools",
+    body: "One trusted source of records in place of spreadsheets that disagree, built so each record is entered once.",
     proof: [
-      "Leading Ritual Matcha's move from Google Sheets to Supabase and Cloudflare",
-      "5 years of freelance builds for 30+ international clients",
+      "Moved Ritual Matcha off 10+ spreadsheets onto one database, with zero data lost",
+      "5 years of client builds for 30+ clients in the US, UK and Singapore",
     ],
     skillGroup: "Development",
-    work: ["he-venue-explorer", "budge", "splurge"],
+    work: ["rmc-platform", "he-venue-explorer", "leads-applicant-portal"],
   },
   {
     id: "consulting",
-    title: "Consulting",
-    kicker: "Consulting & strategy",
-    body: "Diagnose the problem, size it, and make the case for the fix with numbers people can check.",
+    title: "Operations",
+    kicker: "Inventory, purchasing and sales operations",
+    body: "The daily operations of a B2B matcha supplier serving 500+ cafés in the Philippines, mapped first and then rebuilt.",
     proof: [
-      "Built the financial model behind a joint venture GoRocky approved",
-      "Top 24 of 5,000+ teams at L'Oréal Brandstorm 2026, as team leader",
+      "Cut purchase-order turnaround from a week to same-day",
+      "Cut receiving a delivery from 8 minutes to 1",
     ],
     skillGroup: "Operations and logic",
-    work: ["kandama-market-entry-model"],
+    work: ["celadon-rose-sale-system", "kandama-market-entry-model"],
   },
   {
     id: "fmcg",
-    title: "FMCG",
-    kicker: "Operations & supply chain",
-    body: "Inventory, procurement, and sales operations for a B2B matcha supplier serving 500+ cafés.",
+    title: "Automation",
+    kicker: "Reports, outreach and repeat work",
+    body: "Manual reports and messages turned into scripts and workflows that run on their own.",
     proof: [
-      "Cut purchase-order turnaround from a week to same-day",
-      "Unified 8+ Google Sheets into one Shopify-connected portal",
+      "Automated 1,000+ outreach messages a week with n8n at GoRocky",
+      "Cut a payroll report from one business day to under 20 minutes",
     ],
-    skillGroup: "Operations and logic",
-    work: ["celadon-rose-sale-system", "apps-script-automations"],
+    skillGroup: "Development",
+    work: ["apps-script-automations", "excel-summarizer"],
   },
 ] as const;
