@@ -14,7 +14,7 @@ export const aboutIntro =
 export const story: { title: string; body: string }[] = [
   {
     title: "How I started",
-    body: "I started at 13, building Discord bots and websites for clients in the US, UK and Singapore. None of them knew I was a kid, so they hired me on my pitch and portfolio alone. By the time I closed the studio in 2026, I'd worked with 30+ clients, several more than once. Along the way I also built a financial model and an n8n outreach pipeline at GoRocky, a German-founded men's health startup, and automated payroll and accounting reports for other businesses.",
+    body: "I started at 13, building Discord bots and websites for clients in the US, UK and Singapore. They hired me on my pitch and portfolio alone. By the time I closed the studio in 2026, I'd worked with 30+ clients, several more than once. Along the way I also built a financial model and an n8n outreach pipeline at GoRocky, a German-founded men's health startup, and automated payroll and accounting reports for other businesses.",
   },
   {
     title: "Now",

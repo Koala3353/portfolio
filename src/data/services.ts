@@ -81,7 +81,7 @@ export const reasons = [
 /** Résumé-backed numbers, each with what changed and where. */
 export const quickFacts = [
   { kicker: "Ritual Matcha", value: "10+ → 1", label: "Google Sheets merged into one database in about two months, without losing a single record" },
-  { kicker: "My own studio", value: "30+", label: "Clients in the US, UK and Singapore, won and served on my own after I started freelancing at 13" },
+  { kicker: "My own studio", value: "30+", label: "Clients in the US, UK and Singapore, won and served on my own through the studio I ran for five years" },
   { kicker: "Student leadership", value: "44", label: "People I directed across 6 committees, beating the previous year's recruitment by 24%" },
   { kicker: "BPI DataWave 2026", value: "Top 5", label: "Out of 200+ teams in a data competition run by the Bank of the Philippine Islands, as team leader" },
 ];

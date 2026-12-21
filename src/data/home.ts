@@ -32,7 +32,7 @@ export const ledger: {
     where: "Klick n Code · my own studio, 2021 to 2026",
     side: "US · UK · Singapore",
     after: "30+ clients",
-    note: "Clients in the **US, UK and Singapore** hired me *without knowing my age*. I found, pitched, negotiated and delivered __every job myself__. Many of those clients came back, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit**.",
+    note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of those clients came back, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit**.",
   },
   {
     what: "Moved Ritual Matcha off spreadsheets and onto one database",
@@ -74,8 +74,8 @@ export const ledger: {
 /** "How I work" on the home page: the habits behind the numbers, each with proof from the résumé. */
 export const traits: { title: string; body: string }[] = [
   {
-    title: "I started young and learn fast",
-    body: "At 13 I was already selling to clients abroad who never knew my age, and I handled every pitch, negotiation and delivery myself. A few years later, I was working directly with GoRocky's German founders.",
+    title: "I learn fast",
+    body: "Running my own studio for five years meant learning to pitch, negotiate and deliver on my own, for clients in three countries. Since then I've worked directly with GoRocky's German founders, building a financial model and an automation pipeline for them.",
   },
   {
     title: "I go looking for what's broken",
@@ -94,7 +94,7 @@ export const traits: { title: string; body: string }[] = [
 /** "Work with me" on the home page, for client projects. Approved by Keene. */
 export const workWithMe = {
   title: "Need a system built for your business?",
-  body: "I started freelancing at 13, working for clients in the US, UK and Singapore who never knew my age. Along the way I learned to pitch, negotiate and deliver on my own, and the work grew to 30+ clients, many of them repeat, before I closed the studio in 2026. So if your team runs on spreadsheets that no longer agree, tell me about it.",
+  body: "For five years I ran my own dev studio, working with 30+ clients in the US, UK and Singapore, many of them repeat. I found, pitched and delivered every job myself before I closed it in 2026. So if your team runs on spreadsheets that no longer agree, tell me about it.",
   kinds: [
     "One database and web portal in place of a pile of spreadsheets",
     "Internal tools for orders, stock, bookings and applications",

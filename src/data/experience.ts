@@ -113,7 +113,7 @@ const entries: ExperienceEntry[] = [
     role: "Owner and Founder", org: "Klick n Code", category: "work",
     start: "2021-03", end: "2026-04",
     bullets: [
-      "Founded a dev studio at 13 and grew it to 30+ clients across the US, UK and Singapore, with repeat business, earning six-figure (PHP) profit on pitch and portfolio alone",
+      "Founded a dev studio and grew it to 30+ clients across the US, UK and Singapore, with repeat business, earning six-figure (PHP) profit on pitch and portfolio alone",
       "Shipped Discord bots and websites reaching 10K+ users, including a system for a company serving 700+ clients, delivering most projects within a week through a reusable framework that cut build time 40%",
       "Built data summary tools for several companies, so they no longer had to summarize their data by hand",
       "Managed every client relationship end to end, from scoping to delivery",

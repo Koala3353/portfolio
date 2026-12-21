@@ -106,7 +106,7 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      {/* Results: the pitch opens with what I have done, freelancing at 13 first */}
+      {/* Results: the pitch opens with what I have done, the studio first */}
       <section aria-labelledby="changed-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
           <p className="status-line">Results</p>

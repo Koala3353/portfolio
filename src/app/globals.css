@@ -243,9 +243,9 @@ html.lenis, html.lenis body { height: auto; }
 .hero-copy { min-width: 0; }
 .hero-name { font-size: clamp(3.4rem, 13vw, 8.5rem); line-height: 0.9; letter-spacing: -0.025em; }
 .hero-role {
-  margin-top: 0.6rem; font-family: var(--font-display); font-size: clamp(2.1rem, 6.4vw, 4.25rem); line-height: 1.05; color: var(--muted);
+  margin-top: 0.6rem; font-family: var(--font-display); font-size: clamp(1.75rem, 6.4vw, 4.25rem); line-height: 1.05; color: var(--muted);
 }
-.hero-role .em-serif, .hero-role .cycle { color: var(--fg); }
+.hero-role .em-serif, .hero-role .cycle, .hero-role .cycle-static { color: var(--fg); }
 .cycle { display: inline-grid; vertical-align: bottom; }
 .cycle-word {
   grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(0.25em); filter: blur(4px);

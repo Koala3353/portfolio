@@ -13,7 +13,8 @@ import HeroStage from "./HeroStage";
 import { site } from "@/lib/site";
 import { availability } from "@/data/services";
 
-const lanes = ["business systems", "operations", "automation"] as const;
+/** Each phrase carries its own verb, so none reads oddly ("I fix automation"). */
+const lanes = ["fix business systems", "run operations", "build automation"] as const;
 
 /**
  * The first screen: who Keene is and what he does, readable before any 3D code loads.
@@ -37,7 +38,7 @@ export default function HomeHero() {
               Keene Brigado
             </h1>
             <p className="hero-role rise" style={{ "--i": 1 } as React.CSSProperties}>
-              <span>I fix </span>
+              <span>I </span>
               <CyclingWord words={lanes} />
             </p>
             <p className="hero-intro rise" style={{ "--i": 2 } as React.CSSProperties}>
