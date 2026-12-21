@@ -98,7 +98,7 @@ export default function ContactForm() {
       {status === "success" ? (
         <div className="flex flex-col items-start gap-4 py-6">
           <CheckCircle size={32} className="text-accent" aria-hidden />
-          <h2 className="text-2xl font-semibold">Message sent</h2>
+          <h2 className="text-[clamp(2rem,3vw,2.5rem)] leading-[1.05]">Message <span className="em-serif">sent</span></h2>
           <p className="max-w-[50ch] leading-relaxed text-muted">
             Thanks for reaching out. I&apos;ll get back to you soon.
           </p>
@@ -108,7 +108,7 @@ export default function ContactForm() {
         </div>
       ) : (
         <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-          <h2 className="text-xl font-semibold">Send a message</h2>
+          <h2 className="text-[clamp(2rem,3vw,2.5rem)] leading-[1.05]">Send a message</h2>
 
           <Field id="name" label="Name" error={errors.name}>
             <input

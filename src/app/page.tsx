@@ -297,7 +297,7 @@ export default function HomePage() {
             <figure className="quote-block">
               <blockquote>&ldquo;{quote.excerpt}&rdquo;</blockquote>
               <figcaption className="mt-5 text-sm text-muted">
-                <span className="font-semibold text-fg">{quote.name}</span>, {quote.title}. {quote.relationship}.
+                <span className="font-medium text-fg">{quote.name}</span>, {quote.title}. {quote.relationship}.
               </figcaption>
               <Link
                 href="/testimonials"

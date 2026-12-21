@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import ScrollTitle from "@/components/motion/ScrollTitle";
+import ShotParallax from "@/components/motion/ShotParallax";
+import { basePath } from "@/lib/site";
 import {
   achievementGroups,
   achievementStats,
@@ -29,43 +33,57 @@ export default function AchievementsPage() {
 
   return (
     <>
-      <PageHeader seed={5}
+      <PageHeader
+        status="Competitions, hackathons and academics"
         title="Achievements"
         intro="A track record of competing at a high level, from national case competitions to international robotics championships."
       >
         <dl className="grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-4">
           {achievementStats.map((s) => (
-            <div key={s.label} className="border-t border-line pt-3">
-              <dt className="text-sm text-muted">{s.label}</dt>
-              <dd className="tabular mt-1 text-2xl font-semibold">{s.value}</dd>
+            <div key={s.label} className="flex flex-col-reverse border-t border-fg pt-4">
+              <dt className="mt-2 text-sm text-muted">{s.label}</dt>
+              <dd className="tabular font-display text-[clamp(2.5rem,5vw,4rem)] leading-none">{s.value}</dd>
             </div>
           ))}
         </dl>
       </PageHeader>
 
       <section aria-labelledby="highlights" className="container-page pb-20">
-        <h2 id="highlights" className="mb-6 text-2xl font-semibold md:text-3xl">
-          Highlights
-        </h2>
+        <div className="section-head">
+          <p className="status-line">The ones I&apos;d mention first</p>
+          <ScrollTitle id="highlights">
+            <span className="em-serif">Highlights</span>
+          </ScrollTitle>
+        </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
           {lead && (
-            <Reveal as="article" className="surface flex flex-col justify-between p-8 md:col-span-2 md:row-span-2 md:p-10">
-              <div>
-                <p className="text-sm font-medium text-accent">{lead.placement}</p>
-                <h3 className="mt-3 max-w-[20ch] text-3xl font-semibold leading-tight md:text-4xl">
+            <Reveal as="article" className="surface flex flex-col justify-between overflow-hidden md:col-span-2 md:row-span-2">
+              <ShotParallax className="relative aspect-[16/8] overflow-hidden border-b border-line">
+                <Image
+                  src={`${basePath}/competitions/bpi-datawave-team.webp`}
+                  alt="Keene and five teammates standing in front of the BPI DataWave backdrop"
+                  width={900}
+                  height={1200}
+                  sizes="(min-width: 768px) 66vw, 100vw"
+                  className="size-full object-cover object-[50%_30%]"
+                />
+              </ShotParallax>
+              <div className="p-8 md:p-10">
+                <p className="mark inline-block text-sm">{lead.placement}</p>
+                <h3 className="mt-4 max-w-[22ch] font-display text-[clamp(2rem,3.5vw,3rem)] leading-[1.05]">
                   {lead.title}
                 </h3>
                 <p className="mt-5 max-w-[55ch] leading-relaxed text-muted">{lead.description}</p>
-              </div>
-              <div className="mt-8">
-                <Meta a={lead} />
+                <div className="mt-8">
+                  <Meta a={lead} />
+                </div>
               </div>
             </Reveal>
           )}
           {rest.map((a, i) => (
             <Reveal key={a.title} as="article" delay={0.08 * (i + 1)} className="surface flex flex-col p-6">
               <p className="text-sm font-medium text-accent">{a.placement}</p>
-              <h3 className="mt-2 text-xl font-semibold leading-snug">{a.title}</h3>
+              <h3 className="mt-3 font-display text-[1.75rem] leading-[1.05]">{a.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{a.description}</p>
               <div className="mt-auto pt-5">
                 <Meta a={a} />
@@ -81,22 +99,23 @@ export default function AchievementsPage() {
           <section
             key={group.id}
             aria-labelledby={`group-${group.id}`}
-            className="container-page grid grid-cols-1 gap-6 border-t border-line py-14 md:grid-cols-[1fr_2fr] md:gap-12"
+            className="container-page grid grid-cols-1 gap-6 pb-20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12 md:pb-28"
           >
-            <Reveal>
-              <h2 id={`group-${group.id}`} className="text-2xl font-semibold">
+            <Reveal className="md:sticky md:top-28 md:self-start">
+              <p className="status-line">{items.length} more</p>
+              <h2 id={`group-${group.id}`} className="mt-3 text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
                 {group.title}
               </h2>
-              <p className="mt-2 max-w-[35ch] leading-relaxed text-muted">{group.subtitle}</p>
+              <p className="mt-3 max-w-[35ch] leading-relaxed text-muted">{group.subtitle}</p>
             </Reveal>
-            <ul className="grid grid-cols-1 gap-8">
+            <ul className="ruled">
               {items.map((a) => (
-                <Reveal as="li" key={a.title} className="grid grid-cols-1 gap-1 sm:grid-cols-[6rem_1fr] sm:gap-6">
+                <Reveal as="li" key={a.title} className="ruled-row grid grid-cols-1 gap-1 py-6 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6">
                   <time dateTime={a.dateTime} className="font-mono text-sm text-subtle sm:pt-1">
                     {a.date}
                   </time>
                   <div>
-                    <h3 className="text-lg font-semibold leading-snug">{a.title}</h3>
+                    <h3 className="font-display text-2xl leading-[1.1]">{a.title}</h3>
                     <p className="mt-1 text-sm text-fg">
                       <span className="font-medium">{a.placement}</span>
                       {(a.org || a.role || a.location) && (

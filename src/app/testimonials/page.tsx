@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 function Attribution({ t }: { t: Testimonial }) {
   return (
     <footer className="text-sm">
-      <p className="font-semibold text-fg">{t.name}</p>
+      <p className="font-medium text-fg">{t.name}</p>
       <p className="text-muted">
         {t.title} · {t.relationship}
       </p>
@@ -40,8 +40,7 @@ export default function TestimonialsPage() {
 
   return (
     <>
-      <PageHeader seed={6}
-        title="Testimonials"
+      <PageHeader status="In their words" title="Testimonials"
         intro="Recommendations from clients and supervisors who have seen the work firsthand."
       />
 
@@ -49,7 +48,7 @@ export default function TestimonialsPage() {
       <section aria-label={`Recommendation from ${first.name}`} className="container-page pb-16">
         <Reveal as="article" className="border-t border-line pt-10">
           <blockquote>
-            <p className="max-w-[30ch] text-3xl font-semibold leading-snug md:text-4xl">
+            <p className="max-w-[30ch] font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.15]">
               &ldquo;{first.excerpt}&rdquo;
             </p>
           </blockquote>
@@ -71,7 +70,7 @@ export default function TestimonialsPage() {
           </div>
           <div className="surface order-1 p-8 md:order-2 md:p-10">
             <blockquote>
-              <p className="text-xl font-medium leading-relaxed md:text-2xl">&ldquo;{second.excerpt}&rdquo;</p>
+              <p className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.3]">&ldquo;{second.excerpt}&rdquo;</p>
             </blockquote>
             <FullText t={second} />
           </div>
@@ -81,7 +80,7 @@ export default function TestimonialsPage() {
       <section aria-labelledby="more" className="container-page border-t border-line py-14">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 id="more" className="text-2xl font-semibold">
+            <h2 id="more" className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
               See more on LinkedIn
             </h2>
             <p className="mt-2 max-w-[50ch] leading-relaxed text-muted">

@@ -17,11 +17,11 @@ const icons = { email: EnvelopeSimple, linkedin: LinkedinLogo, github: GithubLog
 export default function ContactPage() {
   return (
     <>
-      <PageHeader seed={8} title="Get in touch" intro={contactIntro} />
+      <PageHeader status="Based in Manila, UTC+8, working remotely" title="Get in touch" intro={contactIntro} />
       <section aria-labelledby="channels-heading" className="container-page pb-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
           <Reveal>
-            <h2 id="channels-heading" className="text-xl font-semibold">
+            <h2 id="channels-heading" className="text-[clamp(2rem,3vw,2.5rem)] leading-[1.05]">
               Direct channels
             </h2>
             <ul className="mt-6 divide-y divide-line border-y border-line">

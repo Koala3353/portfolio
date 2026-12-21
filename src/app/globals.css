@@ -1165,3 +1165,9 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 /* Ruled lists (education, certifications, facts) */
 .ruled { border-top: 1px solid var(--fg); }
 .ruled-row { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+
+/* About: numbered story chapters and skill columns */
+.story-chapters { border-top: 1px solid var(--fg); }
+.story-chapter { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { grid-template-columns: 4rem minmax(0, 1fr); } }
+.story-chapter-num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); padding-top: 0.6rem; }
+.skill-col { padding: 1.75rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { padding: 2rem 2rem 2rem 0; border-bottom: 0; & + .skill-col { padding-left: 2rem; border-left: 1px solid var(--line); } } }
