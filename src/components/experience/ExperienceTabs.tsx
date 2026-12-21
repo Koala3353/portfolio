@@ -1,20 +1,40 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { categoryLabels, type ExperienceCategory, type ExperienceEntry as Entry } from "@/data/experience";
+import type { Achievement } from "@/data/achievements";
 import ExperienceEntry from "./ExperienceEntry";
+import WinEntry from "./WinEntry";
 
-type Filter = "all" | ExperienceCategory;
-const filters: Filter[] = ["all", "work", "leadership"];
-const label = (f: Filter) => (f === "all" ? "All" : categoryLabels[f]);
+type Filter = "all" | ExperienceCategory | "competitions";
+const filters: Filter[] = ["all", "work", "leadership", "competitions"];
+const label = (f: Filter) => (f === "all" ? "All" : f === "competitions" ? "Competitions" : categoryLabels[f]);
 
-export default function ExperienceTabs({ entries }: { entries: Entry[] }) {
+type Item =
+  | { kind: "role"; date: string; cat: Filter; entry: Entry }
+  | { kind: "win"; date: string; cat: Filter; a: Achievement };
+
+/** "2026" sorts after every month of 2026, so year-only results sit at the end of their year. */
+const sortKey = (d: string) => (d.length === 4 ? `${d}-00` : d.slice(0, 7));
+
+export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wins: Achievement[] }) {
   const [active, setActive] = useState<Filter>("all");
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const shown = active === "all" ? entries : entries.filter((e) => e.category === active);
-  const years = [...new Set(shown.map((e) => e.start.slice(0, 4)))];
+  const items: Item[] = [
+    ...entries.map((entry) => ({ kind: "role" as const, date: entry.start, cat: entry.category as Filter, entry })),
+    ...wins.map((a) => ({ kind: "win" as const, date: a.dateTime, cat: "competitions" as Filter, a })),
+  ].sort((x, y) => sortKey(y.date).localeCompare(sortKey(x.date)));
+  // /experience#competitions (or #work, #leadership) opens with that filter on
+  useEffect(() => {
+    const h = location.hash.slice(1) as Filter;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the URL once on load
+    if (filters.includes(h)) setActive(h);
+  }, []);
+  const countOf = (f: Filter) => (f === "all" ? items.length : items.filter((i) => i.cat === f).length);
+  const shown = active === "all" ? items : items.filter((i) => i.cat === active);
+  const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
   const reduce = useReducedMotion();
   const railRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: railRef, offset: ["start 60%", "end 60%"] });
@@ -37,7 +57,7 @@ export default function ExperienceTabs({ entries }: { entries: Entry[] }) {
       <div role="tablist" aria-label="Filter experience" className="flex flex-wrap gap-2">
         {filters.map((f, i) => {
           const selected = f === active;
-          const count = f === "all" ? entries.length : entries.filter((e) => e.category === f).length;
+          const count = countOf(f);
           return (
             <button
               key={f}
@@ -72,10 +92,14 @@ export default function ExperienceTabs({ entries }: { entries: Entry[] }) {
             </div>
             <div className="tl-entries">
               {shown
-                .filter((e) => e.start.startsWith(y))
-                .map((e) => (
-                  <ExperienceEntry key={`${e.org}-${e.role}-${e.start}`} entry={e} />
-                ))}
+                .filter((i) => i.date.startsWith(y))
+                .map((i) =>
+                  i.kind === "role" ? (
+                    <ExperienceEntry key={`${i.entry.org}-${i.entry.role}-${i.entry.start}`} entry={i.entry} />
+                  ) : (
+                    <WinEntry key={i.a.title} a={i.a} />
+                  )
+                )}
             </div>
           </section>
         ))}

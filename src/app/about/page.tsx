@@ -6,7 +6,11 @@ import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
 import { basePath } from "@/lib/site";
+import Link from "next/link";
 import { aboutIntro, education, facts, skillGroups, story } from "@/data/about";
+import { traits } from "@/data/home";
+import { certifications } from "@/data/experience";
+import { academicHonors } from "@/data/achievements";
 
 export const metadata: Metadata = {
   title: "About",
@@ -67,6 +71,24 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="habits-heading" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">The habits behind the work</p>
+          <ScrollTitle id="habits-heading">
+            How I <span className="em-serif">work</span>
+          </ScrollTitle>
+        </div>
+        <ol className="grid grid-cols-1 border-t border-fg md:grid-cols-2">
+          {traits.map((t, i) => (
+            <Reveal as="li" key={t.title} delay={(i % 2) * 0.06} className="habit">
+              <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">{t.title}</h3>
+              <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{t.body}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="skills-heading" className="container-page pb-24 md:pb-32">
         <div className="section-head">
           <p className="status-line">What I work with</p>
@@ -93,8 +115,10 @@ export default function AboutPage() {
 
       <section aria-labelledby="edu-heading" className="container-page pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">Where I study</p>
-          <ScrollTitle id="edu-heading">Education</ScrollTitle>
+          <p className="status-line">Where I study, and what I&apos;ve earned</p>
+          <ScrollTitle id="edu-heading">
+            Education and <span className="em-serif">certifications</span>
+          </ScrollTitle>
         </div>
         <ol className="ruled">
           {education.map((e) => (
@@ -119,6 +143,46 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </ol>
+
+        <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
+          <div>
+            <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">Admission honors</h3>
+            <ul className="ruled mt-6">
+              {academicHonors.map((h) => (
+                <Reveal as="li" key={h.title} className="ruled-row">
+                  <p className="font-mono text-sm text-subtle tabular">{h.date}</p>
+                  <p className="mt-2">
+                    <span className="mark text-sm">{h.placement}</span> <span className="ml-1 font-medium">{h.title}</span>
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{h.description}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">
+              Certifications <span className="font-mono text-sm text-subtle">{certifications.length}</span>
+            </h3>
+            <ul className="ruled mt-6">
+              {certifications.map((c) => (
+                <Reveal as="li" key={c.name} className="ruled-row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
+                  <span>
+                    <span className="block font-medium leading-snug">{c.name}</span>
+                    <span className="mt-1 block text-sm text-muted">{c.issuer}</span>
+                  </span>
+                  <span className="font-mono text-sm text-subtle tabular">{c.date}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-12 text-muted">
+          Roles, leadership and competition results are all on{" "}
+          <Link href="/experience" className="text-fg link-underline">
+            my experience timeline
+          </Link>
+          .
+        </p>
       </section>
 
       <PageCloser

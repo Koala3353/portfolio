@@ -282,10 +282,10 @@ export default function HomePage() {
               ))}
             </ul>
             <Link
-              href="/achievements"
+              href="/experience#competitions"
               className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium link-underline"
             >
-              All achievements <ArrowRight aria-hidden className="size-4" />
+              Every competition result <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
         </div>

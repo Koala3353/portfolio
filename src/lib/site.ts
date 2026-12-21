@@ -19,11 +19,10 @@ export const primaryNav = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
-  { href: "/achievements", label: "Achievements" },
+  { href: "/services", label: "For recruiters" },
 ] as const;
 
 export const secondaryNav = [
-  { href: "/services", label: "For recruiters" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/cv", label: "Résumé" },
   { href: "/contact", label: "Contact" },

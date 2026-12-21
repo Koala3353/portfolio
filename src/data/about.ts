@@ -26,7 +26,7 @@ export const story: { title: string; body: string }[] = [
   },
   {
     title: "Outside work",
-    body: "I compete in hackathons and case competitions. This year I was a finalist at BPI DataWave, a data competition run by the Bank of the Philippine Islands (Top 5 of 200+ teams), and a L'Oréal Brandstorm national semifinalist in the Philippines (Top 24 of 5,000+ teams).",
+    body: "Outside work and class, I compete in hackathons and case competitions, and I've led the team in every case competition I've entered. This year that meant a finalist spot at BPI DataWave, a data competition run by the Bank of the Philippine Islands (Top 5 of 200+ teams), and a national semifinal at L'Oréal Brandstorm in the Philippines (Top 24 of 5,000+ teams). Every result is on my experience timeline, next to the roles.",
   },
 ];
 

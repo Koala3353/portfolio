@@ -11,7 +11,6 @@ const priorities: Record<string, number> = {
   "/experience": 0.9,
   "/about": 0.8,
   "/cv": 0.8,
-  "/achievements": 0.7,
   "/services": 0.6,
   "/testimonials": 0.5,
   "/contact": 0.5,

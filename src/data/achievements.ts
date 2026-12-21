@@ -165,6 +165,10 @@ export const achievementGroups: AchievementGroup[] = [
   },
 ];
 
+/** Competition results (everything but academic honors), shown on the experience timeline. */
+export const competitionResults = achievementGroups.filter((g) => g.id !== "academic").flatMap((g) => g.items);
+export const academicHonors = achievementGroups.find((g) => g.id === "academic")?.items ?? [];
+
 export const featuredAchievements = achievementGroups
   .flatMap((g) => g.items)
   .filter((a) => a.featured);
