@@ -697,3 +697,13 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 .story-chapter { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { grid-template-columns: 4rem minmax(0, 1fr); } }
 .story-chapter-num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); padding-top: 0.6rem; }
 .skill-col { padding: 1.75rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { padding: 2rem 2rem 2rem 0; border-bottom: 0; & + .skill-col { padding-left: 2rem; border-left: 1px solid var(--line); } } }
+
+/* Recruiter page: the fact strip and the three offers */
+.fact-strip { display: grid; border-top: 1px solid var(--fg); @media (width >= 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (width >= 1100px) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fact { display: flex; flex-direction: column; padding: 1.75rem 0; border-bottom: 1px solid var(--line);
+  @media (width >= 640px) { padding: 2rem 1.5rem 2rem 0; &:nth-child(2n) { padding-left: 1.5rem; border-left: 1px solid var(--line); } }
+  @media (width >= 1100px) { border-bottom: 0; &:nth-child(n + 2) { padding-left: 1.5rem; border-left: 1px solid var(--line); } }
+}
+.offer { --tone: var(--lane-sage); position: relative; display: flex; flex-direction: column; padding: 2rem; border-radius: 1.25rem; background: var(--tone); border: 1px solid var(--line); overflow: hidden; }
+.offer[data-tone="slate"] { --tone: var(--lane-slate); }
+.offer[data-tone="clay"] { --tone: var(--lane-clay); }

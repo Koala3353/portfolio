@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
@@ -99,14 +99,17 @@ export default function ProjectsPage() {
             );
           })}
         </ol>
-        <p className="mt-10 text-muted">
-          Want the context behind these?{" "}
-          <Link href="/experience" className="text-fg link-underline">
-            See my experience
-          </Link>
-          .
-        </p>
       </section>
+
+      <PageCloser
+        id="projects-cta"
+        words={[{ t: "Got" }, { t: "a" }, { t: "process" }, { t: "that" }, { t: "still" }, { t: "runs" }, { t: "on" }, { t: "spreadsheets?", em: true }]}
+        body="Tell me what it is. Email is the fastest way to reach me, and my experience page has the context behind these projects."
+        links={[
+          { href: "/experience", label: "See my experience" },
+          { href: "/contact", label: "Start a project" },
+        ]}
+      />
     </>
   );
 }

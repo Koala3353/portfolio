@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
+import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
+import ScrollTitle from "@/components/motion/ScrollTitle";
+import BtnArrow from "@/components/ui/BtnArrow";
 import CopyEmailButton from "@/components/services/CopyEmailButton";
 import { site } from "@/lib/site";
 import { lookingFor, quickFacts, reasons, recruiterSummary, services } from "@/data/services";
@@ -10,121 +13,111 @@ import { lookingFor, quickFacts, reasons, recruiterSummary, services } from "@/d
 export const metadata: Metadata = {
   title: "For recruiters",
   description:
-    "A 30-second overview of Keene Brigado: roles sought, what he brings in full-stack development, operations, and AI workflows, plus résumé and contact.",
+    "A 30-second overview of Keene Brigado: roles sought, what he brings in business systems, operations and automation, plus résumé and contact.",
 };
 
-function Actions() {
-  return (
-    <div className="flex flex-wrap gap-3">
-      <a href={site.resume} download className="btn btn-primary">
-        <DownloadSimple aria-hidden />
-        Download résumé
-      </a>
-      <Link href="/contact" className="btn btn-secondary group">
-        Get in touch
-        <ArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-      </Link>
-      <CopyEmailButton email={site.email} />
-    </div>
-  );
-}
+const tones = ["sage", "slate", "clay"] as const;
 
 export default function ServicesPage() {
-  const [lead, ...others] = services;
-
   return (
     <>
       <PageHeader status="For recruiters, in 30 seconds" title="What I'd bring to your team" intro={recruiterSummary}>
-        <Actions />
+        <div className="flex flex-wrap gap-3">
+          <a href={site.resume} download className="btn btn-primary">
+            <DownloadSimple aria-hidden />
+            Download résumé
+            <BtnArrow />
+          </a>
+          <Link href="/contact" className="btn btn-secondary">
+            Get in touch
+          </Link>
+          <CopyEmailButton email={site.email} />
+        </div>
       </PageHeader>
 
-      {/* Looking for + quick facts: split */}
-      <section aria-labelledby="looking-for" className="container-page grid grid-cols-1 gap-10 border-t border-line py-14 md:grid-cols-2 md:gap-16">
-        <Reveal>
-          <h2 id="looking-for" className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
-            What I&apos;m looking for
-          </h2>
-          <p className="mt-3 max-w-[45ch] leading-relaxed text-muted">
-            {lookingFor.headline} {lookingFor.workMode}
-          </p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {lookingFor.areas.map((a) => (
-              <li key={a} className="rounded-full border border-line px-3 py-1.5 font-mono text-xs text-fg">
-                {a}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h2 className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">Quick facts</h2>
-          <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-6">
-            {quickFacts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse">
-                <dt className="mt-1 text-sm text-muted">{f.label}</dt>
-                <dd className="tabular font-display text-[clamp(2.25rem,3.5vw,3rem)] leading-none">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+      {/* Proof first: four numbers from the résumé */}
+      <section aria-labelledby="facts-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">The short version</p>
+          <ScrollTitle id="facts-title">
+            Four numbers from my <span className="em-serif">résumé</span>
+          </ScrollTitle>
+        </div>
+        <dl className="fact-strip">
+          {quickFacts.map((f, i) => (
+            <Reveal key={f.label} delay={i * 0.05} className="fact">
+              <dt className="order-2 mt-3 text-sm leading-relaxed text-muted">{f.label}</dt>
+              <dd className="order-1 tabular font-display text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[1.02]">{f.value}</dd>
+            </Reveal>
+          ))}
+        </dl>
       </section>
 
-      {/* What I bring: asymmetric, one large + two stacked */}
-      <section aria-labelledby="bring" className="container-page border-t border-line py-14">
-        <h2 id="bring" className="mb-8 text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
-          What I bring
-        </h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
-          <Reveal as="article" className="surface p-8 md:col-span-3 md:row-span-2 md:p-10">
-            <h3 className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">{lead.title}</h3>
-            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">{lead.description}</p>
-            <ul className="mt-6 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-              {lead.highlights.map((h) => (
-                <li key={h} className="border-t border-line pt-2 text-fg">
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          {others.map((s, i) => (
-            <Reveal key={s.title} as="article" delay={0.08 * (i + 1)} className="surface p-6 md:col-span-2">
-              <h3 className="font-display text-2xl leading-[1.1]">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
-              <p className="mt-4 font-mono text-xs leading-relaxed text-subtle">{s.highlights.join(" · ")}</p>
+      {/* The offer: three lanes */}
+      <section aria-labelledby="bring" className="container-page pb-24 md:pb-32">
+        <div className="section-head md:flex md:items-end md:justify-between md:gap-10">
+          <div>
+            <p className="status-line">{lookingFor.workMode}</p>
+            <ScrollTitle id="bring">
+              Three things I can <span className="em-serif">own</span>
+            </ScrollTitle>
+          </div>
+          <p className="mt-4 max-w-[40ch] text-muted md:mt-0">{lookingFor.headline}</p>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <Reveal key={s.title} as="article" delay={i * 0.06} className="offer" tone={tones[i]}>
+              <p className="font-mono text-xs text-muted">0{i + 1}</p>
+              <h3 className="mt-3 font-display text-[clamp(2rem,3vw,2.75rem)] leading-none">{s.title}</h3>
+              <p className="mt-4 leading-relaxed text-muted">{s.description}</p>
+              <ul className="mt-6 grid gap-2 border-t border-line pt-5 text-sm">
+                {s.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2.5">
+                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Why work with me: list */}
-      <section aria-labelledby="why" className="container-page grid grid-cols-1 gap-8 border-t border-line py-14 md:grid-cols-[1fr_2fr] md:gap-12">
-        <h2 id="why" className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
-          Why work with me
-        </h2>
-        <ul className="grid grid-cols-1 gap-8">
-          {reasons.map((r) => (
-            <Reveal as="li" key={r.title}>
-              <h3 className="font-display text-2xl leading-[1.1]">{r.title}</h3>
-              <p className="mt-1 max-w-[60ch] leading-relaxed text-muted">{r.description}</p>
-            </Reveal>
-          ))}
-        </ul>
+      {/* How I work */}
+      <section aria-labelledby="why" className="container-page pb-24 md:pb-32">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-16">
+          <div className="md:sticky md:top-28 md:self-start">
+            <p className="status-line">Why me</p>
+            <ScrollTitle id="why">
+              Why work <span className="em-serif">with</span>{" "}me
+            </ScrollTitle>
+            <Link href="/experience" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline">
+              See every role <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+          <ol className="ruled">
+            {reasons.map((r, i) => (
+              <Reveal as="li" key={r.title} className="ruled-row grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-8">
+                <span className="pt-2 font-mono text-sm text-subtle">0{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-[clamp(1.75rem,2.8vw,2.375rem)] leading-[1.05]">{r.title}</h3>
+                  <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-muted">{r.description}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section aria-labelledby="next" className="container-page border-t border-line py-14">
-        <Reveal>
-          <h2 id="next" className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
-            Let&apos;s talk
-          </h2>
-          <p className="mb-6 mt-2 max-w-[55ch] leading-relaxed text-muted">
-            Grab my résumé or reach out directly at{" "}
-            <a href={`mailto:${site.email}`} className="link-underline text-fg">
-              {site.email}
-            </a>
-            .
-          </p>
-          <Actions />
-        </Reveal>
-      </section>
+      <PageCloser
+        id="next"
+        words={[{ t: "Let's" }, { t: "talk.", em: true }]}
+        body="Email is the fastest way to reach me. The résumé is one page if you'd rather start there."
+        links={[
+          { href: site.resume, label: "Download résumé", download: true },
+          { href: "/projects", label: "See the projects" },
+        ]}
+      />
     </>
   );
 }

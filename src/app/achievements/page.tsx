@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
@@ -133,6 +134,16 @@ export default function AchievementsPage() {
           </section>
         );
       })}
+
+      <PageCloser
+        id="achievements-cta"
+        words={[{ t: "I" }, { t: "lead" }, { t: "the" }, { t: "team," }, { t: "then" }, { t: "build" }, { t: "the" }, { t: "thing.", em: true }]}
+        body="I led my team in every case competition on this page. Email is the fastest way to reach me."
+        links={[
+          { href: "/experience", label: "Leadership roles" },
+          { href: "/projects", label: "See the projects" },
+        ]}
+      />
     </>
   );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
+import LocalTime from "@/components/LocalTime";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/contact/ContactForm";
@@ -50,6 +52,31 @@ export default function ContactPage() {
                 );
               })}
             </ul>
+            <div className="mt-10 grid gap-6">
+              <div className="border-l-2 border-accent pl-5">
+                <p className="status-line">Right now</p>
+                <p className="mt-2 font-display text-3xl leading-tight">
+                  <LocalTime />
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  I work remotely, so time zones are fine. Say where you are and I&apos;ll fit around it.
+                </p>
+              </div>
+              <div className="border-l-2 border-line pl-5">
+                <p className="status-line">Hiring?</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  The résumé is one page, and the recruiter page has the 30-second version.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-x-6">
+                  <a href={site.resume} download className="inline-flex min-h-11 items-center text-sm font-medium link-underline">
+                    Download résumé
+                  </a>
+                  <Link href="/services" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium link-underline">
+                    For recruiters <ArrowUpRight aria-hidden className="size-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
             <ContactForm />

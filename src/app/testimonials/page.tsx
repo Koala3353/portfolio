@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
@@ -77,22 +78,27 @@ export default function TestimonialsPage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="more" className="container-page border-t border-line py-14">
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 id="more" className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
-              See more on LinkedIn
-            </h2>
-            <p className="mt-2 max-w-[50ch] leading-relaxed text-muted">
-              Read additional recommendations and endorsements on my LinkedIn profile.
-            </p>
-          </div>
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary group h-auto min-h-11 max-w-full self-start whitespace-normal py-2 text-left">
-            View LinkedIn recommendations
+      <section aria-labelledby="more" className="container-page pb-20">
+        <Reveal className="flex flex-col gap-4 border-y border-line py-8 md:flex-row md:items-center md:justify-between">
+          <p id="more" className="max-w-[50ch] leading-relaxed text-muted">
+            More recommendations and endorsements are on my LinkedIn profile.
+          </p>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary group self-start md:self-auto">
+            Read them on LinkedIn
             <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </a>
         </Reveal>
       </section>
+
+      <PageCloser
+        id="testimonials-cta"
+        words={[{ t: "Want" }, { t: "to" }, { t: "work" }, { t: "together?", em: true }]}
+        body="Email is the fastest way to reach me. The résumé is one page."
+        links={[
+          { href: "/cv", label: "Read the résumé" },
+          { href: "/projects", label: "See the projects" },
+        ]}
+      />
     </>
   );
 }

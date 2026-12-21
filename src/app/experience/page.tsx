@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
-import BtnArrow from "@/components/ui/BtnArrow";
 import ExperienceTabs from "@/components/experience/ExperienceTabs";
 import { certifications, educationEntries, experience } from "@/data/experience";
 
@@ -67,25 +66,15 @@ export default function ExperiencePage() {
         </div>
       </section>
 
-      <section aria-labelledby="exp-cta" className="container-page pb-28">
-        <div className="surface flex flex-col gap-6 p-8 md:flex-row md:items-end md:justify-between md:p-12">
-          <div>
-            <p className="status-line">Next</p>
-            <h2 id="exp-cta" className="mt-3 max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02]">
-              See the <span className="em-serif">work</span>{" "}behind these roles
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/projects" className="btn btn-primary">
-              View projects
-              <BtnArrow />
-            </Link>
-            <Link href="/contact" className="btn btn-secondary">
-              Get in touch
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageCloser
+        id="exp-cta"
+        words={[{ t: "Need" }, { t: "someone" }, { t: "who" }, { t: "fixes" }, { t: "the" }, { t: "system" }, { t: "they" }, { t: "inherit?", em: true }]}
+        body="Email is the fastest way to reach me. The projects page has the work behind these roles."
+        links={[
+          { href: "/projects", label: "See the projects" },
+          { href: "/cv", label: "Read the résumé" },
+        ]}
+      />
     </>
   );
 }

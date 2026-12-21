@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
-import BtnArrow from "@/components/ui/BtnArrow";
 import { basePath } from "@/lib/site";
 import { aboutIntro, education, facts, skillGroups, story } from "@/data/about";
 
@@ -122,26 +121,15 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="about-cta" className="container-page pb-28">
-        <div className="surface flex flex-col gap-6 p-8 md:flex-row md:items-end md:justify-between md:p-12">
-          <div>
-            <p className="status-line">Next</p>
-            <h2 id="about-cta" className="mt-3 text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02]">
-              Want to learn <span className="em-serif">more?</span>
-            </h2>
-            <p className="mt-3 max-w-[65ch] text-muted">See the work, or reach out directly.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/projects" className="btn btn-primary">
-              View projects
-              <BtnArrow />
-            </Link>
-            <Link href="/contact" className="btn btn-secondary">
-              Get in touch
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageCloser
+        id="about-cta"
+        words={[{ t: "Want" }, { t: "to" }, { t: "know" }, { t: "more?", em: true }]}
+        body="See the work, or reach out directly. Email is the fastest way to reach me."
+        links={[
+          { href: "/projects", label: "See the projects" },
+          { href: "/experience", label: "Every role" },
+        ]}
+      />
     </>
   );
 }
