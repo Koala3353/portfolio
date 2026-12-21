@@ -13,6 +13,13 @@ export interface Project {
   previewLabel?: string;
   /** Screenshot in public/projects, shown on cards. */
   image?: string;
+  /** What was broken before, in one plain sentence. */
+  problem?: string;
+  /** What I built to fix it, in one plain sentence. */
+  fix?: string;
+  /** One figure that shows it worked, with a few words of context. */
+  result?: string;
+  resultLabel?: string;
 }
 
 export const categories: ProjectCategory[] = ["Web", "AI", "Bots", "Tools"];
@@ -59,14 +66,22 @@ export const projects: Project[] = [
     "description": "Finds every free room on Ateneo de Manila University's college campus at once by reading all 152 venue calendars kept by the facilities office, instead of checking them one by one. Prefills the room request form so you can submit in seconds, before the day's capped slots run out minutes after the form opens.",
     "github": "https://github.com/Koala3353/cldn-venue-explorer",
     "preview": "https://script.google.com/a/student.ateneo.edu/macros/s/AKfycbw_zN1l9PCFGz35TdrD-ClBp77L8Csi8Sd7rPUljYO7Z3L7uvLhKkhGQb2rvokNbfYB/exec#/",
-    "featured": true
+    "featured": true,
+    "problem": "Booking a room on campus meant checking 152 venue calendars one by one, and the day's capped request slots ran out minutes after the form opened.",
+    "fix": "One page that reads all 152 calendars at once, shows every free room, and prefills the request form.",
+    "result": "152",
+    "resultLabel": "calendars in one search"
   },
   {
     "slug": "rmc-platform",
     "title": "RMC Platform",
     "year": "2026",
     "category": "Web",
-    "description": "Ritual Matcha Co.'s internal platform, which moves the company's operations off Google Sheets and Apps Script onto Postgres and a web app, one system at a time. Built with Astro on Cloudflare Workers and Supabase Postgres, with Google sign-in and row-level security. Private company code, so there is no public link."
+    "description": "Ritual Matcha Co.'s internal platform, which moves the company's operations off Google Sheets and Apps Script onto Postgres and a web app, one system at a time. Built with Astro on Cloudflare Workers and Supabase Postgres, with Google sign-in and row-level security. Private company code, so there is no public link.",
+    "problem": "Ritual Matcha ran on 10+ Google Sheets that disagreed with each other, held together by Apps Script.",
+    "fix": "A Postgres database and web app that the team moves onto one system at a time, with sign-in and row-level security.",
+    "result": "10+ → 1",
+    "resultLabel": "sheets into one database"
   },
   {
     "slug": "setstamp",
@@ -77,7 +92,11 @@ export const projects: Project[] = [
     "description": "A free lifting log that works with no signal. Sets save to the phone first and sync when you are back online. Weight and reps are prefilled from last time, and logging a set starts the rest timer. It has 1,383 exercises with search that handles typos, programs from templates, and progress with personal records and a body map of weekly sets per muscle. An installable web app built with React, Vite and Convex.",
     "github": "https://github.com/Koala3353/setstamp",
     "preview": "https://koala3353.github.io/setstamp/",
-    "featured": true
+    "featured": true,
+    "problem": "Lifting logs stop working in gyms with no signal.",
+    "fix": "A log that saves every set to the phone first and syncs when you are back online.",
+    "result": "1,383",
+    "resultLabel": "exercises, searchable offline"
   },
   {
     "slug": "tuft",
@@ -100,7 +119,9 @@ export const projects: Project[] = [
     "description": "Celadon's first professional website, with an applicant portal, a project manager toolkit and a workshops library for members. Ateneo Celadon is the Chinese-Filipino student organization of Ateneo de Manila University.",
     "github": "https://github.com/Koala3353/celadon-website",
     "preview": "https://ateneoceladon.com/",
-    "featured": true
+    "featured": true,
+    "problem": "Ateneo Celadon had no professional website, and applicants and members had nowhere central to go.",
+    "fix": "A website with an applicant portal, a project manager toolkit and a workshops library behind member sign-in."
   },
   {
     "slug": "leads-applicant-portal",
@@ -110,7 +131,11 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "The first custom applicant portal for LEADS, the Ateneo Management Engineering Association's 3-day offsite leadership camp. Replaced Google Forms with one Google Sheet and an Apps Script web app that takes applicants from application to payment proof, requirements, and room booking. I proposed it and led the 5-person team that built it. LEADS drew 142 applicants this year, a new record: the old high was 110, and last year had about 85.",
     "github": "https://github.com/Koala3353/leads-applicant-portal",
-    "preview": "https://koala3353.github.io/leads-applicant-portal/"
+    "preview": "https://koala3353.github.io/leads-applicant-portal/",
+    "problem": "Applying to the LEADS camp ran through Google Forms, with payment proof, requirements and room booking handled separately.",
+    "fix": "One Google Sheet and an Apps Script portal that takes each applicant from application to room booking. I proposed it and led the 5-person team.",
+    "result": "142",
+    "resultLabel": "applicants, a new record (last year: about 85)"
   },
   {
     "slug": "celadon-pm-toolkit",
@@ -119,7 +144,10 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Ateneo Celadon's Project Manager Toolkit for 2026 to 2027, moved from a Google Site to a searchable static site. Every page is a Markdown file, and it sits behind the same member sign-in as the main Celadon website.",
     "github": "https://github.com/Koala3353/celadon-pm-toolkit",
-    "preview": "https://pm.ateneoceladon.com/"
+    "preview": "https://pm.ateneoceladon.com/",
+    "image": "/projects/celadon-pm-toolkit.webp",
+    "problem": "The project manager toolkit lived in a Google Site that was hard to search and update.",
+    "fix": "A searchable static site where every page is a Markdown file, behind the same member sign-in as the main website."
   },
   {
     "slug": "celaville-wrapped",
@@ -128,7 +156,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "The first CelaWrapped: a Spotify Wrapped-style recap of each member's Recruitment Week activity, with fun facts about Ateneo Celadon's members and their backgrounds.",
     "github": "https://github.com/Koala3353/celaville-wrapped",
-    "preview": "https://wrapped.ateneoceladon.com/"
+    "preview": "https://wrapped.ateneoceladon.com/",
+    "image": "/projects/celaville-wrapped.webp"
   },
   {
     "slug": "celaville-ctw",
@@ -144,14 +173,23 @@ export const projects: Project[] = [
     "title": "Mahjong Leaderboard Portal",
     "year": "2026",
     "category": "Web",
-    "description": "Ateneo Celadon's first mahjong leaderboard portal, built for Recruitment Week, with 350+ users and 1,000+ games logged in 4 days."
+    "description": "Ateneo Celadon's first mahjong leaderboard portal, built for Recruitment Week, with 350+ users and 1,000+ games logged in 4 days.",
+    "image": "/projects/mahjong-leaderboard.webp",
+    "problem": "Recruitment Week's mahjong tables had no way to log games or rank players as they played.",
+    "fix": "A leaderboard portal players join by scanning their table's QR code, with live rankings.",
+    "result": "1,000+",
+    "resultLabel": "games logged by 350+ players in 4 days"
   },
   {
     "slug": "apps-script-automations",
     "title": "Google Apps Script Automations",
     "year": "2026",
     "category": "Tools",
-    "description": "6+ Google Apps Script projects for organizations and teams, including email blasts, live dashboards, and registration and tracking systems."
+    "description": "6+ Google Apps Script projects for organizations and teams, including email blasts, live dashboards, and registration and tracking systems.",
+    "problem": "Teams were sending email blasts, updating dashboards and tracking registrations by hand.",
+    "fix": "6+ Google Apps Script projects that do those jobs on their own.",
+    "result": "6+",
+    "resultLabel": "automations for organizations and teams"
   },
   {
     "slug": "kandama-market-entry-model",
@@ -162,7 +200,9 @@ export const projects: Project[] = [
     "description": "Interactive financial model for a proposed Melbourne market entry by Kandama Collective, with every figure computed live from tagged assumptions.",
     "github": "https://github.com/Koala3353/kandama-model",
     "preview": "https://koala3353.github.io/kandama-model/",
-    "featured": true
+    "featured": true,
+    "problem": "A proposed Melbourne market entry needed numbers people could question and change.",
+    "fix": "An interactive model where every figure is computed live from tagged assumptions."
   },
   {
     "slug": "for-you-delivery-model",
@@ -170,7 +210,11 @@ export const projects: Project[] = [
     "year": "2026",
     "category": "Tools",
     "description": "The model behind every number in our deck for the TikTok Shop SEA Regional Case Challenge 2026, on failed cash-on-delivery orders in the Philippines. Plain Python that sizes the problem by stage and segment, then runs 10,000 simulations for bear, realistic, and bull cases.",
-    "github": "https://github.com/Koala3353/for-you-delivery-model"
+    "github": "https://github.com/Koala3353/for-you-delivery-model",
+    "problem": "Failed cash-on-delivery orders cost Philippine sellers money, and our case deck needed numbers that held up.",
+    "fix": "A Python model that sizes the problem by stage and segment and runs 10,000 simulations for bear, realistic and bull cases.",
+    "result": "10,000",
+    "resultLabel": "simulations behind every number in the deck"
   },
   {
     "slug": "enlistment-planner",
@@ -179,14 +223,21 @@ export const projects: Project[] = [
     "category": "Tools",
     "description": "Single-file web app for planning class registration at Ateneo de Manila University. Paste your pre-registration page from AISIS, the university's enrollment system, block out personal time, and it ranks the schedule combinations that fit, scored by section priority, professor, and open slots.",
     "github": "https://github.com/Koala3353/enlistment-planner",
-    "preview": "https://koala3353.github.io/enlistment-planner/"
+    "preview": "https://koala3353.github.io/enlistment-planner/",
+    "image": "/projects/enlistment-planner.webp",
+    "problem": "Planning class registration meant trying schedule combinations by hand in AISIS, the university's enrollment system.",
+    "fix": "Paste the pre-registration page and it ranks every combination that fits around your personal time."
   },
   {
     "slug": "ceda-console",
     "title": "CEDA Request Desk",
     "year": "2026",
     "category": "AI",
-    "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DataWave 2026, a data competition run by the Bank of the Philippine Islands, where we finished in the top 5 of 200+ teams. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up."
+    "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DataWave 2026, a data competition run by the Bank of the Philippine Islands, where we finished in the top 5 of 200+ teams. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up.",
+    "problem": "Data and AI requests reach the right team only after rounds of back-and-forth about what is missing.",
+    "fix": "An intake desk that checks each request is complete and suggests a team, while a named reviewer makes the call.",
+    "result": "Top 5",
+    "resultLabel": "of 200+ teams at BPI DataWave 2026"
   },
   {
     "slug": "kolmi",
@@ -194,7 +245,8 @@ export const projects: Project[] = [
     "year": "2026",
     "category": "Web",
     "description": "NFC business cards for real estate professionals: one tap shares contact details, social links, and property listings, with no app needed. The same Next.js and Supabase app also runs a property-listing site for real estate companies, with an agent dashboard, inquiries, and Google Sheets sync.",
-    "preview": "https://kolmi.vercel.app"
+    "preview": "https://kolmi.vercel.app",
+    "image": "/projects/kolmi.webp"
   },
   {
     "slug": "scht",
@@ -203,7 +255,8 @@ export const projects: Project[] = [
     "category": "Tools",
     "description": "Invite-only, local-first school and work planner. Current-term planning, imports of your degree's course plan, and offline task persistence with owner-only operational metrics.",
     "github": "https://github.com/Koala3353/scht",
-    "preview": "https://scht-admu.vercel.app"
+    "preview": "https://scht-admu.vercel.app",
+    "image": "/projects/scht.webp"
   },
   {
     "slug": "tabiflow-japan",
@@ -237,7 +290,11 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders through the phone's share sheet. Shares are worked out in whole cents, so the parts always add up to the total. Everything stays on your device, with no account. I tested the receipt scanner on real receipt photos and raised the line items it recovers from 12.5% to about 57%.",
     "github": "https://github.com/Koala3353/splurge",
-    "preview": "https://koala3353.github.io/splurge/"
+    "preview": "https://koala3353.github.io/splurge/",
+    "problem": "After group dinners, one person pays and working out who owes what is slow and never adds up.",
+    "fix": "Scan the receipt, assign each line to whoever had it, and shares are worked out in whole cents.",
+    "result": "57%",
+    "resultLabel": "of receipt lines read, up from 12.5%"
   },
   {
     "slug": "kbrigado-links",
@@ -255,7 +312,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Weekly budgeting PWA, a differently themed sibling to Budge with the same no-clutter approach to tracking spend.",
     "github": "https://github.com/Koala3353/vaultie",
-    "preview": "https://koala3353.github.io/vaultie/"
+    "preview": "https://koala3353.github.io/vaultie/",
+    "image": "/projects/vaultie.webp"
   },
   {
     "slug": "budge",
@@ -266,7 +324,9 @@ export const projects: Project[] = [
     "description": "Weekly budgeting web app I use myself. Tracks income and expenses week by week, with no sign-up beyond an account key and no subscription. It works offline and merges changes when you are back online, and comes in six colour themes.",
     "github": "https://github.com/Koala3353/budge",
     "preview": "https://koala3353.github.io/budge/",
-    "featured": true
+    "featured": true,
+    "problem": "Budgeting apps wanted sign-ups and subscriptions for something simple.",
+    "fix": "A weekly budget tracker with no sign-up beyond an account key, that works offline."
   },
   {
     "slug": "poker-chips-tracker",
@@ -275,7 +335,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Real-time chip tracker for Texas Hold'em home games. Built for a phone held sideways, so the whole table fits on one screen with no scrolling.",
     "github": "https://github.com/Koala3353/poker-chips-tracker",
-    "preview": "https://poker-chips-tracker.vercel.app"
+    "preview": "https://poker-chips-tracker.vercel.app",
+    "image": "/projects/poker-chips-tracker.webp"
   },
   {
     "slug": "proof-of-purchase-api",
@@ -284,7 +345,9 @@ export const projects: Project[] = [
     "category": "AI",
     "description": "Upload a receipt image and get back the transaction number, amount, time, and confidence score as structured JSON.",
     "github": "https://github.com/Koala3353/pop-api",
-    "preview": "https://pop-api-mocha.vercel.app/docs"
+    "preview": "https://pop-api-mocha.vercel.app/docs",
+    "problem": "Receipt screenshots are images, so nothing downstream could read the amount or transaction number.",
+    "fix": "An API that reads a receipt image and returns the transaction number, amount, time and a confidence score."
   },
   {
     "slug": "pop-portal",
@@ -293,7 +356,10 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Automated payment verification system for Ateneo student organizations, cross-checking receipt screenshots from GCash, Maya and BDO (two Philippine e-wallets and a bank) against official transaction history.",
     "github": "https://github.com/Koala3353/pop-portal",
-    "preview": "https://koala3353.github.io/pop-portal/"
+    "preview": "https://koala3353.github.io/pop-portal/",
+    "image": "/projects/pop-portal.webp",
+    "problem": "Student org treasurers checked GCash, Maya and BDO receipt screenshots against their transaction history by hand.",
+    "fix": "A portal that cross-checks the screenshots against the official transaction history automatically."
   },
   {
     "slug": "celadon-rose-sale-system",
@@ -304,7 +370,11 @@ export const projects: Project[] = [
     "description": "Online store for the annual Rose Sale of Ateneo Celadon, a student organization, that replaced the old Google Forms ordering, with orders syncing live to Google Sheets. About 850 unique users used it.",
     "github": "https://github.com/Koala3353/celadon-rose-sale",
     "preview": "https://koala3353.github.io/celadon-rose-sale/",
-    "featured": true
+    "featured": true,
+    "problem": "The annual Rose Sale took orders through Google Forms.",
+    "fix": "An online store with orders syncing live to the Google Sheet the team already used.",
+    "result": "~850",
+    "resultLabel": "people ordered through it"
   },
   {
     "slug": "ripe-fx",
@@ -312,8 +382,7 @@ export const projects: Project[] = [
     "year": "2025",
     "category": "Web",
     "description": "Embeddable React widget that shows stablecoin-to-fiat rates and fees next to what a bank would charge. Built solo in 24 hours and won 2 bounties at Ship or Be Shipped 2025.",
-    "github": "https://github.com/Koala3353/Ripe-FX-Transparency-Widget",
-    "featured": true
+    "github": "https://github.com/Koala3353/Ripe-FX-Transparency-Widget"
   },
   {
     "slug": "mediguard-ai",
@@ -337,7 +406,9 @@ export const projects: Project[] = [
     "year": "2025",
     "category": "Tools",
     "description": "Batch Excel processing tool that generates summary files with weekly/date columns and totals from multiple input files.",
-    "github": "https://github.com/Koala3353/excel-summarizer"
+    "github": "https://github.com/Koala3353/excel-summarizer",
+    "problem": "Weekly summaries meant copying totals out of many Excel files by hand.",
+    "fix": "A batch tool that reads all the files and writes one summary with weekly columns and totals."
   },
   {
     "slug": "bluehaven-app",
@@ -345,7 +416,8 @@ export const projects: Project[] = [
     "year": "2025",
     "category": "AI",
     "description": "Weather monitoring and marine life density tracking with Arduino sensors, Python/Tkinter GUI, and OpenAI integration. FIRST LEGO League 2025 submission.",
-    "github": "https://github.com/Koala3353/bluehaven-app"
+    "github": "https://github.com/Koala3353/bluehaven-app",
+    "image": "/projects/bluehaven-app.webp"
   },
   {
     "slug": "chess-game",
@@ -353,7 +425,8 @@ export const projects: Project[] = [
     "year": "2025",
     "category": "Tools",
     "description": "Chess game implemented with Python and tkinter GUI, using the python-chess library for game logic.",
-    "github": "https://github.com/Koala3353/chess-tkinter"
+    "github": "https://github.com/Koala3353/chess-tkinter",
+    "image": "/projects/chess-game.webp"
   },
   {
     "slug": "ateneo-eats",
@@ -362,7 +435,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Modern web app helping students find, filter, and order food from every canteen and stall on the Ateneo campus.",
     "github": "https://github.com/Koala3353/ateneo-eats",
-    "preview": "https://koala3353.github.io/ateneo-eats/"
+    "preview": "https://koala3353.github.io/ateneo-eats/",
+    "image": "/projects/ateneo-eats.webp"
   },
   {
     "slug": "ejk-heatmap-ph",
@@ -404,7 +478,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Platform for Spark Hobby Kit, providing tools and inspiration to spark creative projects. FIRST LEGO League 2024 submission.",
     "github": "https://github.com/Koala3353/FLL-website",
-    "preview": "https://koala3353.github.io/FLL-website/"
+    "preview": "https://koala3353.github.io/FLL-website/",
+    "image": "/projects/fll-website.webp"
   },
   {
     "slug": "spark-music-app",
@@ -412,7 +487,8 @@ export const projects: Project[] = [
     "year": "2024",
     "category": "AI",
     "description": "AI-powered chord detection engine helping users learn and practice chords accurately. FIRST LEGO League 2024 submission.",
-    "github": "https://github.com/Koala3353/SPARK-app"
+    "github": "https://github.com/Koala3353/SPARK-app",
+    "image": "/projects/spark-music-app.webp"
   },
   {
     "slug": "bakery-website",
@@ -441,7 +517,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Business website/shop showcasing services, projects, and statistics for freelance development business.",
     "github": "https://github.com/Koala3353/klickncode",
-    "preview": "https://koala3353.github.io/klickncode/"
+    "preview": "https://koala3353.github.io/klickncode/",
+    "image": "/projects/klick-n-code.webp"
   },
   {
     "slug": "dashboard-template",
@@ -450,7 +527,8 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Reusable dashboard template designed for Discord bots needing an online dashboard interface.",
     "github": "https://github.com/Koala3353/dashboard-template",
-    "preview": "https://koala3353.github.io/dashboard-template/"
+    "preview": "https://koala3353.github.io/dashboard-template/",
+    "image": "/projects/dashboard-template.webp"
   },
   {
     "slug": "3v3-rank-discord-bot",
@@ -458,7 +536,8 @@ export const projects: Project[] = [
     "year": "2023",
     "category": "Bots",
     "description": "Paid bot facilitating 3v3 ranked matches with a queue system where up to six users can join or leave.",
-    "github": "https://github.com/Koala3353/Xero_Competitive"
+    "github": "https://github.com/Koala3353/Xero_Competitive",
+    "image": "/projects/3v3-rank-discord-bot.webp"
   },
   {
     "slug": "trf-discord-bot",

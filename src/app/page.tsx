@@ -13,6 +13,7 @@ import WordBand from "@/components/motion/WordBand";
 import LaneTabs from "@/components/home/LaneTabs";
 import Traits from "@/components/home/Traits";
 import OnStage from "@/components/home/OnStage";
+import ProblemFix from "@/components/projects/ProblemFix";
 import ProjectPeek from "@/components/projects/ProjectPeek";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import BtnArrow from "@/components/ui/BtnArrow";
@@ -136,9 +137,9 @@ export default function HomePage() {
               Selected work
             </ScrollTitle>
             <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">
-              Booking a room at my university meant checking 152 calendars, so I built one search. Also a lifting log
-              that works with no signal, two money apps I use myself, and a Mac app that puts weather and a pet on
-              your desktop.
+              Each of these started with something that wasn&apos;t working: 152 room calendars checked one by one, a
+              camp run on separate forms, game nights with no scoreboard, and a sale taken through Google Forms. I
+              spotted the problem and built the fix.
             </p>
           </div>
           <Link
@@ -160,7 +161,11 @@ export default function HomePage() {
                   {lead.project.year} · {lead.project.category}
                 </p>
                 <h3 className="mt-2 font-display text-4xl leading-none">{lead.project.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{lead.blurb ?? lead.project.description}</p>
+                {lead.project.problem ? (
+                  <ProblemFix project={lead.project} showResult={false} className="mt-5" />
+                ) : (
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{lead.blurb ?? lead.project.description}</p>
+                )}
                 {lead.impact && (
                   <p className="mt-6 flex items-baseline gap-3 border-t border-line pt-5">
                     <span className="mark tabular font-mono text-3xl">{lead.impact}</span>
@@ -186,7 +191,11 @@ export default function HomePage() {
                     {c.project.year} · {c.project.category}
                   </p>
                   <h3 className="mt-2 font-display text-3xl leading-none">{c.project.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{c.blurb ?? c.project.description}</p>
+                  {c.project.problem ? (
+                    <ProblemFix project={c.project} size="sm" showResult={false} className="mt-4" />
+                  ) : (
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{c.blurb ?? c.project.description}</p>
+                  )}
                   {c.impact && (
                     <p className="mt-4 flex items-baseline gap-2">
                       <span className="tabular font-mono text-xl">{c.impact}</span>

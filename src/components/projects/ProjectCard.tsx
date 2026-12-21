@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import CategoryGlyph from "@/components/art/CategoryGlyph";
 import type { Project } from "@/data/projects";
+import ProblemFix from "@/components/projects/ProblemFix";
 import { basePath } from "@/lib/site";
 
 export default function ProjectCard({ project: p }: { project: Project }) {
@@ -29,7 +30,11 @@ export default function ProjectCard({ project: p }: { project: Project }) {
         />
       </div>
       <h3 className="mt-3 font-display text-[1.75rem] leading-[1.05]">{p.title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
+      {p.problem ? (
+        <ProblemFix project={p} size="sm" className="mt-4 flex-1 content-start" />
+      ) : (
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
+      )}
       <div className="mt-5 flex flex-wrap gap-x-5 border-t border-line pt-2 text-sm">
         {!p.github && !p.preview && <span className="py-3 text-subtle">Private, no public link</span>}
         {p.github && (

@@ -118,38 +118,14 @@ export const now = {
  */
 export const caseStudies: { slug: string; blurb?: string; impact?: string; impactLabel?: string }[] = [
   { slug: "he-venue-explorer", impact: "152", impactLabel: "venue calendars in one search" },
-  {
-    slug: "setstamp",
-    blurb:
-      "A free lifting log that works with no signal. Sets save to the phone first and sync when you are back online. Weight and reps are prefilled from last time, and logging a set starts the rest timer. Built with React, Vite and Convex.",
-    impact: "1,383",
-    impactLabel: "exercises, searchable with no signal",
-  },
-  {
-    slug: "budge",
-    blurb:
-      "Weekly budgeting web app I use myself. Type an amount, tap a category and save, and it tracks income and spending week by week. It works offline and merges changes when you are back online. No sign-up beyond an account key, and no subscription.",
-    impact: "6",
-    impactLabel: "colour themes, and it works offline",
-  },
-  {
-    slug: "splurge",
-    blurb:
-      "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders from the share sheet. Shares are worked out in whole cents, so the parts always add up.",
-    impact: "57%",
-    impactLabel: "of receipt lines read by the scanner, up from 12.5%",
-  },
-  {
-    slug: "tuft",
-    blurb:
-      "A small menu bar app for macOS, written in Swift, that puts weather, scene wallpapers and a pet on your desktop. Snow piles up on your windows and the Dock. Pets can be picked up and thrown, and one can close social media tabs while you focus.",
-    impact: "8",
-    impactLabel: "pets, and six kinds of weather from snow to fireflies",
-  },
+  { slug: "leads-applicant-portal", impact: "142", impactLabel: "applicants, a new record" },
+  { slug: "mahjong-leaderboard", impact: "1,000+", impactLabel: "games logged in 4 days" },
+  { slug: "celadon-rose-sale-system", impact: "~850", impactLabel: "people ordered through it" },
+  { slug: "splurge", impact: "57%", impactLabel: "of receipt lines read, up from 12.5%" },
 ];
 
 /** Smaller builds listed under the case studies, by slug. */
-export const alsoBuilt = ["celadon-website", "leads-applicant-portal", "celadon-rose-sale-system", "kandama-market-entry-model", "ripe-fx"];
+export const alsoBuilt = ["setstamp", "budge", "tuft", "pop-portal", "kandama-market-entry-model", "celadon-website"];
 
 /**
  * The three paths Keene is open to, each with proof from the résumé.

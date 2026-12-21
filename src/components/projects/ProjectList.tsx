@@ -46,7 +46,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
         onMouseMove={fine ? track : undefined}
         onMouseLeave={() => setHovered(null)}
       >
-        {projects.map((p) => (
+        {projects.map((p, i) => (
           <li
             key={p.slug}
             id={p.slug}
@@ -55,7 +55,9 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
             onClick={() => setHovered(null)}
           >
             <ProjectPeek project={p} className="proj-row group">
-                <span className="proj-row-year">{p.year}</span>
+                <span className="proj-rail" data-first={i === 0 || projects[i - 1].year !== p.year ? "" : undefined}>
+                  <span className="proj-rail-year">{p.year}</span>
+                </span>
                 <span className="proj-row-main">
                   <span className="proj-row-title">{p.title}</span>
                   <span className="proj-row-desc">{p.description}</span>

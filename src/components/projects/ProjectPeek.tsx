@@ -6,6 +6,7 @@ import { ArrowUpRight, GithubLogo, LockSimple, X } from "@phosphor-icons/react/d
 import type { Project } from "@/data/projects";
 import { basePath } from "@/lib/site";
 import BtnArrow from "@/components/ui/BtnArrow";
+import ProblemFix from "@/components/projects/ProblemFix";
 
 /**
  * A project name that opens a small window first, with the screenshot and description, instead of
@@ -69,7 +70,8 @@ export default function ProjectPeek({
               <h2 id={`${p.slug}-peek-title`} className="mt-2 text-4xl leading-none md:text-5xl">
                 {p.title}
               </h2>
-              <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
+              <ProblemFix project={p} size="sm" className="mt-5" />
+              <p className={`${p.problem ? "mt-5 text-sm" : "mt-4"} leading-relaxed text-muted`}>{p.description}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 {primary ? (
                   <a href={primary.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">

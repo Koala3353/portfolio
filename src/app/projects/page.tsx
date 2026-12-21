@@ -6,9 +6,12 @@ import ScrollTitle from "@/components/motion/ScrollTitle";
 import EarlierWork from "@/components/projects/EarlierWork";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectFilter from "@/components/projects/ProjectFilter";
+import ProblemStrike from "@/components/projects/ProblemStrike";
 import { eras, featuredProjects, projects } from "@/data/projects";
 
 const CUTOFF = "2024";
+const PROBLEMS = ["he-venue-explorer", "rmc-platform", "leads-applicant-portal", "mahjong-leaderboard", "pop-portal", "celadon-rose-sale-system"];
+const problemProjects = PROBLEMS.map((s) => projects.find((p) => p.slug === s)).filter((p) => p !== undefined);
 const recent = projects.filter((p) => p.year >= CUTOFF);
 const earlier = projects.filter((p) => p.year < CUTOFF);
 const earlierYears = `${earlier.at(-1)?.year}-${earlier[0]?.year}`;
@@ -28,6 +31,20 @@ export default function ProjectsPage() {
         intro={`The ${featuredProjects.length} I'd show first, then everything since ${CUTOFF}. My Discord bot work from ${earlierYears.replace("-", " to ")} is at the bottom.`}
       />
 
+      <section aria-labelledby="problems-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">How most of these started</p>
+          <ScrollTitle id="problems-title">
+            Problems I went <span className="em-serif">looking</span>{" "}for
+          </ScrollTitle>
+          <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted">
+            Most of my projects began with something that wasn&apos;t working for the people around me. I noticed it
+            and built the fix.
+          </p>
+        </div>
+        <ProblemStrike projects={problemProjects} />
+      </section>
+
       <section aria-labelledby="start-here" className="container-page pb-20">
         <div className="section-head">
           <p className="status-line">The {featuredProjects.length} I&apos;d show first</p>
@@ -37,7 +54,7 @@ export default function ProjectsPage() {
         </div>
         <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((p, i) => (
-            <Reveal as="li" key={p.slug} delay={i * 0.05}>
+            <Reveal as="li" key={p.slug} delay={i * 0.05} className={i === 0 ? "lg:col-span-2" : undefined}>
               <ProjectCard project={p} />
             </Reveal>
           ))}
