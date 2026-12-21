@@ -526,17 +526,19 @@ html.lenis, html.lenis body { height: auto; }
 .brand-mark { display: inline-block; flex: none; }
 .brand-mark svg { display: block; width: 100%; height: 100%; }
 
-/* ── First-visit loading screen (components/brand/boot.tsx) ──
-   The mark fades in, the K is drawn stroke by stroke, and the name rises in Instrument Serif.
-   Page background and ink, so it fades straight into the page. All done by ~560 ms; the screen leaves at 650 ms.
-   Reduced motion: everything just appears. */
+/* ── Loading screen (components/brand/boot.tsx) ──
+   full (first visit): 0–0.9 s messy cells drop in, tilted, a few red errors · 1.0–1.6 s they snap into one clean table,
+   errors cleared, header turns amber · 1.85 s the table folds away and the K draws itself · 2.3 s the name rises ·
+   on leave the whole screen lifts like a curtain. show (later visits): only the mark, ~650 ms. */
 .boot {
-  position: fixed; inset: 0; z-index: 100; display: none; place-items: center; cursor: pointer;
+  position: fixed; inset: 0; z-index: 100; display: none; place-items: center; cursor: pointer; overflow: hidden;
   color: var(--fg); background: var(--bg);
-  transition: opacity 300ms var(--ease-out-expo), visibility 0s linear 300ms;
+  transition: opacity 300ms var(--ease-out-expo), visibility 0s linear 900ms;
 }
-html[data-boot="show"] .boot, html[data-boot="done"] .boot { display: grid; }
-html[data-boot="done"] .boot { opacity: 0; visibility: hidden; pointer-events: none; }
+html[data-boot] .boot { display: grid; }
+html[data-boot-leave] .boot { opacity: 0; visibility: hidden; pointer-events: none; }
+html[data-boot]:not([data-boot-leave]) .rise { animation-play-state: paused; }
+.boot > * { grid-area: 1 / 1; }
 .boot-stage { display: grid; justify-items: center; gap: 0.875rem; }
 .boot-mark { width: 3.25rem; }
 .boot-mark svg { display: block; width: 100%; height: auto; }
@@ -550,9 +552,69 @@ html[data-boot="done"] .boot { opacity: 0; visibility: hidden; pointer-events: n
   font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em;
   opacity: 0; animation: boot-rise 280ms var(--ease-out-expo) 240ms forwards;
 }
+.boot-sheet, .boot-tag, .boot-status, .boot-count { display: none; }
+
+/* The full first-visit sequence */
+html[data-boot="full"] {
+  .boot { transition: clip-path 800ms cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 800ms; clip-path: inset(0 0 0 0); }
+  .boot-sheet {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: min(34rem, 86vw); border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    animation: sheet-fold 520ms cubic-bezier(0.7, 0, 0.3, 1) 1850ms forwards;
+  }
+  .boot-cell {
+    position: relative; aspect-ratio: 2.3; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    transform: translate(var(--x), var(--y)) rotate(var(--rot));
+    animation: cell-snap 640ms cubic-bezier(0.22, 1.2, 0.36, 1) calc(1000ms + var(--c) * 30ms + var(--r) * 20ms) forwards;
+  }
+  .boot-cell > i {
+    position: absolute; inset: 0; display: grid; place-items: center start; padding-inline: 12%; opacity: 0;
+    background: var(--surface); animation: cell-drop 420ms var(--ease-out-expo) var(--d) forwards;
+  }
+  .boot-cell > i::before { content: ""; height: 3px; width: var(--w); border-radius: 2px; background: var(--subtle); opacity: 0.55; }
+  .boot-cell[data-head] > i { animation: cell-drop 420ms var(--ease-out-expo) var(--d) forwards, cell-head 300ms ease 1550ms forwards; }
+  .boot-cell[data-head] > i::before { background: currentColor; opacity: 0.8; }
+  .boot-cell[data-err] > i { animation: cell-drop 420ms var(--ease-out-expo) var(--d) forwards, cell-fix 260ms ease calc(1250ms + var(--c) * 30ms) forwards; }
+  .boot-cell b {
+    position: absolute; inset: 0; display: grid; place-items: center; font: 500 clamp(0.55rem, 1.5vw, 0.75rem) / 1 var(--font-mono);
+    color: #fff; background: #b4372f; animation: err-out 260ms ease calc(1250ms + var(--c) * 30ms) forwards;
+  }
+  .boot-mark, .boot-name { opacity: 0; }
+  .boot .b-tile { animation-delay: 2050ms; }
+  .boot .b-k1 { animation-delay: 2150ms; }
+  .boot .b-k2 { animation-delay: 2240ms; }
+  .boot .b-k3 { animation-delay: 2320ms; }
+  .boot .b-spark { animation-delay: 2450ms; }
+  .boot-mark { animation: boot-fade 1ms linear 2050ms forwards; }
+  .boot-name { font-size: clamp(2.5rem, 7vw, 4.25rem); animation: boot-rise 600ms var(--ease-out-expo) 2300ms forwards; }
+  .boot-tag { display: block; font: 400 0.75rem / 1 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); opacity: 0; animation: boot-fade 400ms ease 2550ms forwards; }
+  .boot-status {
+    display: block; position: absolute; left: clamp(1.25rem, 4vw, 2.5rem); bottom: clamp(1.25rem, 4vh, 2.5rem); height: 1.2em;
+    font: 400 0.75rem / 1.2 var(--font-mono); color: var(--muted);
+  }
+  .boot-status span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+  .boot-status span:nth-child(1) { animation: status 900ms ease 100ms both; }
+  .boot-status span:nth-child(2) { animation: status 850ms ease 1050ms both; }
+  .boot-status span:nth-child(3) { color: var(--accent); animation: boot-fade 300ms ease 1950ms forwards; }
+  .boot-count {
+    display: block; position: absolute; right: clamp(1.25rem, 4vw, 2.5rem); bottom: clamp(1.25rem, 4vh, 2.5rem);
+    font: 400 0.75rem / 1.2 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums;
+    counter-reset: p var(--boot-p); animation: boot-count 2700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .boot-count::after { content: counter(p) "%"; }
+}
+html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0 100% 0); }
+@property --boot-p { syntax: "<integer>"; inherits: false; initial-value: 0; }
 @keyframes boot-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes boot-draw { to { stroke-dashoffset: 0; } }
 @keyframes boot-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cell-drop { from { opacity: 0; transform: translateY(-22px) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes cell-snap { to { transform: none; } }
+@keyframes cell-fix { to { background: var(--surface); } }
+@keyframes err-out { to { opacity: 0; transform: scale(0.6); } }
+@keyframes cell-head { to { background: var(--mark); color: var(--mark-fg); } }
+@keyframes sheet-fold { 0% { transform: none; opacity: 1; } 100% { transform: scale(0.08) rotate(-8deg); opacity: 0; } }
+@keyframes status { 0% { opacity: 0; transform: translateY(6px); } 15%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes boot-count { to { --boot-p: 100; } }
 
 /* Competition rows slide in one after another as the list scrolls into view (CSS scroll-driven, falls back to static) */
 @supports (animation-timeline: view()) {
@@ -701,10 +763,32 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 
 /* Recruiter page: the fact strip and the three offers */
 .fact-strip { display: grid; border-top: 1px solid var(--fg); @media (width >= 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (width >= 1100px) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.fact { display: flex; flex-direction: column; padding: 1.75rem 0; border-bottom: 1px solid var(--line);
-  @media (width >= 640px) { padding: 2rem 1.5rem 2rem 0; &:nth-child(2n) { padding-left: 1.5rem; border-left: 1px solid var(--line); } }
-  @media (width >= 1100px) { border-bottom: 0; &:nth-child(n + 2) { padding-left: 1.5rem; border-left: 1px solid var(--line); } }
+.fact { display: flex; flex-direction: column; justify-content: flex-start; padding: 2rem 0; border-bottom: 1px solid var(--line);
+  @media (width >= 640px) { padding: 2.25rem 1.75rem 2.25rem 0; &:nth-child(2n) { padding-left: 1.75rem; border-left: 1px solid var(--line); } }
+  @media (width >= 1100px) { border-bottom: 0; &:nth-child(n + 2) { padding-left: 1.75rem; border-left: 1px solid var(--line); } }
 }
 .offer { --tone: var(--lane-sage); position: relative; display: flex; flex-direction: column; padding: 2rem; border-radius: 1.25rem; background: var(--tone); border: 1px solid var(--line); overflow: hidden; }
 .offer[data-tone="slate"] { --tone: var(--lane-slate); }
 .offer[data-tone="clay"] { --tone: var(--lane-clay); }
+
+/* ── Phone menu (Navbar): a full-screen sheet that drops like a curtain, with big numbered serif links ── */
+.mnav { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); }
+.mnav::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 100% 3.25rem, 25% 100%; mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+.mnav > * { position: relative; }
+.mnav-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 1px solid var(--line); transition: background-color 200ms, transform 300ms var(--ease-out-expo); }
+.mnav-close:hover { background: var(--surface-2); transform: rotate(90deg); }
+.mnav-list { display: grid; border-top: 1px solid var(--line); }
+.mnav-list > li { border-bottom: 1px solid var(--line); }
+.mnav-link { display: flex; align-items: baseline; gap: 1rem; padding: 0.65rem 0; min-height: 2.75rem; color: var(--muted); transition: color 200ms, padding 300ms var(--ease-out-expo); }
+.mnav-link:hover, .mnav-link:focus-visible { color: var(--fg); padding-left: 0.5rem; }
+.mnav-num { width: 1.75rem; flex: none; font: 400 0.75rem / 1 var(--font-mono); color: var(--subtle); }
+.mnav-label { font-family: var(--font-display); font-size: clamp(2.1rem, 9vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; }
+.mnav-link[data-active] { color: var(--fg); }
+.mnav-link[data-active] .mnav-label { font-style: italic; }
+.mnav-dot { align-self: center; width: 0.55rem; height: 0.55rem; margin-left: auto; margin-right: 8px; border-radius: 9999px; background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent); }
+.mnav-foot { padding-top: 1.25rem; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+@media (height < 640px) { .mnav-label { font-size: 1.85rem; } .mnav-link { padding: 0.35rem 0; } }

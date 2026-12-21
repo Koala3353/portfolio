@@ -46,8 +46,11 @@ export default function ServicesPage() {
         <dl className="fact-strip">
           {quickFacts.map((f, i) => (
             <Reveal key={f.label} delay={i * 0.05} className="fact">
-              <dt className="order-2 mt-3 text-sm leading-relaxed text-muted">{f.label}</dt>
-              <dd className="order-1 tabular font-display text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[1.02]">{f.value}</dd>
+              <dt className="order-2 mt-4 text-[0.9375rem] leading-relaxed text-muted">
+                <span className="status-line mb-2 block">{f.kicker}</span>
+                {f.label}
+              </dt>
+              <dd className="order-1 tabular font-display text-[clamp(3rem,5vw,4.5rem)] leading-none">{f.value}</dd>
             </Reveal>
           ))}
         </dl>

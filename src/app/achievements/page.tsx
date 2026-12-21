@@ -37,7 +37,7 @@ export default function AchievementsPage() {
       <PageHeader
         status="Competitions, hackathons and academics"
         title="Achievements"
-        intro="A track record of competing at a high level, from national case competitions to international robotics championships."
+        intro="I've competed for years, from international robotics championships to national and international case competitions, and in most of them I led the team."
       >
         <dl className="grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-4">
           {achievementStats.map((s) => (

@@ -32,42 +32,42 @@ export const ledger: {
     where: "Klick n Code · my own studio, 2021 to 2026",
     side: "US · UK · Singapore",
     after: "30+ clients",
-    note: "Clients in the **US, UK and Singapore** hired me *without knowing my age*. I found, pitched, negotiated and delivered __every job myself__, many of them came back, and the studio made **PHP 390K+ (about US$6.7K) in profit** before I closed it in 2026.",
+    note: "Clients in the **US, UK and Singapore** hired me *without knowing my age*. I found, pitched, negotiated and delivered __every job myself__. Many of those clients came back, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit**.",
   },
   {
     what: "Moved Ritual Matcha off spreadsheets and onto one database",
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     before: "10+ sheets",
     after: "1 database",
-    note: "Orders, stock and sales used to live in **more than ten Google Sheets** that *disagreed with each other*. Now __each record is entered once__, and the system carries **9-figure peso sales (millions in US dollars)** and hundreds of transactions a day.",
+    note: "Orders, stock and sales used to live in **more than ten Google Sheets** that *disagreed with each other*. Now __each record is entered once__, and that same system carries **9-figure peso sales (millions in US dollars)** and hundreds of transactions a day.",
   },
   {
     what: "Built Ritual Matcha's operations platform, database and web app",
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     side: "0 records lost · 0 new hires",
     after: "2 months",
-    note: "From proposal to live in **two months**, with *no new hires and no new software spend*. I __directed AI coding agents under review__, managed one intern, and moved every record across **without losing one**.",
+    note: "It went from proposal to live in **two months**, with *no new hires and no new software spend*. To get there, I __directed AI coding agents under close review__, managed one intern, and moved every record across **without losing a single one**.",
   },
   {
     what: "Built the financial model that got a joint venture approved",
     where: "GoRocky · men's health startup",
     side: "Approved to launch",
     after: "7-figure EBITDA",
-    note: "An __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos** (tens of thousands of US dollars a month). Leadership used it to *approve the launch*.",
+    note: "I built an __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos**, or tens of thousands of US dollars a month, and leadership used it to *approve the launch*.",
   },
   {
     what: "Ran recruitment for a university student organization",
     where: "Ateneo Celadon · student org at Ateneo de Manila University",
     side: "+24% on last year",
     after: "832 members",
-    note: "I __directed a 44-person team__ across 6 committees. We beat last year by **24%** and brought in **5-figure peso revenue on about a tenth of that in costs**, *even with record typhoon class suspensions*.",
+    note: "I __directed a 44-person team__ across 6 committees. Together we beat last year by **24%** and brought in **5-figure peso revenue on about a tenth of that in costs**, *even with record typhoon class suspensions*.",
   },
   {
     what: "Built an applicant portal for a student leadership camp",
     where: "Management Engineering Association · Ateneo de Manila University",
     before: "~85",
     after: "142 applicants",
-    note: "I proposed the association's __first custom applicant portal__ and led the build. Applications hit *a record*, **up 67%** on the year before.",
+    note: "I proposed the association's __first custom applicant portal__ and then led the build. That year, applications hit *a record*, **up 67%** on the year before.",
   },
 ];
 
@@ -75,26 +75,26 @@ export const ledger: {
 export const traits: { title: string; body: string }[] = [
   {
     title: "I started young and learn fast",
-    body: "At 13 I was selling to clients abroad who never knew my age, handling every pitch, negotiation and delivery myself. Later I worked directly with GoRocky's German founders.",
+    body: "At 13 I was already selling to clients abroad who never knew my age, and I handled every pitch, negotiation and delivery myself. A few years later, I was working directly with GoRocky's German founders.",
   },
   {
     title: "I go looking for what's broken",
-    body: "As an intern at Ritual Matcha I noticed the dashboards took 2 minutes to load and would start timing out within a year. I flagged it, proposed one database, and now lead the move.",
+    body: "As an intern at Ritual Matcha, I noticed the dashboards took 2 minutes to load and would likely start timing out within a year. I flagged it before it became a problem, proposed one database, and now I lead the move.",
   },
   {
     title: "I propose it, then build it end to end",
-    body: "The Management Engineering Association's first custom applicant portal, and Ateneo Celadon's first website, applicant portal and project manager toolkit. I pitched each one and shipped it.",
+    body: "I pitched the Management Engineering Association's first custom applicant portal, as well as Ateneo Celadon's first website, applicant portal and project manager toolkit. In each case I didn't stop at the idea; I built it and shipped it.",
   },
   {
     title: "I lead teams",
-    body: "A 44-person, 6-committee recruitment team, a 17-person department, and team leader in all four case competitions I've entered, including a top-4% international semifinal at Case Consilium.",
+    body: "I've directed a 44-person recruitment team across 6 committees and run a 17-person department. On top of that, I've been team leader in every case competition I've entered, including a top-4% international semifinal at Case Consilium.",
   },
 ];
 
 /** "Work with me" on the home page, for client projects. Approved by Keene. */
 export const workWithMe = {
   title: "Need a system built for your business?",
-  body: "I started freelancing at 13, working for clients in the US, UK and Singapore who never knew my age. I learned to pitch, negotiate and deliver on my own, and grew it to 30+ clients, many of them repeat, before closing the studio in 2026. If your team runs on spreadsheets that no longer agree, tell me about it.",
+  body: "I started freelancing at 13, working for clients in the US, UK and Singapore who never knew my age. Along the way I learned to pitch, negotiate and deliver on my own, and the work grew to 30+ clients, many of them repeat, before I closed the studio in 2026. So if your team runs on spreadsheets that no longer agree, tell me about it.",
   kinds: [
     "One database and web portal in place of a pile of spreadsheets",
     "Internal tools for orders, stock, bookings and applications",
@@ -136,7 +136,7 @@ export const paths = [
     id: "tech",
     title: "Business systems",
     kicker: "Databases, portals and internal tools",
-    body: "One trusted source of records in place of spreadsheets that disagree, built so each record is entered once.",
+    body: "I replace spreadsheets that disagree with one trusted source of records, built so that each record only has to be entered once.",
     proof: [
       "Moved Ritual Matcha off 10+ spreadsheets onto one database, with zero data lost",
       "5 years of client builds for 30+ clients in the US, UK and Singapore",
@@ -148,7 +148,7 @@ export const paths = [
     id: "consulting",
     title: "Operations",
     kicker: "Inventory, purchasing and sales operations",
-    body: "The daily operations of a B2B matcha supplier serving 500+ cafés in the Philippines, mapped first and then rebuilt.",
+    body: "I mapped the daily operations of a B2B matcha supplier serving 500+ cafés in the Philippines, then rebuilt them step by step.",
     proof: [
       "Cut purchase-order turnaround from a week to same-day",
       "Cut receiving a delivery from 8 minutes to 1",
@@ -160,7 +160,7 @@ export const paths = [
     id: "fmcg",
     title: "Automation",
     kicker: "Reports, outreach and repeat work",
-    body: "Manual reports and messages turned into scripts and workflows that run on their own.",
+    body: "I take the reports and messages people send by hand and turn them into scripts and workflows that run on their own.",
     proof: [
       "Automated 1,000+ outreach messages a week with n8n at GoRocky",
       "Cut a payroll report from one business day to under 20 minutes",

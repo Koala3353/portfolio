@@ -67,8 +67,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/cldn-venue-explorer",
     "preview": "https://script.google.com/a/student.ateneo.edu/macros/s/AKfycbw_zN1l9PCFGz35TdrD-ClBp77L8Csi8Sd7rPUljYO7Z3L7uvLhKkhGQb2rvokNbfYB/exec#/",
     "featured": true,
-    "problem": "Booking a room on campus meant checking 152 venue calendars one by one, and the day's capped request slots ran out minutes after the form opened.",
-    "fix": "One page that reads all 152 calendars at once, shows every free room, and prefills the request form.",
+    "problem": "Booking a room on campus meant checking 152 venue calendars one by one, and by the time you found a free one, the day's capped request slots had usually run out.",
+    "fix": "So I built one page that reads all 152 calendars at once, shows every free room, and prefills the request form for you.",
     "result": "152",
     "resultLabel": "calendars in one search"
   },
@@ -78,8 +78,8 @@ export const projects: Project[] = [
     "year": "2026",
     "category": "Web",
     "description": "Ritual Matcha Co.'s internal platform, which moves the company's operations off Google Sheets and Apps Script onto Postgres and a web app, one system at a time. Built with Astro on Cloudflare Workers and Supabase Postgres, with Google sign-in and row-level security. Private company code, so there is no public link.",
-    "problem": "Ritual Matcha ran on 10+ Google Sheets that disagreed with each other, held together by Apps Script.",
-    "fix": "A Postgres database and web app that the team moves onto one system at a time, with sign-in and row-level security.",
+    "problem": "Ritual Matcha ran on 10+ Google Sheets held together by Apps Script, and the sheets rarely agreed with each other.",
+    "fix": "I proposed moving it onto a Postgres database and web app, and we're migrating one system at a time, with sign-in and row-level security built in.",
     "result": "10+ → 1",
     "resultLabel": "sheets into one database"
   },
@@ -93,8 +93,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/setstamp",
     "preview": "https://koala3353.github.io/setstamp/",
     "featured": true,
-    "problem": "Lifting logs stop working in gyms with no signal.",
-    "fix": "A log that saves every set to the phone first and syncs when you are back online.",
+    "problem": "Most lifting logs stop working the moment you lose signal, which in a basement gym is most of the time.",
+    "fix": "This one saves every set to the phone first and quietly syncs once you're back online.",
     "result": "1,383",
     "resultLabel": "exercises, searchable offline"
   },
@@ -120,8 +120,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/celadon-website",
     "preview": "https://ateneoceladon.com/",
     "featured": true,
-    "problem": "Ateneo Celadon had no professional website, and applicants and members had nowhere central to go.",
-    "fix": "A website with an applicant portal, a project manager toolkit and a workshops library behind member sign-in."
+    "problem": "Ateneo Celadon had no proper website, so applicants and members had nowhere central to go.",
+    "fix": "I built one with an applicant portal, a project manager toolkit and a workshops library, all behind member sign-in."
   },
   {
     "slug": "leads-applicant-portal",
@@ -132,8 +132,8 @@ export const projects: Project[] = [
     "description": "The first custom applicant portal for LEADS, the Ateneo Management Engineering Association's 3-day offsite leadership camp. Replaced Google Forms with one Google Sheet and an Apps Script web app that takes applicants from application to payment proof, requirements, and room booking. I proposed it and led the 5-person team that built it. LEADS drew 142 applicants this year, a new record: the old high was 110, and last year had about 85.",
     "github": "https://github.com/Koala3353/leads-applicant-portal",
     "preview": "https://koala3353.github.io/leads-applicant-portal/",
-    "problem": "Applying to the LEADS camp ran through Google Forms, with payment proof, requirements and room booking handled separately.",
-    "fix": "One Google Sheet and an Apps Script portal that takes each applicant from application to room booking. I proposed it and led the 5-person team.",
+    "problem": "Applying to the LEADS camp ran through Google Forms, while payment proof, requirements and room booking were each handled somewhere else.",
+    "fix": "I proposed a single portal on one Google Sheet and Apps Script that carries each applicant from application to room booking, then led the 5-person team that built it.",
     "result": "142",
     "resultLabel": "applicants, a new record (last year: about 85)"
   },
@@ -146,8 +146,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/celadon-pm-toolkit",
     "preview": "https://pm.ateneoceladon.com/",
     "image": "/projects/celadon-pm-toolkit.webp",
-    "problem": "The project manager toolkit lived in a Google Site that was hard to search and update.",
-    "fix": "A searchable static site where every page is a Markdown file, behind the same member sign-in as the main website."
+    "problem": "The project manager toolkit lived in a Google Site, which made it hard to search and even harder to keep up to date.",
+    "fix": "I moved it to a searchable static site where every page is a Markdown file, behind the same member sign-in as the main website."
   },
   {
     "slug": "celaville-wrapped",
@@ -173,10 +173,10 @@ export const projects: Project[] = [
     "title": "Mahjong Leaderboard Portal",
     "year": "2026",
     "category": "Web",
-    "description": "Ateneo Celadon's first mahjong leaderboard portal, built for Recruitment Week, with 350+ users and 1,000+ games logged in 4 days.",
+    "description": "Ateneo Celadon's first mahjong leaderboard, built to pull people to the tables during Recruitment Week. Players log games by scanning a QR code, compete on a live leaderboard and earn cosmetics, and in 4 days 350+ players logged more than 1,000 games.",
     "image": "/projects/mahjong-leaderboard.webp",
-    "problem": "Recruitment Week's mahjong tables had no way to log games or rank players as they played.",
-    "fix": "A leaderboard portal players join by scanning their table's QR code, with live rankings.",
+    "problem": "Celadon wanted more people playing mahjong during Recruitment Week, but casual games alone weren't enough to keep visitors coming back to the tables.",
+    "fix": "So I turned it into a competition: players scan their table's QR code to log each game, climb a live leaderboard, and unlock cosmetics for their profile as they play.",
     "result": "1,000+",
     "resultLabel": "games logged by 350+ players in 4 days"
   },
@@ -186,8 +186,8 @@ export const projects: Project[] = [
     "year": "2026",
     "category": "Tools",
     "description": "6+ Google Apps Script projects for organizations and teams, including email blasts, live dashboards, and registration and tracking systems.",
-    "problem": "Teams were sending email blasts, updating dashboards and tracking registrations by hand.",
-    "fix": "6+ Google Apps Script projects that do those jobs on their own.",
+    "problem": "Teams I worked with were sending email blasts, updating dashboards and tracking registrations by hand, week after week.",
+    "fix": "I wrote 6+ Google Apps Script projects that now handle those jobs on their own.",
     "result": "6+",
     "resultLabel": "automations for organizations and teams"
   },
@@ -201,8 +201,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/kandama-model",
     "preview": "https://koala3353.github.io/kandama-model/",
     "featured": true,
-    "problem": "A proposed Melbourne market entry needed numbers people could question and change.",
-    "fix": "An interactive model where every figure is computed live from tagged assumptions."
+    "problem": "A proposed Melbourne market entry needed numbers that people could question and change on the spot.",
+    "fix": "I built an interactive model in which every figure is computed live from tagged assumptions."
   },
   {
     "slug": "for-you-delivery-model",
@@ -211,8 +211,8 @@ export const projects: Project[] = [
     "category": "Tools",
     "description": "The model behind every number in our deck for the TikTok Shop SEA Regional Case Challenge 2026, on failed cash-on-delivery orders in the Philippines. Plain Python that sizes the problem by stage and segment, then runs 10,000 simulations for bear, realistic, and bull cases.",
     "github": "https://github.com/Koala3353/for-you-delivery-model",
-    "problem": "Failed cash-on-delivery orders cost Philippine sellers money, and our case deck needed numbers that held up.",
-    "fix": "A Python model that sizes the problem by stage and segment and runs 10,000 simulations for bear, realistic and bull cases.",
+    "problem": "Failed cash-on-delivery orders cost Philippine sellers real money, and our case deck needed numbers that would hold up to the judges.",
+    "fix": "I wrote a Python model that sizes the problem by stage and segment, then runs 10,000 simulations across bear, realistic and bull cases.",
     "result": "10,000",
     "resultLabel": "simulations behind every number in the deck"
   },
@@ -225,8 +225,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/enlistment-planner",
     "preview": "https://koala3353.github.io/enlistment-planner/",
     "image": "/projects/enlistment-planner.webp",
-    "problem": "Planning class registration meant trying schedule combinations by hand in AISIS, the university's enrollment system.",
-    "fix": "Paste the pre-registration page and it ranks every combination that fits around your personal time."
+    "problem": "Planning class registration meant trying schedule combinations by hand in AISIS, the university's enrollment system, and hoping they fit.",
+    "fix": "Now you paste in the pre-registration page, and it ranks every combination that fits around your personal time."
   },
   {
     "slug": "ceda-console",
@@ -234,8 +234,8 @@ export const projects: Project[] = [
     "year": "2026",
     "category": "AI",
     "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DataWave 2026, a data competition run by the Bank of the Philippine Islands, where we finished in the top 5 of 200+ teams. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up.",
-    "problem": "Data and AI requests reach the right team only after rounds of back-and-forth about what is missing.",
-    "fix": "An intake desk that checks each request is complete and suggests a team, while a named reviewer makes the call.",
+    "problem": "Data and AI requests often reach the right team only after rounds of back-and-forth about what's missing.",
+    "fix": "Our team built an intake desk that checks each request is complete and suggests a team, while a named reviewer still makes the final call.",
     "result": "Top 5",
     "resultLabel": "of 200+ teams at BPI DataWave 2026"
   },
@@ -291,8 +291,8 @@ export const projects: Project[] = [
     "description": "Bill-splitting web app for group dinners where one person pays and everyone settles up later. Scan the receipt, assign each line to whoever had it, and send reminders through the phone's share sheet. Shares are worked out in whole cents, so the parts always add up to the total. Everything stays on your device, with no account. I tested the receipt scanner on real receipt photos and raised the line items it recovers from 12.5% to about 57%.",
     "github": "https://github.com/Koala3353/splurge",
     "preview": "https://koala3353.github.io/splurge/",
-    "problem": "After group dinners, one person pays and working out who owes what is slow and never adds up.",
-    "fix": "Scan the receipt, assign each line to whoever had it, and shares are worked out in whole cents.",
+    "problem": "After a group dinner, one person usually pays, and working out who owes what is slow and rarely adds up.",
+    "fix": "With this, you scan the receipt, assign each line to whoever had it, and the shares are worked out to the cent.",
     "result": "57%",
     "resultLabel": "of receipt lines read, up from 12.5%"
   },
@@ -325,8 +325,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/budge",
     "preview": "https://koala3353.github.io/budge/",
     "featured": true,
-    "problem": "Budgeting apps wanted sign-ups and subscriptions for something simple.",
-    "fix": "A weekly budget tracker with no sign-up beyond an account key, that works offline."
+    "problem": "Every budgeting app I tried wanted a sign-up and a subscription for something that should be simple.",
+    "fix": "So I made a weekly budget tracker that needs nothing more than an account key and works offline."
   },
   {
     "slug": "poker-chips-tracker",
@@ -346,8 +346,8 @@ export const projects: Project[] = [
     "description": "Upload a receipt image and get back the transaction number, amount, time, and confidence score as structured JSON.",
     "github": "https://github.com/Koala3353/pop-api",
     "preview": "https://pop-api-mocha.vercel.app/docs",
-    "problem": "Receipt screenshots are images, so nothing downstream could read the amount or transaction number.",
-    "fix": "An API that reads a receipt image and returns the transaction number, amount, time and a confidence score."
+    "problem": "Receipt screenshots are just images, so nothing downstream could read the amount or the transaction number.",
+    "fix": "This API reads a receipt image and returns the transaction number, amount, time and a confidence score as structured data."
   },
   {
     "slug": "pop-portal",
@@ -358,8 +358,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/pop-portal",
     "preview": "https://koala3353.github.io/pop-portal/",
     "image": "/projects/pop-portal.webp",
-    "problem": "Student org treasurers checked GCash, Maya and BDO receipt screenshots against their transaction history by hand.",
-    "fix": "A portal that cross-checks the screenshots against the official transaction history automatically."
+    "problem": "Student org treasurers were checking GCash, Maya and BDO receipt screenshots against their transaction history one by one.",
+    "fix": "The portal now cross-checks those screenshots against the official transaction history automatically."
   },
   {
     "slug": "celadon-rose-sale-system",
@@ -371,8 +371,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/celadon-rose-sale",
     "preview": "https://koala3353.github.io/celadon-rose-sale/",
     "featured": true,
-    "problem": "The annual Rose Sale took orders through Google Forms.",
-    "fix": "An online store with orders syncing live to the Google Sheet the team already used.",
+    "problem": "Celadon's annual Rose Sale took its orders through Google Forms, which made tracking them a chore.",
+    "fix": "I replaced it with an online store whose orders sync live to the Google Sheet the team already used.",
     "result": "~850",
     "resultLabel": "people ordered through it"
   },
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     "description": "Batch Excel processing tool that generates summary files with weekly/date columns and totals from multiple input files.",
     "github": "https://github.com/Koala3353/excel-summarizer",
     "problem": "Weekly summaries meant copying totals out of many Excel files by hand.",
-    "fix": "A batch tool that reads all the files and writes one summary with weekly columns and totals."
+    "fix": "This batch tool reads all the files at once and writes a single summary with weekly columns and totals."
   },
   {
     "slug": "bluehaven-app",

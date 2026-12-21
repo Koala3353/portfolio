@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CaretDown, CircleHalf, List, MagnifyingGlass, Moon, Sun, X } from "@phosphor-icons/react";
-import { primaryNav, secondaryNav } from "@/lib/site";
+import { primaryNav, secondaryNav, site } from "@/lib/site";
+import BtnArrow from "./ui/BtnArrow";
+import LocalTime from "./LocalTime";
 import { useTheme } from "./theme";
 import CommandMenu from "./CommandMenu";
 import BrandMark from "./brand/BrandMark";
@@ -42,6 +44,17 @@ export default function Navbar() {
     setMobileOpen(false);
     setMoreOpen(false);
   }, [pathname]);
+
+  // Lock page scroll while the phone menu covers the screen
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   // Global shortcuts: Cmd/Ctrl+K for the command menu, Escape closes menus
   useEffect(() => {
@@ -181,60 +194,79 @@ export default function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden"
-              onClick={() => setMobileOpen(false)}
-              aria-hidden
-            />
-            <motion.div
-              id="mobile-menu"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              initial={reduce ? { opacity: 0 } : { x: "100%" }}
-              animate={reduce ? { opacity: 1 } : { x: 0 }}
-              exit={reduce ? { opacity: 0 } : { x: "100%" }}
-              transition={{ type: "spring", stiffness: 380, damping: 38 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col border-l border-line bg-surface lg:hidden"
-            >
-              <div className="flex h-16 items-center justify-between px-5">
-                <span className="text-sm text-muted">Menu</span>
-                <button
-                  autoFocus
-                  onClick={() => setMobileOpen(false)}
-                  className="grid size-11 place-items-center rounded-full hover:bg-surface-2"
-                  aria-label="Close menu"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-              <div className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3">
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
+            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
+            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)", transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1], delay: 0.08 } }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            className="mnav lg:hidden"
+          >
+            <div className="container-page flex h-16 items-center justify-between">
+              <Link href="/" className="flex items-center gap-2.5" aria-label="Keene Brigado, home">
+                <BrandMark className="size-8" />
+                <span className="font-display text-xl">Keene Brigado</span>
+              </Link>
+              <button
+                autoFocus
+                onClick={() => setMobileOpen(false)}
+                className="mnav-close"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile" className="container-page flex-1 overflow-y-auto py-6">
+              <ol className="mnav-list">
                 {[{ href: "/", label: "Home" }, ...primaryNav, ...secondaryNav.filter((l) => l.href !== "/contact")].map(
-                  (link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      aria-current={isActive(link.href) ? "page" : undefined}
-                      className={`rounded-xl px-4 py-2.5 font-display text-2xl transition-colors ${
-                        isActive(link.href) ? "bg-surface-2 text-fg" : "text-muted hover:text-fg"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  )
+                  (link, i) => {
+                    const active = isActive(link.href);
+                    return (
+                      <li key={link.href} className="overflow-hidden">
+                        <motion.div
+                          initial={reduce ? false : { y: "105%" }}
+                          animate={{ y: 0 }}
+                          exit={reduce ? undefined : { y: "105%", transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
+                          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.18 + i * 0.045 }}
+                        >
+                          <Link href={link.href} aria-current={active ? "page" : undefined} className="mnav-link" data-active={active || undefined}>
+                            <span className="mnav-num">{String(i + 1).padStart(2, "0")}</span>
+                            <span className="mnav-label">{link.label}</span>
+                            {active && <span className="mnav-dot" aria-hidden />}
+                          </Link>
+                        </motion.div>
+                      </li>
+                    );
+                  }
                 )}
-              </div>
-              <div className="p-5">
-                <Link href="/contact" className="btn btn-primary w-full">
-                  Get in touch
-                </Link>
+              </ol>
+            </nav>
+
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+              className="mnav-foot container-page"
+            >
+              <Link href="/contact" className="btn btn-primary">
+                Get in touch
+                <BtnArrow />
+              </Link>
+              <div className="mt-6 grid gap-1 font-mono text-xs text-subtle">
+                <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center text-sm text-fg">{site.email}</a>
+                <div className="flex flex-wrap items-center gap-x-5">
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-fg">LinkedIn</a>
+                  <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-fg">GitHub</a>
+                  <LocalTime />
+                </div>
               </div>
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
 

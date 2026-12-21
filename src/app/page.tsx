@@ -137,9 +137,9 @@ export default function HomePage() {
               Selected work
             </ScrollTitle>
             <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">
-              Each of these started with something that wasn&apos;t working: 152 room calendars checked one by one, a
-              camp run on separate forms, game nights with no scoreboard, and a sale taken through Google Forms. I
-              spotted the problem and built the fix.
+              Each of these started with something that wasn&apos;t working, whether it was 152 room calendars checked
+              one by one, a camp run on separate forms, or a recruitment event that needed a reason for people to stay
+              at the mahjong tables. In every case, I spotted the problem first and then built the fix.
             </p>
           </div>
           <Link

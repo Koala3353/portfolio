@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CVPage() {
   return (
     <>
-      <PageHeader status="One page, PDF" title="Résumé" intro="The full one-page résumé. Download it or open it in a new tab.">
+      <PageHeader status="One page, PDF" title="Résumé" intro="Everything fits on one page. You can read it here, download it, or open it in a new tab.">
         <div className="flex flex-wrap gap-3">
           <a href={site.resume} download className="btn btn-primary">
             <DownloadSimple size={18} aria-hidden />

@@ -69,8 +69,8 @@ export const reasons = [
 
 /** Résumé-backed numbers, each with what changed and where. */
 export const quickFacts = [
-  { value: "10+ sheets → 1 database", label: "Ritual Matcha's records, moved in about 2 months with zero data lost" },
-  { value: "30+", label: "Clients in the US, UK and Singapore for the dev studio I founded at 13" },
-  { value: "~100 hrs", label: "Of manual reporting a year saved for a Ritual Matcha co-founder" },
-  { value: "Top 5", label: "of 200+ teams at BPI DataWave 2026, a data competition run by a major Philippine bank" },
+  { kicker: "Ritual Matcha", value: "10+ → 1", label: "Google Sheets merged into one database in about two months, without losing a single record" },
+  { kicker: "My own studio", value: "30+", label: "Clients in the US, UK and Singapore, won and served on my own after I started freelancing at 13" },
+  { kicker: "Student leadership", value: "44", label: "People I directed across 6 committees, beating the previous year's recruitment by 24%" },
+  { kicker: "BPI DataWave 2026", value: "Top 5", label: "Out of 200+ teams in a data competition run by the Bank of the Philippine Islands, as team leader" },
 ];

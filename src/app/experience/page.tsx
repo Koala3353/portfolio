@@ -18,7 +18,7 @@ export default function ExperiencePage() {
       <PageHeader
         status={`${experience.length} roles · newest first, scroll back in time`}
         title="Experience"
-        intro="5+ years of building, from Discord bots made at home to automation systems and consulting work for real companies. In every role, head or core, I improve the system I inherit instead of just reusing it."
+        intro="I've been building for 5+ years, starting with Discord bots made at home and growing into automation systems and consulting work for real companies. Whatever my role, whether head or core member, I try to leave the system I inherit better than I found it."
       />
 
       <section aria-labelledby="roles-heading" className="container-page pb-20">
