@@ -14,17 +14,82 @@ export const stack = [
 export const heroStack = ["React", "Next.js", "TypeScript", "Python", "SQL", "Supabase", "Apps Script", "n8n"] as const;
 
 /**
- * The hero ledger: processes Keene changed, with the before and after.
- * Every row restates a figure from the résumé or LinkedIn. Do not add one that isn't there.
+ * "What I changed" on the home page: the results that matter most, one at a time.
+ * Every row restates a figure from the résumé (BRIGADO-Resume.pdf). Money is shown as a rough scale
+ * in pesos with a rough US dollar figure (about PHP 58 to US$1), never exact amounts, except the
+ * studio profit, which Keene cleared for exact use. `before` is optional; without it only `after` shows.
  */
-export const ledger = [
-  { what: "Purchase-order turnaround", where: "Ritual Matcha Co.", before: "1 week", after: "same day" },
-  { what: "Receiving a delivery", where: "Ritual Matcha Co.", before: "8 min", after: "1 min" },
-  { what: "Where the company's records live", where: "Ritual Matcha Co.", before: "10+ sheets", after: "1 database" },
-  { what: "Payroll data reporting", where: "Amada Corporation", before: "1 day", after: "< 20 min" },
-  { what: "Finding a free room", where: "Ateneo de Manila University", before: "152 calendars", after: "1 search" },
-  { what: "Leadership camp applicants", where: "Ateneo student organization", before: "~85", after: "142, a record" },
-] as const;
+export const ledger: { what: string; where: string; before?: string; after: string; note: string }[] = [
+  {
+    what: "Moved the company off spreadsheets",
+    where: "Ritual Matcha Co.",
+    before: "10+ sheets",
+    after: "1 database",
+    note: "It now carries 9-figure peso sales (millions in US dollars) and hundreds of transactions a day.",
+  },
+  {
+    what: "Built that platform",
+    where: "Ritual Matcha Co.",
+    after: "2 months",
+    note: "No new hires and no software spend. Every record moved over and not one was lost.",
+  },
+  {
+    what: "Financial model for a joint venture",
+    where: "GoRocky",
+    after: "7-figure EBITDA",
+    note: "Projected 7-figure monthly EBITDA in pesos (tens of thousands of US dollars a month). Leadership approved the launch.",
+  },
+  {
+    what: "Recruitment Week, with a 44-person team",
+    where: "Ateneo Celadon",
+    after: "832 members",
+    note: "Up 24% on last year, with 5-figure peso revenue on about a tenth of that in costs, through record typhoon class suspensions.",
+  },
+  {
+    what: "The applicant portal I proposed",
+    where: "Management Engineering Association",
+    before: "~85",
+    after: "142 applicants",
+    note: "A record for the leadership camp, up 67% on last year.",
+  },
+  {
+    what: "The dev studio I founded at 13",
+    where: "Klick n Code",
+    after: "30+ clients",
+    note: "In the US, UK and Singapore, many of them repeat, and PHP 390K+ (about US$6.7K) in profit.",
+  },
+];
+
+/** "How I work" on the home page: the habits behind the numbers, each with proof from the résumé. */
+export const traits: { title: string; body: string }[] = [
+  {
+    title: "I go looking for what's broken",
+    body: "As an intern at Ritual Matcha I noticed the dashboards took 2 minutes to load and would start timing out within a year. I flagged it, proposed one database, and now lead the move.",
+  },
+  {
+    title: "I propose it, then build it end to end",
+    body: "The Management Engineering Association's first custom applicant portal, and Ateneo Celadon's first website, applicant portal and project manager toolkit. I pitched each one and shipped it.",
+  },
+  {
+    title: "I lead teams",
+    body: "A 44-person, 6-committee recruitment team, a 17-person department, and team leader in all four case competitions I've entered, including a top-4% international semifinal at Case Consilium.",
+  },
+  {
+    title: "I started young and learn fast",
+    body: "At 13 I was selling to clients abroad who never knew my age, handling every pitch, negotiation and delivery myself. Later I worked directly with GoRocky's German founders.",
+  },
+];
+
+/** "Work with me" on the home page, for client projects. Approved by Keene. */
+export const workWithMe = {
+  title: "Need a system built for your business?",
+  body: "I started freelancing at 13, working for clients in the US, UK and Singapore who never knew my age. I learned to pitch, negotiate and deliver on my own, and grew it to 30+ clients, many of them repeat, before closing the studio in 2026. If your team runs on spreadsheets that no longer agree, tell me about it.",
+  kinds: [
+    "One database and web portal in place of a pile of spreadsheets",
+    "Internal tools for orders, stock, bookings and applications",
+    "Reports and messages that run on their own, in Apps Script or n8n",
+  ],
+};
 
 /** Derived from the newest work role in src/data/experience.ts. */
 export const now = {
@@ -90,7 +155,7 @@ export const paths = [
       "5 years of client builds for 30+ clients in the US, UK and Singapore",
     ],
     skillGroup: "Development",
-    work: ["rmc-platform", "he-venue-explorer", "leads-applicant-portal"],
+    work: ["rmc-platform", "he-venue-explorer", "leads-applicant-portal", "celadon-website", "celadon-pm-toolkit", "mahjong-leaderboard", "ceda-console", "kolmi"],
   },
   {
     id: "consulting",
@@ -102,7 +167,7 @@ export const paths = [
       "Cut receiving a delivery from 8 minutes to 1",
     ],
     skillGroup: "Operations and logic",
-    work: ["celadon-rose-sale-system", "kandama-market-entry-model"],
+    work: ["celadon-rose-sale-system", "kandama-market-entry-model", "for-you-delivery-model", "bakery-website", "tlb-kitchen-api", "ateneo-eats"],
   },
   {
     id: "fmcg",
@@ -114,6 +179,6 @@ export const paths = [
       "Cut a payroll report from one business day to under 20 minutes",
     ],
     skillGroup: "Development",
-    work: ["apps-script-automations", "excel-summarizer"],
+    work: ["apps-script-automations", "pop-portal", "proof-of-purchase-api", "excel-summarizer", "google-sheet-credentials-maker"],
   },
 ] as const;

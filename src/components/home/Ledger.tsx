@@ -24,27 +24,32 @@ export default function Ledger() {
           <span className="ledger-what">
             {row.what}
             <span className="ledger-where">{row.where}</span>
+            <span className="ledger-note">{row.note}</span>
           </span>
           <span className="ledger-change">
-            <span className="ledger-before">
-              <span className="sr-only">from </span>
-              {row.before}
-              <motion.span
-                className="ledger-strike"
-                aria-hidden="true"
-                variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-              />
-            </span>
-            <span className="ledger-arrow" aria-hidden="true">
-              →
-            </span>
+            {row.before && (
+              <span className="ledger-before">
+                <span className="sr-only">from </span>
+                {row.before}
+                <motion.span
+                  className="ledger-strike"
+                  aria-hidden="true"
+                  variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+                />
+              </span>
+            )}
+            {row.before && (
+              <span className="ledger-arrow" aria-hidden="true">
+                →
+              </span>
+            )}
             <motion.span
               className="ledger-after"
               variants={{ off: { opacity: 0, scale: 0.85 }, on: { opacity: 1, scale: 1 } }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
             >
-              <span className="sr-only">to </span>
+              {row.before && <span className="sr-only">to </span>}
               {row.after}
             </motion.span>
           </span>

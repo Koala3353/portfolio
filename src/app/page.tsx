@@ -6,15 +6,17 @@ import Reveal from "@/components/Reveal";
 import HomeHero from "@/components/home/HomeHero";
 import ChangeStory from "@/components/home/ChangeStory";
 import ScrollIn from "@/components/motion/ScrollIn";
+import ScrollWords from "@/components/motion/ScrollWords";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
-import LaneFolders from "@/components/home/LaneFolders";
+import LaneTabs from "@/components/home/LaneTabs";
+import Traits from "@/components/home/Traits";
 import ProjectPeek from "@/components/projects/ProjectPeek";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import BtnArrow from "@/components/ui/BtnArrow";
 import { basePath, site } from "@/lib/site";
-import { caseStudies, alsoBuilt, paths } from "@/data/home";
+import { caseStudies, alsoBuilt, paths, workWithMe } from "@/data/home";
 import { projects, type Project } from "@/data/projects";
 import { testimonials } from "@/data/testimonials";
 import { headlineWins } from "@/data/achievements";
@@ -50,19 +52,7 @@ const lanes = paths.map((p) => ({
   work: p.work.map(projectBySlug),
 }));
 
-/*
-  DRAFT for "Work with me", waiting on Keene's OK before it moves into src/data/home.ts.
-  Every claim restates src/data (experience.ts: Klick n Code; about.ts: closed the studio in 2026; projects.ts).
-*/
-const workWithMe = {
-  title: "Need a system built for your business?",
-  body: "I founded a dev studio at 13 and built for 30+ clients in the US, UK and Singapore before closing it in 2026. The jobs I like best start with a team that runs on spreadsheets that no longer agree with each other.",
-  kinds: [
-    "One database and web portal in place of a pile of spreadsheets",
-    "Internal tools for orders, stock, bookings and applications",
-    "Reports and messages that run on their own, in Apps Script or n8n",
-  ],
-};
+
 
 function Shot({ project }: { project: Project }) {
   if (!project.image) return null;
@@ -237,7 +227,7 @@ export default function HomePage() {
             Find the one you&apos;re hiring for. Each lists what I did and what I shipped.
           </p>
         </Reveal>
-        <LaneFolders lanes={lanes} />
+        <LaneTabs lanes={lanes} />
         <Link
           href="/services"
           className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
@@ -246,13 +236,18 @@ export default function HomePage() {
         </Link>
       </section>
 
+      {/* How I work: the habits behind the numbers */}
+      <section aria-labelledby="traits-title" className="container-page pb-24 md:pb-32">
+        <Traits />
+      </section>
+
       {/* Social proof: one recommendation and the top placements */}
       <section aria-labelledby="proof-title" className="container-page pb-24 md:pb-32">
         <h2 id="proof-title" className="sr-only">
           What others say
         </h2>
         <div className="grid gap-12 md:grid-cols-12 md:items-start">
-          <Reveal className="md:col-span-7">
+          <ScrollIn className="md:col-span-7">
             <figure className="quote-block">
               <blockquote>&ldquo;{quote.excerpt}&rdquo;</blockquote>
               <figcaption className="mt-5 text-sm text-muted">
@@ -265,12 +260,12 @@ export default function HomePage() {
                 Read recommendations <ArrowRight aria-hidden className="size-4" />
               </Link>
             </figure>
-          </Reveal>
+          </ScrollIn>
           <Reveal delay={0.04} className="md:col-span-5">
             <h3 className="status-line">Competitions</h3>
             <ul className="ruled-list mt-3">
-              {topWins.map((w) => (
-                <li key={w.title} className="flex items-baseline justify-between gap-4 py-3">
+              {topWins.map((w, i) => (
+                <li key={w.title} className="win-row flex items-baseline justify-between gap-4 py-3" style={{ "--i": i } as React.CSSProperties}>
                   <span>
                     <span className="block font-medium">{w.title}</span>
                     <time dateTime={w.dateTime} className="block font-mono text-xs text-subtle">
@@ -320,10 +315,15 @@ export default function HomePage() {
 
       {/* Close: a big serif line and the email in a big pill */}
       <section aria-labelledby="cta-title" className="container-page pb-16 md:pb-24">
-        <Reveal className="closer">
-          <h2 id="cta-title" className="closer-title">
-            Hiring for business systems, operations or <span className="em-serif">automation</span>?
-          </h2>
+        <div className="closer">
+          <ScrollWords
+            id="cta-title"
+            className="closer-title"
+            words={[
+              { t: "Hiring" }, { t: "for" }, { t: "business" }, { t: "systems," }, { t: "operations" }, { t: "or" },
+              { t: "automation?", em: true },
+            ]}
+          />
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">
             Email is the fastest way to reach me. If you&apos;d rather start with the résumé, it&apos;s one page.
           </p>
@@ -341,7 +341,7 @@ export default function HomePage() {
               For recruiters <ArrowUpRight aria-hidden className="size-4" />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
     </>
   );

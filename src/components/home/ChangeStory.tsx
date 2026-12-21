@@ -52,20 +52,24 @@ function Story() {
         </ol>
 
         <div className="story-stage" aria-live="polite">
-          <p className="status-line">
-            {row.where} · {row.what}
-          </p>
+          <p className="status-line">{row.where}</p>
+          <p className="story-title">{row.what}</p>
           <div className="story-figures">
-            <motion.p className="story-before" style={{ opacity: beforeOpacity, scale: beforeScale }}>
-              <span className="sr-only">from </span>
-              {row.before}
-              <motion.span className="story-strike" style={{ scaleX: strike }} aria-hidden="true" />
-            </motion.p>
-            <motion.p className="story-after" style={{ opacity: afterOpacity, y: afterY }}>
-              <span className="sr-only">to </span>
+            {row.before && (
+              <motion.p key={`b-${i}`} className="story-before" style={{ opacity: beforeOpacity, scale: beforeScale }}>
+                <span className="sr-only">from </span>
+                {row.before}
+                <motion.span className="story-strike" style={{ scaleX: strike }} aria-hidden="true" />
+              </motion.p>
+            )}
+            <motion.p key={`a-${i}`} className="story-after" style={{ opacity: afterOpacity, y: afterY }}>
+              {row.before && <span className="sr-only">to </span>}
               <span className="mark">{row.after}</span>
             </motion.p>
           </div>
+          <motion.p className="story-note" style={{ opacity: afterOpacity }}>
+            {row.note}
+          </motion.p>
           <div className="story-bar" aria-hidden="true">
             <motion.span style={{ width: bar }} />
           </div>

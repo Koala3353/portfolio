@@ -81,7 +81,7 @@ export default function Navbar() {
         <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Primary">
           <Link href="/" className="group flex min-h-11 items-center gap-2.5 text-fg">
             <BrandMark className="size-8 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
-            <span className="font-display text-[1.35rem] leading-none">Keene Brigado</span>
+            <span className="whitespace-nowrap font-display text-[1.2rem] leading-none sm:text-[1.35rem]">Keene Brigado</span>
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
