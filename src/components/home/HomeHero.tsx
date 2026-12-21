@@ -32,33 +32,16 @@ export default function HomeHero() {
   return (
     <section ref={ref} aria-labelledby="home-title" className="hero">
       <div className="container-page">
-        <p className="hero-strip rise" style={{ "--i": 0 } as React.CSSProperties}>
-          <span className="flex items-center gap-2.5">
-            <span className="live-dot" aria-hidden="true" />
-            <span>{lookingFor.headline.replace(/\.$/, "")}</span>
-          </span>
-          <span className="hero-strip-sep" aria-hidden="true" />
-          <span className="whitespace-nowrap">
-            Manila, UTC+8
-            {clock && (
-              <>
-                {" · "}
-                <time suppressHydrationWarning>{clock}</time>
-              </>
-            )}
-          </span>
-        </p>
-
         <div className="hero-grid">
           <motion.div className="hero-copy" style={reduce ? undefined : { y: copyY, opacity: copyFade }}>
-            <h1 id="home-title" className="hero-name rise" style={{ "--i": 1 } as React.CSSProperties}>
+            <h1 id="home-title" className="hero-name rise" style={{ "--i": 0 } as React.CSSProperties}>
               Keene Brigado
             </h1>
-            <p className="hero-role rise" style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="hero-role rise" style={{ "--i": 1 } as React.CSSProperties}>
               <span>I fix </span>
               <CyclingWord words={lanes} />
             </p>
-            <p className="hero-intro rise" style={{ "--i": 3 } as React.CSSProperties}>
+            <p className="hero-intro rise" style={{ "--i": 2 } as React.CSSProperties}>
               I fix the{" "}
               <HoverPreview src="/projects/he-venue-explorer.jpg" caption="HE Venue Explorer, one of my builds">
                 systems
@@ -70,14 +53,14 @@ export default function HomeHero() {
               . Business Systems Consultant at <span className="mark whitespace-nowrap">Ritual Matcha</span>, which supplies matcha to{" "}
               <span className="mark whitespace-nowrap">500+ cafés</span> in the Philippines.
             </p>
-            <ul className="hero-stack rise" style={{ "--i": 4 } as React.CSSProperties} aria-label="Tools I use most">
+            <ul className="hero-stack rise" style={{ "--i": 3 } as React.CSSProperties} aria-label="Tools I use most">
               {heroStack.map((s) => (
                 <li key={s} className="pill-mono">
                   {s}
                 </li>
               ))}
             </ul>
-            <div className="hero-actions rise" style={{ "--i": 5 } as React.CSSProperties}>
+            <div className="hero-actions rise" style={{ "--i": 4 } as React.CSSProperties}>
               <Link href="/contact" className="btn btn-primary">
                 Get in touch
                 <BtnArrow />
@@ -87,6 +70,17 @@ export default function HomeHero() {
                 Download résumé
               </a>
             </div>
+            <p className="hero-note rise" style={{ "--i": 5 } as React.CSSProperties}>
+              {lookingFor.headline}
+              <br />
+              {clock ? (
+                <>
+                  It&apos;s <time suppressHydrationWarning>{clock}</time> in Manila (UTC+8) right now.
+                </>
+              ) : (
+                <>Based in Manila (UTC+8).</>
+              )}
+            </p>
           </motion.div>
 
           <motion.div className="hero-stage-col" style={reduce ? undefined : { y: stageY }}>

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { Rows, Shuffle } from "@phosphor-icons/react/dist/ssr";
 import { useRich3D } from "@/lib/useRich3D";
 import SheetsStill from "./SheetsStill";
 
@@ -85,7 +86,7 @@ export default function HeroStage() {
           <SheetsScene progress={progress} reduce={reduce} active={visible} onReady={() => setLive(true)} />
           {live && (
             <button type="button" className="hero-toggle" onClick={toggle} aria-pressed={sorted}>
-              <span className="live-dot" aria-hidden="true" />
+              {sorted ? <Shuffle aria-hidden className="size-4" /> : <Rows aria-hidden className="size-4" />}
               {sorted ? "Mess them up again" : "Sort the sheets"}
             </button>
           )}

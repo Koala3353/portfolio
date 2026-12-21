@@ -1,6 +1,6 @@
 import Reveal from "./Reveal";
 
-/** Standard top-of-page header: a one-line mono status, then the serif title. */
+/** Standard top-of-page header: a short mono line, then the serif title. */
 export default function PageHeader({
   title,
   status,
@@ -19,10 +19,7 @@ export default function PageHeader({
     <header className="container-page pb-10 pt-12 md:pb-14 md:pt-20">
       <Reveal>
         {status && (
-          <p className="status-line flex items-center gap-2.5">
-            <span className="live-dot" aria-hidden="true" />
-            {status}
-          </p>
+          <p className="status-line">{status}</p>
         )}
         <h1 className="mt-4 max-w-4xl text-[clamp(3rem,9vw,6.5rem)] leading-[0.95]">{title}</h1>
         {intro && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">{intro}</p>}

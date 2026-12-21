@@ -4,11 +4,13 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import Reveal from "@/components/Reveal";
 import HomeHero from "@/components/home/HomeHero";
-import Ledger from "@/components/home/Ledger";
+import ChangeStory from "@/components/home/ChangeStory";
+import ScrollIn from "@/components/motion/ScrollIn";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
-import LaneDoors from "@/components/home/LaneDoors";
+import LaneFolders from "@/components/home/LaneFolders";
+import ProjectPeek from "@/components/projects/ProjectPeek";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import BtnArrow from "@/components/ui/BtnArrow";
 import { basePath, site } from "@/lib/site";
@@ -45,10 +47,7 @@ const lanes = paths.map((p) => ({
   kicker: p.kicker,
   body: p.body,
   proof: [...p.proof],
-  work: p.work.map((slug) => {
-    const w = projectBySlug(slug);
-    return { slug: w.slug, title: w.title, year: w.year, href: w.preview ?? `/projects#${w.slug}`, external: !!w.preview };
-  }),
+  work: p.work.map(projectBySlug),
 }));
 
 /*
@@ -125,9 +124,7 @@ export default function HomePage() {
             What I changed
           </ScrollTitle>
         </Reveal>
-        <Reveal>
-          <Ledger />
-        </Reveal>
+        <ChangeStory />
         <Link href="/experience" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted link-underline">
           How each one happened <ArrowRight aria-hidden className="size-4" />
         </Link>
@@ -156,7 +153,7 @@ export default function HomePage() {
         </Reveal>
 
         {lead && (
-          <Reveal>
+          <ScrollIn>
             <article className="surface shot-card grid overflow-hidden lg:grid-cols-12">
               <div className="shot-lead min-w-0 lg:col-span-7">
                 <Shot project={lead.project} />
@@ -178,12 +175,13 @@ export default function HomePage() {
                 </div>
               </div>
             </article>
-          </Reveal>
+          </ScrollIn>
         )}
 
         <ul className="mt-5 grid gap-5 sm:grid-cols-2">
-          {others.map((c, i) => (
-            <Reveal as="li" key={c.slug} delay={i * 0.04}>
+          {others.map((c) => (
+            <li key={c.slug}>
+              <ScrollIn className="h-full">
               <article className="surface shot-card flex h-full flex-col overflow-hidden">
                 <Shot project={c.project} />
                 <div className="flex flex-1 flex-col p-6">
@@ -203,7 +201,8 @@ export default function HomePage() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+              </ScrollIn>
+            </li>
           ))}
         </ul>
 
@@ -212,18 +211,13 @@ export default function HomePage() {
           <ul className="ruled-list mt-3 grid md:grid-cols-2 md:gap-x-10">
             {also.map((w) => (
               <li key={w.slug}>
-                <a
-                  href={w.preview ?? w.github ?? `/projects#${w.slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex min-h-12 items-center justify-between gap-4 py-2"
-                >
+                <ProjectPeek project={w} className="group flex min-h-12 w-full items-center justify-between gap-4 py-2 text-left">
                   <span className="font-medium transition-colors group-hover:text-accent">{w.title}</span>
                   <span className="flex items-center gap-2 font-mono text-xs text-subtle">
                     {w.year} · {w.category}
                     <ArrowUpRight aria-hidden className="size-4" />
                   </span>
-                </a>
+                </ProjectPeek>
               </li>
             ))}
           </ul>
@@ -243,7 +237,7 @@ export default function HomePage() {
             Find the one you&apos;re hiring for. Each lists what I did and what I shipped.
           </p>
         </Reveal>
-        <LaneDoors lanes={lanes} />
+        <LaneFolders lanes={lanes} />
         <Link
           href="/services"
           className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
@@ -299,7 +293,8 @@ export default function HomePage() {
 
       {/* Work with me: client projects, second audience */}
       <section aria-labelledby="clients-title" className="container-page pb-24 md:pb-32">
-        <Reveal className="clients">
+        <ScrollIn>
+        <div className="clients">
           <div>
             <p className="status-line">Client projects</p>
             <ScrollTitle id="clients-title">
@@ -319,7 +314,8 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
+        </ScrollIn>
       </section>
 
       {/* Close: a big serif line and the email in a big pill */}

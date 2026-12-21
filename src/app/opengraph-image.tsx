@@ -19,19 +19,19 @@ export default function OpengraphImage() {
           alignItems: "center",
           gap: 52,
           padding: "0 72px",
-          color: "#f3ead8",
+          color: "#EDEAE3",
           fontFamily: "sans-serif",
           background:
-            "radial-gradient(60% 70% at 18% 30%, rgba(255,207,122,0.22), rgba(255,207,122,0) 70%), linear-gradient(135deg, #2c3566 0%, #1b2140 100%)",
+            "radial-gradient(60% 70% at 18% 30%, rgba(242,196,107,0.14), rgba(242,196,107,0) 70%), #111110",
         }}
       >
         <img src={mark} width={250} height={250} alt="" />
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, color: "#ffcf7a" }}>KEENE&apos;S DESK · MANILA</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#F2C46B" }}>Manila, UTC+8</div>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>
             Keene Brigado
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 29, lineHeight: 1.35, color: "#d9d4e8" }}>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 29, lineHeight: 1.35, color: "#A9A59C" }}>
             <span>Diagnoses how a business runs, then builds the fix.</span>
             <span>Open to remote roles in business systems, operations and automation.</span>
           </div>

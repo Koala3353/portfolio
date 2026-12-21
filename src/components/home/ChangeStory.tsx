@@ -1,0 +1,76 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { ledger } from "@/data/home";
+import { useRich3D } from "@/lib/useRich3D";
+import Ledger from "./Ledger";
+
+/**
+ * "What I changed" as a pinned scroll story on large screens: the panel stays put while you scroll
+ * through it, and for each change the old figure is struck out and the new one rises in its place.
+ * Scrolling is never held: the section is simply tall, and the sticky panel reads its position.
+ * Small phones, reduced motion and no WebGL get the plain ledger list instead.
+ */
+export default function ChangeStory() {
+  const rich = useRich3D();
+  return rich ? <Story /> : <Ledger />;
+}
+
+const n = ledger.length;
+
+function Story() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.35 });
+  const [i, setI] = useState(0);
+  useMotionValueEvent(p, "change", (v) => setI(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.9999)))));
+
+  // Progress inside the current change, 0 to 1.
+  const local = useTransform(p, (v) => Math.min(1, Math.max(0, v * n - Math.min(n - 1, Math.floor(v * n * 0.9999)))));
+  const strike = useTransform(local, [0.05, 0.35], [0, 1]);
+  const beforeOpacity = useTransform(local, [0.2, 0.5], [1, 0.35]);
+  const beforeScale = useTransform(local, [0.2, 0.55], [1, 0.7]);
+  const afterY = useTransform(local, [0.3, 0.62], ["40%", "0%"]);
+  const afterOpacity = useTransform(local, [0.3, 0.55], [0, 1]);
+  const bar = useTransform(p, [0, 1], ["0%", "100%"]);
+  const row = ledger[i];
+
+  return (
+    <div ref={ref} className="story" style={{ height: `${n * 65 + 40}vh` }}>
+      <div className="story-pin">
+        <ol className="story-list" aria-label="Changes">
+          {ledger.map((r, k) => (
+            <li key={r.what} data-on={k === i ? "" : undefined} data-done={k < i ? "" : undefined}>
+              <span className="font-mono text-xs text-subtle">0{k + 1}</span>
+              <span>
+                <span className="story-what">{r.what}</span>
+                <span className="story-where">{r.where}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="story-stage" aria-live="polite">
+          <p className="status-line">
+            {row.where} · {row.what}
+          </p>
+          <div className="story-figures">
+            <motion.p className="story-before" style={{ opacity: beforeOpacity, scale: beforeScale }}>
+              <span className="sr-only">from </span>
+              {row.before}
+              <motion.span className="story-strike" style={{ scaleX: strike }} aria-hidden="true" />
+            </motion.p>
+            <motion.p className="story-after" style={{ opacity: afterOpacity, y: afterY }}>
+              <span className="sr-only">to </span>
+              <span className="mark">{row.after}</span>
+            </motion.p>
+          </div>
+          <div className="story-bar" aria-hidden="true">
+            <motion.span style={{ width: bar }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

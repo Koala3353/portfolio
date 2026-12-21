@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { fredoka } from "@/components/desk/fonts";
 import Boot, { BOOT_SCRIPT } from "@/components/brand/boot";
 import ScrollGrid from "@/components/motion/ScrollGrid";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 
 const ui = Geist({ variable: "--font-ui", subsets: ["latin"] });
 // Instrument Serif ships in one weight, so headings get size, not boldness.
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* First-visit loading screen; hidden unless BOOT_SCRIPT shows it. */}
         <Boot />
         <ScrollGrid />
+        <SmoothScroll />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary"
