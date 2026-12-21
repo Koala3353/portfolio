@@ -79,9 +79,9 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/75 backdrop-blur-xl">
         <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Primary">
-          <Link href="/" className="group flex min-h-11 items-center gap-2.5 font-semibold tracking-tight text-fg">
+          <Link href="/" className="group flex min-h-11 items-center gap-2.5 text-fg">
             <BrandMark className="size-8 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
-            Keene Brigado
+            <span className="font-display text-[1.35rem] leading-none">Keene Brigado</span>
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
@@ -90,7 +90,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                className={`relative flex min-h-10 items-center rounded-full px-3.5 text-sm transition-colors ${
                   isActive(link.href) ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
@@ -110,7 +110,7 @@ export default function Navbar() {
                 onClick={() => setMoreOpen((o) => !o)}
                 aria-expanded={moreOpen}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm transition-colors hover:text-fg ${
+                className={`flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm transition-colors hover:text-fg ${
                   moreActive ? "text-fg" : "text-muted"
                 }`}
               >
@@ -133,7 +133,7 @@ export default function Navbar() {
                           key={link.href}
                           href={link.href}
                           aria-current={isActive(link.href) ? "page" : undefined}
-                          className={`block rounded-xl px-3 py-2 text-sm transition-colors ${
+                          className={`flex min-h-11 items-center rounded-xl px-3 text-sm transition-colors ${
                             isActive(link.href) ? "bg-surface-2 text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"
                           }`}
                         >
@@ -149,7 +149,7 @@ export default function Navbar() {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setCmdOpen(true)}
-              className="hidden h-9 items-center gap-2 rounded-full border border-line px-3 text-sm text-subtle transition-colors hover:text-fg lg:flex"
+              className="hidden h-10 items-center gap-2 rounded-full border border-line px-3 text-sm text-subtle transition-colors hover:text-fg lg:flex"
               aria-label="Open command menu"
             >
               <MagnifyingGlass size={15} />
@@ -163,7 +163,7 @@ export default function Navbar() {
               <MagnifyingGlass size={18} />
             </button>
             <ThemeButton />
-            <Link href="/contact" className="btn btn-primary ml-2 hidden h-9 px-4 text-sm md:inline-flex">
+            <Link href="/contact" className="btn btn-primary ml-2 hidden min-h-10 px-4 text-sm md:inline-flex">
               Get in touch
             </Link>
             <button
@@ -219,7 +219,7 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
-                      className={`rounded-xl px-4 py-3 text-lg transition-colors ${
+                      className={`rounded-xl px-4 py-2.5 font-display text-2xl transition-colors ${
                         isActive(link.href) ? "bg-surface-2 text-fg" : "text-muted hover:text-fg"
                       }`}
                     >

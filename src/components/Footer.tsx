@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="mt-24 border-t border-line">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
-          <p className="font-semibold">{site.name}</p>
+          <p className="font-display text-3xl leading-none">{site.name}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             Management Engineering at Ateneo de Manila University, based in Manila, Philippines. Open to remote
             roles in business systems, operations and automation.
@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer: explore">
-          <p className="text-sm font-medium">Explore</p>
+          <p className="status-line">Explore</p>
           <ul className="mt-2">
             {primaryNav.map((l) => (
               <li key={l.href}>
@@ -48,7 +48,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Footer: more">
-          <p className="text-sm font-medium">More</p>
+          <p className="status-line">More</p>
           <ul className="mt-2">
             {secondaryNav.map((l) => (
               <li key={l.href}>
@@ -61,7 +61,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="container-page flex flex-col items-start justify-between gap-2 border-t border-line py-6 text-xs text-subtle sm:flex-row sm:items-center">
-        <p>© {new Date().getFullYear()} {site.name}</p>
+        <p className="font-mono">© {new Date().getFullYear()} {site.name} · Manila, UTC+8</p>
         <p>
           Press <kbd className="rounded border border-line px-1 font-mono">⌘K</kbd> to jump anywhere.
         </p>

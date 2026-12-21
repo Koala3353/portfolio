@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Sans, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 import { fredoka } from "@/components/desk/fonts";
 import Boot, { BOOT_SCRIPT } from "@/components/brand/boot";
+import ScrollGrid from "@/components/motion/ScrollGrid";
 
-const ui = Instrument_Sans({ variable: "--font-ui", subsets: ["latin"] });
-const display = Newsreader({ variable: "--font-display-face", subsets: ["latin"] });
+const ui = Geist({ variable: "--font-ui", subsets: ["latin"] });
+// Instrument Serif ships in one weight, so headings get size, not boldness.
+const display = Instrument_Serif({
+  variable: "--font-display-face",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -31,8 +38,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f1e6" },
-    { media: "(prefers-color-scheme: dark)", color: "#10132a" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#111110" },
   ],
 };
 
@@ -68,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh flex flex-col">
         {/* First-visit loading screen; hidden unless BOOT_SCRIPT shows it. */}
         <Boot />
+        <ScrollGrid />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary"

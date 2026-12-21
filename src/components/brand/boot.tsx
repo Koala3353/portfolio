@@ -10,9 +10,6 @@ export default function Boot() {
       <div className="boot-stage">
         <div className="boot-mark" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
         <p className="boot-name">Keene Brigado</p>
-        <div className="boot-bar">
-          <i />
-        </div>
       </div>
     </div>
   );
@@ -20,8 +17,8 @@ export default function Boot() {
 
 /**
  * Runs in <head> before anything paints. First visit in a browser tab (or any page with ?intro): show the loading
- * screen (html[data-boot="show"]) for one second while the logo builds itself, then hide it
- * (sooner on a click). The page keeps loading underneath, so it never holds a visitor past 1s.
+ * screen (html[data-boot="show"]) for 650 ms while the logo builds itself, then hide it
+ * (sooner on a click). The page keeps loading underneath, so it never holds a visitor past 700 ms.
  */
 export const BOOT_SCRIPT = `(function(){
 var root=document.documentElement;
@@ -31,6 +28,6 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 root.dataset.boot='show';
 var gone=false;
 function leave(){if(gone)return;gone=true;root.dataset.boot='done';}
-setTimeout(leave,reduce?250:1000);
+setTimeout(leave,reduce?200:650);
 document.addEventListener('click',leave,{once:true});
 })();`;
