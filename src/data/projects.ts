@@ -77,9 +77,9 @@ export const projects: Project[] = [
     "title": "RMC Platform",
     "year": "2026",
     "category": "Web",
-    "description": "Ritual Matcha Co.'s internal platform, which moves the company's operations off Google Sheets and Apps Script onto Postgres and a web app, one system at a time. Built with Astro on Cloudflare Workers and Supabase Postgres, with Google sign-in and row-level security. Private company code, so there is no public link.",
+    "description": "Ritual Matcha Co.'s internal platform, which moved the company's operations off Google Sheets and Apps Script and onto Postgres and a web app in about two months. Built with Astro on Cloudflare Workers and Supabase Postgres, with Google sign-in and row-level security. Private company code, so there is no public link.",
     "problem": "Ritual Matcha ran on 10+ Google Sheets held together by Apps Script, and the sheets rarely agreed with each other.",
-    "fix": "I proposed moving it onto a Postgres database and web app, and we're migrating one system at a time, with sign-in and row-level security built in.",
+    "fix": "So I proposed one Postgres database and web app, with sign-in and row-level security built in, and it went live in September 2026, about two months later. I moved each system across only after checking its records against the old sheets.",
     "result": "10+ → 1",
     "resultLabel": "sheets into one database"
   },

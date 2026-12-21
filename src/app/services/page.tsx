@@ -8,7 +8,7 @@ import ScrollTitle from "@/components/motion/ScrollTitle";
 import BtnArrow from "@/components/ui/BtnArrow";
 import CopyEmailButton from "@/components/services/CopyEmailButton";
 import { site } from "@/lib/site";
-import { lookingFor, quickFacts, reasons, recruiterSummary, services } from "@/data/services";
+import { availability, lookingFor, quickFacts, reasons, recruiterSummary, services } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "For recruiters",
@@ -34,6 +34,26 @@ export default function ServicesPage() {
           <CopyEmailButton email={site.email} />
         </div>
       </PageHeader>
+
+      {/* What kind of hire: the first thing a recruiter asks */}
+      <section id="availability" aria-labelledby="avail-title" className="container-page scroll-mt-28 pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">Availability</p>
+          <ScrollTitle id="avail-title">
+            What I can take on <span className="em-serif">now</span>
+          </ScrollTitle>
+        </div>
+        <Reveal>
+          <dl className="avail-list mt-10">
+            {availability.rows.map((r) => (
+              <div key={r.label} className="avail-row">
+                <dt>{r.label}</dt>
+                <dd>{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </section>
 
       {/* Proof first: four numbers from the résumé */}
       <section aria-labelledby="facts-title" className="container-page pb-24 md:pb-32">

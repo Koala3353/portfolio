@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageCloser from "@/components/PageCloser";
+import RmcDiagram from "@/components/projects/RmcDiagram";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
@@ -30,6 +31,24 @@ export default function ProjectsPage() {
         title="Projects"
         intro={`The ${featuredProjects.length} I'd show first, then everything since ${CUTOFF}. My Discord bot work from ${earlierYears.replace("-", " to ")} is at the bottom.`}
       />
+
+      <section aria-labelledby="rmc-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">The one I&apos;d talk about in an interview</p>
+          <ScrollTitle id="rmc-title">
+            Ritual Matcha, from <span className="em-serif">spreadsheets</span>{" "}to one system
+          </ScrollTitle>
+          <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
+            Ritual Matcha supplies matcha to 500+ cafés in the Philippines, and its orders, stock and sales lived in more
+            than ten Google Sheets that kept disagreeing. As an intern, I noticed the dashboards were already taking two
+            minutes to load, so I proposed one database. The founders put me in charge, and it went live in September
+            2026, about two months later, with no new hires and no new software spend.
+          </p>
+        </div>
+        <Reveal className="mt-10">
+          <RmcDiagram />
+        </Reveal>
+      </section>
 
       <section aria-labelledby="problems-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">

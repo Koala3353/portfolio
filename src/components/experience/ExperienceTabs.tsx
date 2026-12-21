@@ -8,7 +8,7 @@ import ExperienceEntry from "./ExperienceEntry";
 import WinEntry from "./WinEntry";
 
 type Filter = "all" | ExperienceCategory | "competitions";
-const filters: Filter[] = ["all", "work", "leadership", "competitions"];
+const filters: Filter[] = ["work", "leadership", "competitions", "all"];
 const label = (f: Filter) => (f === "all" ? "All" : f === "competitions" ? "Competitions" : categoryLabels[f]);
 
 type Item =
@@ -19,14 +19,14 @@ type Item =
 const sortKey = (d: string) => (d.length === 4 ? `${d}-00` : d.slice(0, 7));
 
 export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wins: Achievement[] }) {
-  const [active, setActive] = useState<Filter>("all");
+  const [active, setActive] = useState<Filter>("work");
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const items: Item[] = [
     ...entries.map((entry) => ({ kind: "role" as const, date: entry.start, cat: entry.category as Filter, entry })),
     ...wins.map((a) => ({ kind: "win" as const, date: a.dateTime, cat: "competitions" as Filter, a })),
   ].sort((x, y) => sortKey(y.date).localeCompare(sortKey(x.date)));
-  // /experience#competitions (or #work, #leadership) opens with that filter on
+  // Opens on Work so recruiters see jobs first; /experience#competitions (or #leadership, #all) opens with that filter on
   useEffect(() => {
     const h = location.hash.slice(1) as Filter;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the URL once on load

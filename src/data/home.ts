@@ -46,7 +46,7 @@ export const ledger: {
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     side: "0 records lost · 0 new hires",
     after: "2 months",
-    note: "It went from proposal to live in **two months**, with *no new hires and no new software spend*. To get there, I __directed AI coding agents under close review__, managed one intern, and moved every record across **without losing a single one**.",
+    note: "It went from proposal to live in **two months** and has run the business __since September 2026__, built on Supabase Postgres and Cloudflare with *no new hires and no new software spend*. To get there, I __directed AI coding agents under close review__, managed one intern, and moved every record across **without losing a single one**.",
   },
   {
     what: "Built the financial model that got a joint venture approved",
@@ -56,18 +56,18 @@ export const ledger: {
     note: "I built an __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos**, or tens of thousands of US dollars a month, and leadership used it to *approve the launch*.",
   },
   {
-    what: "Ran recruitment for a university student organization",
-    where: "Ateneo Celadon · student org at Ateneo de Manila University",
-    side: "+24% on last year",
-    after: "832 members",
-    note: "I __directed a 44-person team__ across 6 committees. Together we beat last year by **24%** and brought in **5-figure peso revenue on about a tenth of that in costs**, *even with record typhoon class suspensions*.",
+    what: "Took Ritual Matcha's purchase orders off paper",
+    where: "Ritual Matcha Co. · as a sales operations intern",
+    before: "1 week",
+    after: "Same day",
+    note: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. I __digitized the whole flow__, so they now clear the same day. While I was at it, I rebuilt the receiving tool, and logging a delivery dropped **from 8 minutes to 1**.",
   },
   {
-    what: "Built an applicant portal for a student leadership camp",
-    where: "Management Engineering Association · Ateneo de Manila University",
-    before: "~85",
-    after: "142 applicants",
-    note: "I proposed the association's __first custom applicant portal__ and then led the build. That year, applications hit *a record*, **up 67%** on the year before.",
+    what: "Automated a client's payroll report",
+    where: "Amada Corporation · freelance data processing",
+    before: "1 business day",
+    after: "Under 20 min",
+    note: "Payroll reporting and audit checks took **a full business day** every time. I __automated both in Python__, and the same report now takes *under 20 minutes*, **with full compliance**.",
   },
 ];
 
@@ -79,7 +79,7 @@ export const traits: { title: string; body: string }[] = [
   },
   {
     title: "I go looking for what's broken",
-    body: "As an intern at Ritual Matcha, I noticed the dashboards took 2 minutes to load and would likely start timing out within a year. I flagged it before it became a problem, proposed one database, and now I lead the move.",
+    body: "As an intern at Ritual Matcha, I noticed the dashboards took 2 minutes to load and would likely start timing out within a year. I flagged it before it became a problem and proposed one database. The founders put me in charge, and I delivered it in about two months.",
   },
   {
     title: "I propose it, then build it end to end",

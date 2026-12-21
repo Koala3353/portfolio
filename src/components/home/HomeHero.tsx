@@ -11,6 +11,7 @@ import MessySheets from "./MessySheets";
 import HoverPreview from "./HoverPreview";
 import HeroStage from "./HeroStage";
 import { site } from "@/lib/site";
+import { availability } from "@/data/services";
 
 const lanes = ["business systems", "operations", "automation"] as const;
 
@@ -61,6 +62,12 @@ export default function HomeHero() {
                 Download résumé
               </a>
             </div>
+            <p className="hero-avail rise" style={{ "--i": 4 } as React.CSSProperties}>
+              {availability.short}.{" "}
+              <Link href="/services#availability" className="link-underline">
+                Hours and details
+              </Link>
+            </p>
           </motion.div>
 
           <motion.div className="hero-stage-col" style={reduce ? undefined : { y: stageY }}>

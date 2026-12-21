@@ -257,6 +257,11 @@ html.lenis, html.lenis body { height: auto; }
 .hero-em { font-size: 1.12em; color: var(--fg); }
 .hero-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; font-size: 0.875rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
+.hero-avail { margin-top: 1.25rem; font-size: 0.875rem; line-height: 1.5; color: var(--muted); a { color: var(--fg); } }
+.avail-list { display: grid; border-top: 1px solid var(--line); }
+.avail-row { display: grid; gap: 0.35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { grid-template-columns: 11rem 1fr; gap: 2rem; } }
+.avail-row dt { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); padding-top: 0.2rem; }
+.avail-row dd { max-width: 62ch; line-height: 1.6; }
 .hero-stage-col { min-width: 0; }
 .hero-note { margin-top: 1.75rem; max-width: 46ch; font-size: 0.875rem; line-height: 1.6; color: var(--subtle); }
 .hero-note time { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
@@ -401,14 +406,6 @@ html.lenis, html.lenis body { height: auto; }
 .lane-item:hover .lane-item-arrow { transform: translate(2px, -2px); color: var(--fg); }
 
 /* How I work (Traits): pinned heading, habits scrolling past */
-.traits { display: grid; gap: 2.5rem; @media (width >= 1024px) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; } }
-.traits-head { @media (width >= 1024px) { position: sticky; top: 7rem; align-self: start; } }
-.traits-list { display: grid; }
-.trait { position: relative; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1rem; padding: 1.75rem 0 2rem; }
-.trait-line { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--fg); opacity: 0.35; transform-origin: left; }
-.trait-num { grid-row: span 2; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); padding-top: 0.5rem; }
-.trait-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.02; letter-spacing: -0.01em; }
-.trait-body { margin-top: 0.75rem; max-width: 52ch; line-height: 1.6; color: var(--muted); }
 
 /* Project preview window (ProjectPeek): grows in from small, fades the page behind it */
 .peek-dialog {
@@ -619,11 +616,9 @@ html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0
 /* Competition rows slide in one after another as the list scrolls into view (CSS scroll-driven, falls back to static) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .win-row { animation: win-in linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 6%) cover 30%; }
     .closer-pill { animation: pill-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
   }
 }
-@keyframes win-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes pill-in { from { opacity: 0.2; transform: scale(0.88); } to { opacity: 1; transform: none; } }
 
 /* Competitions photos (OnStage) */
@@ -824,3 +819,20 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 }
 @keyframes ref-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(224 87 76 / 0.5); } 50% { box-shadow: 0 0 0 10px rgb(224 87 76 / 0); } }
 @keyframes cell-flicker { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.3; } }
+
+/* Ritual Matcha before/after diagram (projects page) */
+.rmc { padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); }
+.rmc-grid { display: grid; gap: 1.25rem; align-items: stretch; @media (width >= 1024px) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem; } }
+.rmc-col { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.rmc-head { font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; }
+.rmc-arrow { width: 1.5rem; height: 1.5rem; color: var(--accent); justify-self: center; align-self: center; transform: rotate(90deg); @media (width >= 1024px) { transform: none; } }
+.rmc-sheets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rmc-sheet { position: relative; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 0.35rem; background: var(--surface-2); font-family: var(--font-mono); font-size: 0.75rem; transform: rotate(calc((var(--i) - 3) * 1.1deg)); }
+.rmc-err { margin-left: 0.4rem; color: #c2410c; font-weight: 600; }
+[data-theme="dark"] .rmc-err { color: #fb923c; }
+.rmc-note { font-size: 0.875rem; line-height: 1.55; color: var(--muted); }
+.rmc-core { padding: 1rem; border-radius: 1rem; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.rmc-db { position: relative; display: grid; gap: 0.2rem; padding: 1.4rem 1rem 1rem; border: 1px solid var(--line); border-radius: 0 0 50% 50% / 0 0 1rem 1rem; background: var(--surface); text-align: center; }
+.rmc-db-top { position: absolute; left: -1px; right: -1px; top: -0.6rem; height: 1.2rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); }
+.rmc-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; li { padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.75rem; } }
+.rmc-apps { display: grid; gap: 0.4rem; li { padding: 0.55rem 0.8rem; border-radius: 0.6rem; border: 1px solid var(--line); background: var(--surface-2); font-size: 0.875rem; } }

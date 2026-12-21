@@ -18,7 +18,7 @@ export const story: { title: string; body: string }[] = [
   },
   {
     title: "Now",
-    body: "I run business systems at Ritual Matcha, which supplies matcha to 500+ cafés in the Philippines. I joined in March 2026 as a sales ops intern and fixed the Google Sheets the company ran on. Then I flagged that they'd start timing out within a year and proposed moving everything to one database. The founders put me in charge, with an intern to lead. Two months in, it handles 9-figure (PHP) Shopify sales and hundreds of transactions a day, and not one record was lost in the move.",
+    body: "I run business systems at Ritual Matcha, which supplies matcha to 500+ cafés in the Philippines. I joined in March 2026 as a sales ops intern and fixed the Google Sheets the company ran on. Then I flagged that they'd start timing out within a year and proposed moving everything to one database. The founders put me in charge, with an intern to lead. It went live in September 2026, about two months later, and now handles 9-figure (PHP) Shopify sales and hundreds of transactions a day. Not one record was lost in the move.",
   },
   {
     title: "School",

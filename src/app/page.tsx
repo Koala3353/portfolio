@@ -11,7 +11,6 @@ import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
 import LaneTabs from "@/components/home/LaneTabs";
-import Traits from "@/components/home/Traits";
 import OnStage from "@/components/home/OnStage";
 import ProblemFix from "@/components/projects/ProblemFix";
 import ProjectPeek from "@/components/projects/ProjectPeek";
@@ -21,7 +20,6 @@ import { basePath, site } from "@/lib/site";
 import { caseStudies, alsoBuilt, paths, workWithMe } from "@/data/home";
 import { projects, type Project } from "@/data/projects";
 import { testimonials } from "@/data/testimonials";
-import { achievementGroups } from "@/data/achievements";
 
 export const metadata: Metadata = {
   title: { absolute: site.title },
@@ -41,7 +39,6 @@ const projectBySlug = (slug: string) => {
 };
 
 /** The five case competitions, each with the first sentence of its description as context. */
-const topWins = achievementGroups[0].items.slice(0, 5).map((w) => ({ ...w, context: w.description.split(/(?<=\.)\s/)[0] }));
 const quote = testimonials.find((t) => t.name === "Melvin Martinez") ?? testimonials[0];
 
 const also = alsoBuilt.map(projectBySlug);
@@ -121,11 +118,6 @@ export default function HomePage() {
         <Link href="/experience" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted link-underline">
           How each one happened <ArrowRight aria-hidden className="size-4" />
         </Link>
-      </section>
-
-      {/* How I work: the habits behind the numbers */}
-      <section aria-labelledby="traits-title" className="container-page pb-24 md:pb-32">
-        <Traits />
       </section>
 
       {/* Selected work: real screenshots, one figure each */}
@@ -253,7 +245,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* Competitions: photos from the stage, then the placements */}
+      {/* Competitions: photos from the stage */}
       <section aria-labelledby="stage-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">
           <p className="status-line">Competitions</p>
@@ -261,34 +253,15 @@ export default function HomePage() {
             Team leader in every case <span className="em-serif">competition</span>{" "}I&apos;ve entered
           </ScrollTitle>
         </div>
-        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-8">
-            <OnStage />
-          </div>
-          <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <h3 className="status-line">Placements</h3>
-            <ul className="ruled-list mt-3">
-              {topWins.map((w, i) => (
-                <li key={w.title} className="win-row flex items-baseline justify-between gap-4 py-3" style={{ "--i": i } as React.CSSProperties}>
-                  <span>
-                    <span className="block font-medium">{w.title}</span>
-                    <span className="mt-1 block text-sm leading-snug text-muted">{w.context}</span>
-                    <time dateTime={w.dateTime} className="mt-1 block font-mono text-xs text-subtle">
-                      {w.date}
-                    </time>
-                  </span>
-                  <span className="shrink-0 font-mono text-sm">{w.placement}</span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/experience#competitions"
-              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium link-underline"
-            >
-              Every competition result <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
+        <div className="mt-12">
+          <OnStage />
         </div>
+        <Link
+          href="/experience#competitions"
+          className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
+        >
+          Every competition result <ArrowRight aria-hidden className="size-4" />
+        </Link>
       </section>
 
       {/* One recommendation, set large */}

@@ -49,7 +49,7 @@ export const achievementGroups: AchievementGroup[] = [
         dateTime: "2026-09",
         role: "Team Leader",
         description:
-          "Finished as an International Semifinalist in Case Consilium 2026: The Ultimate Strategy Case Competition, ranking in the top 4% of 5,861+ global participants with a proposal spanning strategic market entry, financial feasibility, and implementation planning.",
+          "Made the international semifinals of Case Consilium 2026, a global strategy case competition, which put us in the top 4% of 5,861+ entrants. Our proposal covered how to enter the market, whether the numbers worked, and how to roll it out.",
       },
       {
         placement: "1st Runner-Up",
@@ -59,7 +59,7 @@ export const achievementGroups: AchievementGroup[] = [
         dateTime: "2026-08",
         role: "Team Leader",
         description:
-          "Led a team of first-time case competitors to 2nd place overall against teams of older university students, spearheading strategy and research behind an integrated marketing plan presented in the final round.",
+          "Led a team of first-time case competitors to 2nd place overall against older university students. I drove the strategy and research behind the marketing plan we presented in the final round.",
       },
       {
         placement: "Top 24",

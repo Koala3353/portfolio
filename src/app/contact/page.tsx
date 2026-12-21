@@ -8,6 +8,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import { contactChannels, contactIntro } from "@/data/contact";
 import { site } from "@/lib/site";
+import { availability } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -59,7 +60,7 @@ export default function ContactPage() {
                   <LocalTime />
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  I work remotely, so time zones are fine. Say where you are and I&apos;ll fit around it.
+                  {availability.rows[2].text}{" "}{availability.rows[3].text}
                 </p>
               </div>
               <div className="border-l-2 border-line pl-5">

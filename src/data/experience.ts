@@ -62,7 +62,7 @@ const entries: ExperienceEntry[] = [
     bullets: [
       "Built an end-to-end financial model for a joint venture projecting seven-figure (PHP) monthly EBITDA, securing leadership approval to launch",
       "Built an n8n CRM pipeline automating 1,000+ messages a week over SMS and Viber, a messaging app widely used in the Philippines, removing manual outreach",
-      "Tracked funnel KPIs across marketing, product and operations, and built dashboards to streamline reporting for leadership",
+      "Tracked funnel numbers across marketing, product and operations, and built dashboards that made reporting to leadership simpler",
     ],
     tags: ["Financial Modeling", "n8n", "Dashboards"],
   },
@@ -115,7 +115,7 @@ const entries: ExperienceEntry[] = [
     bullets: [
       "Founded a dev studio at 13 and grew it to 30+ clients across the US, UK and Singapore, with repeat business, earning six-figure (PHP) profit on pitch and portfolio alone",
       "Shipped Discord bots and websites reaching 10K+ users, including a system for a company serving 700+ clients, delivering most projects within a week through a reusable framework that cut build time 40%",
-      "Created data summarization tools for multiple companies, streamlining their data analysis and reporting",
+      "Built data summary tools for several companies, so they no longer had to summarize their data by hand",
       "Managed every client relationship end to end, from scoping to delivery",
     ],
     tags: ["Java", "JavaScript", "Full-Stack Development"],
@@ -167,7 +167,7 @@ const entries: ExperienceEntry[] = [
     org: "Ateneo Celadon", role: "Recruitment and Secretariat Committee and Research Analyst, Celaball '26", category: "leadership",
     start: "2025-09", end: "2026-06",
     bullets: [
-      "Led event logistics by designing and deploying a centralized table reservation system in Google Workspace, streamlining seat allocation for 70+ attendees",
+      "Ran event logistics and built a table reservation system in Google Workspace, so seating for 70+ guests was managed in one place",
       "Managed documentation and compliance by developing and distributing event forms, including parental consent and registration, in line with organizational guidelines",
     ],
     tags: ["Data Analytics", "Google Apps Script"],
@@ -176,7 +176,7 @@ const entries: ExperienceEntry[] = [
     org: "Ateneo Celadon", role: "Operations Committee and Research Analyst, Rose Sale '26", category: "leadership",
     start: "2025-09", end: "2026-03",
     bullets: [
-      "Engineered a full-stack e-commerce website with real-time Google Sheets integration (replacing legacy Google Forms), serving about 850 unique users",
+      "Built an online store that writes orders straight into Google Sheets, replacing the old Google Forms, and about 850 people used it",
       "Developed an automated Delivery Portal using Google Apps Script to manage end-to-end fulfillment, increasing delivery volume by 35% and eliminating manual data entry for runners",
       "Authored a project audit report with data-driven recommendations to optimize resource allocation and operational efficiency for future iterations",
     ],
