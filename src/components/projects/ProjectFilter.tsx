@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ListBullets, SquaresFour } from "@phosphor-icons/react/dist/ssr";
+import ProjectList from "@/components/projects/ProjectList";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { categories, type Project, type ProjectCategory } from "@/data/projects";
@@ -9,6 +11,7 @@ type Filter = "All" | ProjectCategory;
 
 export default function ProjectFilter({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
+  const [view, setView] = useState<"list" | "grid">("list");
   const reduce = useReducedMotion();
 
   const counts = Object.fromEntries(
@@ -22,6 +25,7 @@ export default function ProjectFilter({ projects }: { projects: Project[] }) {
 
   return (
     <div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
       <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
         {options.map((o) => {
           const active = filter === o.key;
@@ -41,6 +45,18 @@ export default function ProjectFilter({ projects }: { projects: Project[] }) {
           );
         })}
       </div>
+      <div role="group" aria-label="Layout" className="view-toggle">
+        {([
+          ["list", "List", ListBullets],
+          ["grid", "Grid", SquaresFour],
+        ] as const).map(([key, label, Icon]) => (
+          <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}>
+            <Icon aria-hidden className="size-4" />
+            {label}
+          </button>
+        ))}
+      </div>
+      </div>
 
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} projects
@@ -52,6 +68,10 @@ export default function ProjectFilter({ projects }: { projects: Project[] }) {
           <button type="button" onClick={() => setFilter("All")} className="mt-3 text-sm text-accent link-underline">
             Show all projects
           </button>
+        </div>
+      ) : view === "list" ? (
+        <div className="mt-8">
+          <ProjectList projects={visible} />
         </div>
       ) : (
         <motion.ul layout={!reduce} className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

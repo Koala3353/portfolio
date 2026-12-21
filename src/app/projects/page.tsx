@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
+import ScrollTitle from "@/components/motion/ScrollTitle";
 import EarlierWork from "@/components/projects/EarlierWork";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectFilter from "@/components/projects/ProjectFilter";
@@ -21,15 +22,19 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PageHeader seed={4}
+      <PageHeader
+        status={`${projects.length} projects since 2021`}
         title="Projects"
         intro={`The ${featuredProjects.length} I'd show first, then everything since ${CUTOFF}. My Discord bot work from ${earlierYears.replace("-", " to ")} is at the bottom.`}
       />
 
       <section aria-labelledby="start-here" className="container-page pb-20">
-        <h2 id="start-here" className="text-2xl font-semibold md:text-3xl">
-          Start here
-        </h2>
+        <div className="section-head">
+          <p className="status-line">The {featuredProjects.length} I&apos;d show first</p>
+          <ScrollTitle id="start-here">
+            Start <span className="em-serif">here</span>
+          </ScrollTitle>
+        </div>
         <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.05}>
@@ -40,9 +45,12 @@ export default function ProjectsPage() {
       </section>
 
       <section aria-labelledby="all-projects" className="container-page pb-16">
-        <h2 id="all-projects" className="mb-8 text-2xl font-semibold md:text-3xl">
-          Everything since {CUTOFF}
-        </h2>
+        <div className="section-head mb-10">
+          <p className="status-line">{recent.length} projects, newest first</p>
+          <ScrollTitle id="all-projects">
+            Everything since {CUTOFF}
+          </ScrollTitle>
+        </div>
         <ProjectFilter projects={recent} />
       </section>
 
@@ -51,21 +59,22 @@ export default function ProjectsPage() {
       </section>
 
       <section aria-labelledby="timeline-title" className="container-page pb-28">
-        <Reveal>
-          <h2 id="timeline-title" className="text-2xl font-semibold md:text-3xl">
-            How the work changed
-          </h2>
-        </Reveal>
-        <ol className="mt-8 divide-y divide-line border-y border-line">
+        <div className="section-head">
+          <p className="status-line">Year by year</p>
+          <ScrollTitle id="timeline-title">
+            How the work <span className="em-serif">changed</span>
+          </ScrollTitle>
+        </div>
+        <ol className="mt-10 divide-y divide-line border-t border-fg border-b border-b-line">
           {eras.map((e) => {
             const count = projects.filter((p) => p.year === e.year).length;
             return (
-              <Reveal as="li" key={e.year} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
+              <Reveal as="li" key={e.year} className="grid gap-3 py-8 md:grid-cols-12 md:gap-8">
                 <p className="font-mono text-sm text-subtle md:col-span-3">
-                  <time>{e.year}</time>
-                  {e.label && <span className="block">{e.label}</span>}
+                  <time className="block font-display text-4xl not-italic leading-none text-fg">{e.year}</time>
+                  {e.label && <span className="mt-2 block">{e.label}</span>}
                 </p>
-                <p className="max-w-[65ch] leading-relaxed text-muted md:col-span-7">{e.subtitle}</p>
+                <p className="max-w-[65ch] text-lg leading-relaxed text-muted md:col-span-7">{e.subtitle}</p>
                 <p className="tabular font-mono text-sm text-subtle md:col-span-2 md:text-right">
                   {count} {count === 1 ? "project" : "projects"}
                 </p>

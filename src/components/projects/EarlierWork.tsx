@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectList from "@/components/projects/ProjectList";
 import type { Project } from "@/data/projects";
 
 /** Older projects, collapsed by default. Opens itself when a link points at one of them (#slug). */
@@ -24,8 +24,8 @@ export default function EarlierWork({ projects, years }: { projects: Project[]; 
     <details ref={ref} className="group border-y border-line">
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
         <span>
-          <span className="text-xl font-semibold">Earlier work, {years}</span>
-          <span className="mt-1 block text-sm text-muted">
+          <span className="font-display text-3xl leading-none md:text-4xl">Earlier work, {years}</span>
+          <span className="mt-2 block text-sm text-muted">
             {projects.length} Discord bots and small tools from when I started freelancing.
           </span>
         </span>
@@ -33,13 +33,9 @@ export default function EarlierWork({ projects, years }: { projects: Project[]; 
           +
         </span>
       </summary>
-      <ul className="grid grid-cols-1 gap-4 pb-8 pt-2 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <li key={p.slug} id={p.slug} className="scroll-mt-28 target:[&>article]:border-accent">
-            <ProjectCard project={p} />
-          </li>
-        ))}
-      </ul>
+      <div className="pb-8 pt-2">
+        <ProjectList projects={projects} />
+      </div>
     </details>
   );
 }

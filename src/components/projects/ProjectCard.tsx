@@ -28,7 +28,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           className="-mr-1 -mt-1 size-10 shrink-0 text-subtle transition-colors group-hover:text-fg"
         />
       </div>
-      <h3 className="mt-2 text-lg font-semibold">{p.title}</h3>
+      <h3 className="mt-3 font-display text-[1.75rem] leading-[1.05]">{p.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
       <div className="mt-5 flex flex-wrap gap-x-5 border-t border-line pt-2 text-sm">
         {!p.github && !p.preview && <span className="py-3 text-subtle">Private, no public link</span>}
