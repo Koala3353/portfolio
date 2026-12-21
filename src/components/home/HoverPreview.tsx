@@ -6,16 +6,19 @@ import { basePath } from "@/lib/site";
 const finePointer = "(hover: hover) and (pointer: fine)";
 
 /**
- * A word that shows a small screenshot beside it on hover, for mouse users only.
+ * A word that shows a small screenshot or drawing beside it on hover, for mouse users only.
  * The image is not in the HTML: it is created on the first hover, so touch devices never load it.
  */
 export default function HoverPreview({
   children,
   src,
+  visual,
   caption,
 }: {
   children: React.ReactNode;
-  src: string;
+  /** A screenshot path, or pass `visual` for a drawing. */
+  src?: string;
+  visual?: React.ReactNode;
   caption: string;
 }) {
   const [fine, setFine] = useState(false);
@@ -36,8 +39,10 @@ export default function HoverPreview({
       {children}
       {armed && (
         <span className="peek-card" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative preview, loaded on hover only */}
-          <img src={`${basePath}${src}`} alt="" width={240} height={135} decoding="async" />
+          {visual ?? (
+            // eslint-disable-next-line @next/next/no-img-element -- tiny decorative preview, loaded on hover only
+            <img src={`${basePath}${src}`} alt="" width={240} height={135} decoding="async" />
+          )}
           <span className="peek-caption">{caption}</span>
         </span>
       )}

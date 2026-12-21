@@ -6,6 +6,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import BtnArrow from "@/components/ui/BtnArrow";
 import CyclingWord from "./CyclingWord";
+import SheetsStill from "./SheetsStill";
+import MessySheets from "./MessySheets";
 import HoverPreview from "./HoverPreview";
 import HeroStage from "./HeroStage";
 import { site } from "@/lib/site";
@@ -23,7 +25,7 @@ export default function HomeHero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const copyFade = useTransform(scrollYProgress, [0.35, 1], [1, 0.4]);
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 50]);
 
   return (
     <section ref={ref} aria-labelledby="home-title" className="hero">
@@ -39,11 +41,11 @@ export default function HomeHero() {
             </p>
             <p className="hero-intro rise" style={{ "--i": 2 } as React.CSSProperties}>
               I fix the{" "}
-              <HoverPreview src="/projects/he-venue-explorer.jpg" caption="HE Venue Explorer, one of my builds">
+              <HoverPreview visual={<SheetsStill className="peek-visual" />} caption="After: one table everyone works from">
                 systems
               </HoverPreview>{" "}
               businesses run on, usually the ones held together by{" "}
-              <HoverPreview src="/projects/kandama-market-entry-model.jpg" caption="A market-entry model I built">
+              <HoverPreview visual={<MessySheets className="peek-visual" />} caption="Before: copies of the same sheet that disagree">
                 <span className="em-serif hero-em">spreadsheets</span>
               </HoverPreview>
               . Business Systems Consultant at <span className="mark whitespace-nowrap">Ritual Matcha</span>, which supplies matcha to{" "}

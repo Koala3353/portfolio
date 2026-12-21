@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { ledger } from "@/data/home";
+import RichText from "@/components/RichText";
 
 /**
  * "What I changed": each row strikes out the old figure and pops the highlighted new one in
@@ -24,7 +25,7 @@ export default function Ledger() {
           <span className="ledger-what">
             {row.what}
             <span className="ledger-where">{row.where}</span>
-            <span className="ledger-note">{row.note}</span>
+            <span className="ledger-note"><RichText text={row.note} /></span>
           </span>
           <span className="ledger-change">
             {row.side && <span className="ledger-side">{row.side}</span>}

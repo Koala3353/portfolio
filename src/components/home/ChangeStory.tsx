@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { ledger } from "@/data/home";
+import RichText from "@/components/RichText";
 import { useRich3D } from "@/lib/useRich3D";
 import Ledger from "./Ledger";
 
@@ -32,7 +33,7 @@ function Story() {
   const beforeOpacity = useTransform(local, [0.12, 0.32], [1, 0.4]);
   const beforeScale = useTransform(local, [0.12, 0.35], [1, 0.75]);
   const afterY = useTransform(local, [0, 0.3], ["30%", "0%"]);
-  const afterOpacity = useTransform(local, [0, 0.22], [0.15, 1]);
+  const afterOpacity = useTransform(local, [0, 0.12], [0.4, 1]);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
   const row = ledger[i];
 
@@ -67,7 +68,7 @@ function Story() {
                 <motion.span className="story-strike" style={{ scaleX: strike }} aria-hidden="true" />
               </motion.p>
             )}
-            <motion.p key={`a-${i}`} className="story-after" style={{ opacity: afterOpacity, y: afterY }}>
+            <motion.p key={`a-${i}`} className="story-after" style={i === 0 ? undefined : { opacity: afterOpacity, y: afterY }}>
               {row.before && <span className="sr-only">to </span>}
               <span className="mark">{row.after}</span>
             </motion.p>
@@ -79,7 +80,7 @@ function Story() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            {row.note}
+            <RichText text={row.note} />
           </motion.p>
           <div className="story-bar" aria-hidden="true">
             <motion.span style={{ width: bar }} />
