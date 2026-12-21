@@ -12,6 +12,7 @@ import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
 import LaneTabs from "@/components/home/LaneTabs";
 import Traits from "@/components/home/Traits";
+import OnStage from "@/components/home/OnStage";
 import ProjectPeek from "@/components/projects/ProjectPeek";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import BtnArrow from "@/components/ui/BtnArrow";
@@ -19,7 +20,7 @@ import { basePath, site } from "@/lib/site";
 import { caseStudies, alsoBuilt, paths, workWithMe } from "@/data/home";
 import { projects, type Project } from "@/data/projects";
 import { testimonials } from "@/data/testimonials";
-import { headlineWins } from "@/data/achievements";
+import { achievementGroups } from "@/data/achievements";
 
 export const metadata: Metadata = {
   title: { absolute: site.title },
@@ -38,7 +39,8 @@ const projectBySlug = (slug: string) => {
   return p;
 };
 
-const topWins = headlineWins;
+/** The five case competitions, each with the first sentence of its description as context. */
+const topWins = achievementGroups[0].items.slice(0, 5).map((w) => ({ ...w, context: w.description.split(/(?<=\.)\s/)[0] }));
 const quote = testimonials.find((t) => t.name === "Melvin Martinez") ?? testimonials[0];
 
 const also = alsoBuilt.map(projectBySlug);
@@ -241,34 +243,27 @@ export default function HomePage() {
         <Traits />
       </section>
 
-      {/* Social proof: one recommendation and the top placements */}
-      <section aria-labelledby="proof-title" className="container-page pb-24 md:pb-32">
-        <h2 id="proof-title" className="sr-only">
-          What others say
-        </h2>
-        <div className="grid gap-12 md:grid-cols-12 md:items-start">
-          <ScrollIn className="md:col-span-7">
-            <figure className="quote-block">
-              <blockquote>&ldquo;{quote.excerpt}&rdquo;</blockquote>
-              <figcaption className="mt-5 text-sm text-muted">
-                <span className="font-semibold text-fg">{quote.name}</span>, {quote.title}. {quote.relationship}.
-              </figcaption>
-              <Link
-                href="/testimonials"
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
-              >
-                Read recommendations <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </figure>
-          </ScrollIn>
-          <Reveal delay={0.04} className="md:col-span-5">
-            <h3 className="status-line">Competitions</h3>
+      {/* Competitions: photos from the stage, then the placements */}
+      <section aria-labelledby="stage-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">Competitions</p>
+          <ScrollTitle id="stage-title">
+            Team leader in every case <span className="em-serif">competition</span>{" "}I&apos;ve entered
+          </ScrollTitle>
+        </div>
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-8">
+            <OnStage />
+          </div>
+          <div className="lg:sticky lg:top-28 lg:col-span-4">
+            <h3 className="status-line">Placements</h3>
             <ul className="ruled-list mt-3">
               {topWins.map((w, i) => (
                 <li key={w.title} className="win-row flex items-baseline justify-between gap-4 py-3" style={{ "--i": i } as React.CSSProperties}>
                   <span>
                     <span className="block font-medium">{w.title}</span>
-                    <time dateTime={w.dateTime} className="block font-mono text-xs text-subtle">
+                    <span className="mt-1 block text-sm leading-snug text-muted">{w.context}</span>
+                    <time dateTime={w.dateTime} className="mt-1 block font-mono text-xs text-subtle">
                       {w.date}
                     </time>
                   </span>
@@ -282,8 +277,26 @@ export default function HomePage() {
             >
               All achievements <ArrowRight aria-hidden className="size-4" />
             </Link>
-          </Reveal>
+          </div>
         </div>
+      </section>
+
+      {/* One recommendation, set large */}
+      <section aria-label="What others say" className="container-page pb-24 md:pb-32">
+        <ScrollIn>
+            <figure className="quote-block">
+              <blockquote>&ldquo;{quote.excerpt}&rdquo;</blockquote>
+              <figcaption className="mt-5 text-sm text-muted">
+                <span className="font-semibold text-fg">{quote.name}</span>, {quote.title}. {quote.relationship}.
+              </figcaption>
+              <Link
+                href="/testimonials"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
+              >
+                Read recommendations <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </figure>
+        </ScrollIn>
       </section>
 
       {/* Work with me: client projects, second audience */}

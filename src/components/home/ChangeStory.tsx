@@ -28,11 +28,11 @@ function Story() {
 
   // Progress inside the current change, 0 to 1.
   const local = useTransform(p, (v) => Math.min(1, Math.max(0, v * n - Math.min(n - 1, Math.floor(v * n * 0.9999)))));
-  const strike = useTransform(local, [0.05, 0.35], [0, 1]);
-  const beforeOpacity = useTransform(local, [0.2, 0.5], [1, 0.35]);
-  const beforeScale = useTransform(local, [0.2, 0.55], [1, 0.7]);
-  const afterY = useTransform(local, [0.3, 0.62], ["40%", "0%"]);
-  const afterOpacity = useTransform(local, [0.3, 0.55], [0, 1]);
+  const strike = useTransform(local, [0, 0.2], [0, 1]);
+  const beforeOpacity = useTransform(local, [0.12, 0.32], [1, 0.4]);
+  const beforeScale = useTransform(local, [0.12, 0.35], [1, 0.75]);
+  const afterY = useTransform(local, [0, 0.3], ["30%", "0%"]);
+  const afterOpacity = useTransform(local, [0, 0.22], [0.15, 1]);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
   const row = ledger[i];
 
@@ -55,6 +55,11 @@ function Story() {
           <p className="status-line">{row.where}</p>
           <p className="story-title">{row.what}</p>
           <div className="story-figures">
+            {row.side && (
+              <p key={`s-${i}`} className="story-side">
+                {row.side}
+              </p>
+            )}
             {row.before && (
               <motion.p key={`b-${i}`} className="story-before" style={{ opacity: beforeOpacity, scale: beforeScale }}>
                 <span className="sr-only">from </span>
@@ -67,7 +72,13 @@ function Story() {
               <span className="mark">{row.after}</span>
             </motion.p>
           </div>
-          <motion.p className="story-note" style={{ opacity: afterOpacity }}>
+          <motion.p
+            key={`n-${i}`}
+            className="story-note"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
             {row.note}
           </motion.p>
           <div className="story-bar" aria-hidden="true">

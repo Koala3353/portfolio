@@ -693,7 +693,9 @@ html.lenis, html.lenis body { height: auto; }
 .story-what { display: block; font-weight: 500; line-height: 1.3; }
 .story-where { display: block; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--subtle); }
 .story-stage { min-width: 0; padding: 2.5rem; border-radius: 1.25rem; background: var(--surface); border: 1px solid var(--line); }
-.story-figures { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; min-height: clamp(8rem, 18vh, 12rem); margin-block: 1rem 0.75rem; }
+.story-figures { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.5rem; margin-block: 1.75rem 0.75rem; }
+.story-side { font-family: var(--font-mono); font-size: clamp(1rem, 1.4vw, 1.25rem); color: var(--muted); }
+.ledger-side { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
 .story-before, .story-after { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; line-height: 1; }
 .story-before { position: relative; align-self: flex-start; font-size: clamp(1.75rem, 3vw, 3rem); color: var(--subtle); transform-origin: left top; }
 .story-strike { position: absolute; left: -0.05em; right: -0.05em; top: 52%; height: 0.07em; background: var(--bad); transform-origin: left; }
@@ -1028,3 +1030,20 @@ html[data-boot="done"] .boot { opacity: 0; visibility: hidden; pointer-events: n
 }
 @keyframes win-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes pill-in { from { opacity: 0.2; transform: scale(0.88); } to { opacity: 1; transform: none; } }
+
+/* Competitions photos (OnStage) */
+.stage-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stage-item { grid-column: span 2; }
+.stage-item[data-size="tall"] { grid-column: span 2; }
+@media (width >= 640px) {
+  .stage-item[data-size="wide"] { grid-column: span 2; }
+  .stage-item[data-size="tall"] { grid-column: 1; grid-row: span 2; }
+  .stage-item[data-size="half"] { grid-column: 2; }
+}
+.stage-shot { position: relative; overflow: hidden; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface-2); aspect-ratio: 4 / 3; }
+.stage-item[data-size="wide"] .stage-shot { aspect-ratio: 16 / 9; }
+.stage-item[data-size="tall"] .stage-shot { aspect-ratio: 3 / 4; }
+@media (width >= 640px) { .stage-item[data-size="tall"] .stage-shot { aspect-ratio: auto; height: calc(100% - 5.5rem); min-height: 22rem; } }
+.stage-shot .shot-inner { position: absolute; inset: 0; }
+.stage-caption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.stage-item figure { height: 100%; }

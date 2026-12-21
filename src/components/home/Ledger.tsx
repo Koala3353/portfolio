@@ -27,6 +27,7 @@ export default function Ledger() {
             <span className="ledger-note">{row.note}</span>
           </span>
           <span className="ledger-change">
+            {row.side && <span className="ledger-side">{row.side}</span>}
             {row.before && (
               <span className="ledger-before">
                 <span className="sr-only">from </span>

@@ -19,44 +19,55 @@ export const heroStack = ["React", "Next.js", "TypeScript", "Python", "SQL", "Su
  * in pesos with a rough US dollar figure (about PHP 58 to US$1), never exact amounts, except the
  * studio profit, which Keene cleared for exact use. `before` is optional; without it only `after` shows.
  */
-export const ledger: { what: string; where: string; before?: string; after: string; note: string }[] = [
+export const ledger: {
+  what: string;
+  where: string;
+  before?: string;
+  side?: string;
+  after: string;
+  note: string;
+}[] = [
   {
-    what: "Moved the company off spreadsheets",
-    where: "Ritual Matcha Co.",
+    what: "Moved Ritual Matcha off spreadsheets and onto one database",
+    where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     before: "10+ sheets",
     after: "1 database",
-    note: "It now carries 9-figure peso sales (millions in US dollars) and hundreds of transactions a day.",
+    note: "Orders, stock and sales used to live in more than ten Google Sheets that disagreed with each other. Now each record is entered once, and the system carries 9-figure peso sales (millions in US dollars) and hundreds of transactions a day.",
   },
   {
-    what: "Built that platform",
-    where: "Ritual Matcha Co.",
+    what: "Built Ritual Matcha's operations platform, database and web app",
+    where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
+    side: "0 records lost · 0 new hires",
     after: "2 months",
-    note: "No new hires and no software spend. Every record moved over and not one was lost.",
+    note: "From proposal to live in two months, with no new hires and no new software spend. I directed AI coding agents under review, managed one intern, and moved every record across without losing one.",
   },
   {
-    what: "Financial model for a joint venture",
-    where: "GoRocky",
+    what: "Built the financial model that got a joint venture approved",
+    where: "GoRocky · men's health startup",
+    side: "Approved to launch",
     after: "7-figure EBITDA",
-    note: "Projected 7-figure monthly EBITDA in pesos (tens of thousands of US dollars a month). Leadership approved the launch.",
+    note: "An end-to-end model projecting 7-figure monthly EBITDA in pesos (tens of thousands of US dollars a month). Leadership used it to approve the launch.",
   },
   {
-    what: "Recruitment Week, with a 44-person team",
-    where: "Ateneo Celadon",
+    what: "Ran recruitment for a university student organization",
+    where: "Ateneo Celadon · student org at Ateneo de Manila University",
+    side: "+24% on last year",
     after: "832 members",
-    note: "Up 24% on last year, with 5-figure peso revenue on about a tenth of that in costs, through record typhoon class suspensions.",
+    note: "I directed a 44-person team across 6 committees. We beat last year by 24% and brought in 5-figure peso revenue on about a tenth of that in costs, even with record typhoon class suspensions.",
   },
   {
-    what: "The applicant portal I proposed",
-    where: "Management Engineering Association",
+    what: "Built an applicant portal for a student leadership camp",
+    where: "Management Engineering Association · Ateneo de Manila University",
     before: "~85",
     after: "142 applicants",
-    note: "A record for the leadership camp, up 67% on last year.",
+    note: "I proposed the association's first custom applicant portal and led the build. Applications hit a record, up 67% on the year before.",
   },
   {
-    what: "The dev studio I founded at 13",
-    where: "Klick n Code",
+    what: "Founded a software studio at 13",
+    where: "Klick n Code · my own studio, 2021 to 2026",
+    side: "US · UK · Singapore",
     after: "30+ clients",
-    note: "In the US, UK and Singapore, many of them repeat, and PHP 390K+ (about US$6.7K) in profit.",
+    note: "I found, pitched and delivered for every client myself, many of them repeat. The studio made PHP 390K+ (about US$6.7K) in profit before I closed it.",
   },
 ];
 
