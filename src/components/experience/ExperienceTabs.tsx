@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { categoryLabels, type ExperienceCategory, type ExperienceEntry as Entry } from "@/data/experience";
 import ExperienceEntry from "./ExperienceEntry";
 
@@ -13,6 +14,11 @@ export default function ExperienceTabs({ entries }: { entries: Entry[] }) {
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const shown = active === "all" ? entries : entries.filter((e) => e.category === active);
+  const years = [...new Set(shown.map((e) => e.start.slice(0, 4)))];
+  const reduce = useReducedMotion();
+  const railRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: railRef, offset: ["start 60%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   function onKeyDown(e: React.KeyboardEvent, i: number) {
     let next = -1;
@@ -46,7 +52,7 @@ export default function ExperienceTabs({ entries }: { entries: Entry[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(f)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              className={`inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
                 selected ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-subtle hover:text-fg"
               }`}
             >
@@ -55,15 +61,25 @@ export default function ExperienceTabs({ entries }: { entries: Entry[] }) {
           );
         })}
       </div>
-      <div
-        role="tabpanel"
-        id={`${id}-panel`}
-        aria-labelledby={`${id}-tab-${active}`}
-        className="mt-6 divide-y divide-line border-t border-line"
-      >
-        {shown.map((e) => (
-          <ExperienceEntry key={`${e.org}-${e.role}-${e.start}`} entry={e} />
+      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} className="tl mt-12" ref={railRef}>
+        <div className="tl-rail" aria-hidden="true">
+          <motion.div className="tl-rail-fill" style={{ scaleY: reduce ? 1 : fill }} />
+        </div>
+        {years.map((y) => (
+          <section key={y} className="tl-year" aria-label={y}>
+            <div className="tl-year-col">
+              <p className="tl-year-label">{y}</p>
+            </div>
+            <div className="tl-entries">
+              {shown
+                .filter((e) => e.start.startsWith(y))
+                .map((e) => (
+                  <ExperienceEntry key={`${e.org}-${e.role}-${e.start}`} entry={e} />
+                ))}
+            </div>
+          </section>
         ))}
+        <p className="tl-end">That&apos;s where it started.</p>
       </div>
     </div>
   );

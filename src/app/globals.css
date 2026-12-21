@@ -1130,3 +1130,38 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 .strike-text { background-image: linear-gradient(var(--bad), var(--bad)); background-repeat: no-repeat; background-position: 0 58%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .strike-body { display: grid; gap: 1.5rem; min-width: 0; @media (width >= 1024px) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: end; } }
 .strike-fix { max-width: 52ch; @media (width >= 1024px) { padding-left: 1.5rem; border-left: 2px solid var(--accent); } font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; }
+
+/* Experience: a "go back in time" timeline. Newest year on top; the year stays pinned on wide screens. */
+.tl { position: relative; --tl-x: 0.45rem; @media (width >= 768px) { --tl-x: 9.75rem; } }
+.tl-rail { position: absolute; left: var(--tl-x); top: 0.5rem; bottom: 3rem; width: 1px; background: var(--line); }
+.tl-rail-fill { position: absolute; inset: 0; background: var(--accent); transform-origin: top; }
+.tl-year { display: grid; grid-template-columns: minmax(0, 1fr); padding-left: 2rem; @media (width >= 768px) { grid-template-columns: 8rem minmax(0, 1fr); gap: 3.5rem; padding-left: 0; } }
+.tl-year + .tl-year { margin-top: 1rem; }
+.tl-year-col { @media (width >= 768px) { position: relative; } }
+.tl-year-label {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; color: var(--fg);
+  padding: 0.5rem 0 0.75rem;
+  @media (width >= 768px) { position: sticky; top: 7rem; text-align: right; padding: 0; }
+}
+.tl-entries { min-width: 0; }
+.tl-entry { position: relative; display: grid; gap: 1.25rem 3rem; padding: 1.75rem 0 2.75rem; border-top: 1px solid var(--line); @media (width >= 1200px) { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); } }
+.tl-aside { display: grid; align-content: start; gap: 1rem; @media (width >= 1200px) { padding-top: 2.25rem; } }
+.tl-entries > .tl-entry:first-child { border-top: 0; @media (width < 768px) { padding-top: 0.5rem; } }
+.tl-dot {
+  position: absolute; top: 2.1rem; left: calc(-2rem + var(--tl-x) - 5px); width: 11px; height: 11px; border-radius: 9999px;
+  background: var(--bg); border: 2px solid var(--subtle);
+  @media (width >= 768px) { left: calc(-3.5rem - 8rem + var(--tl-x) - 5px); }
+}
+.tl-entries > .tl-entry:first-child .tl-dot { @media (width < 768px) { top: 0.85rem; } }
+.tl-entry[data-current] .tl-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 18px 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .tl-entry[data-current] .tl-dot { animation: tl-glow 2.4s ease-in-out infinite; }
+}
+@keyframes tl-glow { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 26px 4px color-mix(in srgb, var(--accent) 35%, transparent); } }
+.tl-now { margin-left: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 9999px; background: var(--mark); color: var(--mark-fg); font-size: 0.75rem; }
+.tl-about { max-width: 65ch; padding-left: 1rem; border-left: 2px solid var(--line); font-size: 0.9375rem; line-height: 1.65; color: var(--muted); }
+.tl-end { position: relative; padding: 2rem 0 0 2rem; font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--muted); @media (width >= 768px) { padding-left: calc(var(--tl-x) + 2.5rem); } }
+
+/* Ruled lists (education, certifications, facts) */
+.ruled { border-top: 1px solid var(--fg); }
+.ruled-row { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
