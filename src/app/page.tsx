@@ -108,18 +108,23 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      {/* What I changed: before and after, figures in mono, the "after" highlighted */}
+      {/* Results: the pitch opens with what I have done, freelancing at 13 first */}
       <section aria-labelledby="changed-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
-          <p className="status-line">Before → after</p>
+          <p className="status-line">Results</p>
           <ScrollTitle id="changed-title">
-            What I changed
+            Six things I&apos;ve <span className="em-serif">built</span>{" "}or fixed
           </ScrollTitle>
         </Reveal>
         <ChangeStory />
         <Link href="/experience" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted link-underline">
           How each one happened <ArrowRight aria-hidden className="size-4" />
         </Link>
+      </section>
+
+      {/* How I work: the habits behind the numbers */}
+      <section aria-labelledby="traits-title" className="container-page pb-24 md:pb-32">
+        <Traits />
       </section>
 
       {/* Selected work: real screenshots, one figure each */}
@@ -216,6 +221,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
+
       <WordBand words={["business systems", "operations", "automation"]} />
 
       {/* The three lanes, as doors */}
@@ -236,11 +242,6 @@ export default function HomePage() {
         >
           What I can do for your team <ArrowRight aria-hidden className="size-4" />
         </Link>
-      </section>
-
-      {/* How I work: the habits behind the numbers */}
-      <section aria-labelledby="traits-title" className="container-page pb-24 md:pb-32">
-        <Traits />
       </section>
 
       {/* Competitions: photos from the stage, then the placements */}

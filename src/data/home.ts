@@ -28,6 +28,13 @@ export const ledger: {
   note: string;
 }[] = [
   {
+    what: "Started freelancing at 13 and grew it into a studio",
+    where: "Klick n Code · my own studio, 2021 to 2026",
+    side: "US · UK · Singapore",
+    after: "30+ clients",
+    note: "Clients in the US, UK and Singapore hired me without knowing my age. I found, pitched, negotiated and delivered every job myself, many of them came back, and the studio made PHP 390K+ (about US$6.7K) in profit before I closed it in 2026.",
+  },
+  {
     what: "Moved Ritual Matcha off spreadsheets and onto one database",
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     before: "10+ sheets",
@@ -62,17 +69,14 @@ export const ledger: {
     after: "142 applicants",
     note: "I proposed the association's first custom applicant portal and led the build. Applications hit a record, up 67% on the year before.",
   },
-  {
-    what: "Founded a software studio at 13",
-    where: "Klick n Code · my own studio, 2021 to 2026",
-    side: "US · UK · Singapore",
-    after: "30+ clients",
-    note: "I found, pitched and delivered for every client myself, many of them repeat. The studio made PHP 390K+ (about US$6.7K) in profit before I closed it.",
-  },
 ];
 
 /** "How I work" on the home page: the habits behind the numbers, each with proof from the résumé. */
 export const traits: { title: string; body: string }[] = [
+  {
+    title: "I started young and learn fast",
+    body: "At 13 I was selling to clients abroad who never knew my age, handling every pitch, negotiation and delivery myself. Later I worked directly with GoRocky's German founders.",
+  },
   {
     title: "I go looking for what's broken",
     body: "As an intern at Ritual Matcha I noticed the dashboards took 2 minutes to load and would start timing out within a year. I flagged it, proposed one database, and now lead the move.",
@@ -84,10 +88,6 @@ export const traits: { title: string; body: string }[] = [
   {
     title: "I lead teams",
     body: "A 44-person, 6-committee recruitment team, a 17-person department, and team leader in all four case competitions I've entered, including a top-4% international semifinal at Case Consilium.",
-  },
-  {
-    title: "I started young and learn fast",
-    body: "At 13 I was selling to clients abroad who never knew my age, handling every pitch, negotiation and delivery myself. Later I worked directly with GoRocky's German founders.",
   },
 ];
 

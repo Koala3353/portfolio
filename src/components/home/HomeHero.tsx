@@ -8,9 +8,6 @@ import BtnArrow from "@/components/ui/BtnArrow";
 import CyclingWord from "./CyclingWord";
 import HoverPreview from "./HoverPreview";
 import HeroStage from "./HeroStage";
-import { useManilaClock } from "@/lib/useManilaClock";
-import { heroStack } from "@/data/home";
-import { lookingFor } from "@/data/services";
 import { site } from "@/lib/site";
 
 const lanes = ["business systems", "operations", "automation"] as const;
@@ -20,7 +17,6 @@ const lanes = ["business systems", "operations", "automation"] as const;
  * Each line rises in turn (40 ms apart) through CSS, so it paints without waiting for React.
  */
 export default function HomeHero() {
-  const clock = useManilaClock();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   // Parallax as the hero scrolls away: the copy drifts up faster than the page, the sheets lag behind.
@@ -53,14 +49,7 @@ export default function HomeHero() {
               . Business Systems Consultant at <span className="mark whitespace-nowrap">Ritual Matcha</span>, which supplies matcha to{" "}
               <span className="mark whitespace-nowrap">500+ cafés</span> in the Philippines.
             </p>
-            <ul className="hero-stack rise" style={{ "--i": 3 } as React.CSSProperties} aria-label="Tools I use most">
-              {heroStack.map((s) => (
-                <li key={s} className="pill-mono">
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <div className="hero-actions rise" style={{ "--i": 4 } as React.CSSProperties}>
+            <div className="hero-actions rise" style={{ "--i": 3 } as React.CSSProperties}>
               <Link href="/contact" className="btn btn-primary">
                 Get in touch
                 <BtnArrow />
@@ -70,17 +59,6 @@ export default function HomeHero() {
                 Download résumé
               </a>
             </div>
-            <p className="hero-note rise" style={{ "--i": 5 } as React.CSSProperties}>
-              {lookingFor.headline}
-              <br />
-              {clock ? (
-                <>
-                  It&apos;s <time suppressHydrationWarning>{clock}</time> in Manila (UTC+8) right now.
-                </>
-              ) : (
-                <>Based in Manila (UTC+8).</>
-              )}
-            </p>
           </motion.div>
 
           <motion.div className="hero-stage-col" style={reduce ? undefined : { y: stageY }}>
