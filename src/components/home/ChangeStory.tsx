@@ -32,7 +32,7 @@ function Story() {
   const strike = useTransform(local, [0, 0.2], [0, 1]);
   const beforeOpacity = useTransform(local, [0.12, 0.32], [1, 0.4]);
   const beforeScale = useTransform(local, [0.12, 0.35], [1, 0.75]);
-  const afterY = useTransform(local, [0, 0.3], ["30%", "0%"]);
+  const afterY = useTransform(local, [0, 0.25], ["10%", "0%"]);
   const afterOpacity = useTransform(local, [0, 0.12], [0.4, 1]);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
   const row = ledger[i];
@@ -53,8 +53,16 @@ function Story() {
         </ol>
 
         <div className="story-stage" aria-live="polite">
-          <p className="status-line">{row.where}</p>
-          <p className="story-title">{row.what}</p>
+          <div className="story-head">
+            <div className="min-w-0">
+              <p className="status-line">{row.where}</p>
+              <p className="story-title">{row.what}</p>
+            </div>
+            <p className="story-count" aria-hidden="true">
+              <span className="text-fg">0{i + 1}</span> / 0{n}
+            </p>
+          </div>
+          <div className="story-body">
           <div className="story-figures">
             {row.side && (
               <p key={`s-${i}`} className="story-side">
@@ -82,6 +90,7 @@ function Story() {
           >
             <RichText text={row.note} />
           </motion.p>
+          </div>
           <div className="story-bar" aria-hidden="true">
             <motion.span style={{ width: bar }} />
           </div>
