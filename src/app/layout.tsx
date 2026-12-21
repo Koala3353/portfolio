@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
-import { fredoka } from "@/components/desk/fonts";
 import Boot, { BOOT_SCRIPT } from "@/components/brand/boot";
 import ScrollGrid from "@/components/motion/ScrollGrid";
 import SmoothScroll from "@/components/motion/SmoothScroll";
@@ -61,7 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${ui.variable} ${display.variable} ${geistMono.variable} ${fredoka.variable}`}
+      className={`${ui.variable} ${display.variable} ${geistMono.variable}`}
       data-theme="dark"
       suppressHydrationWarning
     >

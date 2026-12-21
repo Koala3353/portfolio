@@ -506,7 +506,7 @@ export const projects: Project[] = [
     "title": "Portfolio Website",
     "year": "2024",
     "category": "Web",
-    "description": "This site. First built in 2024 and rebuilt in 2026 with Next.js, with a résumé that updates itself from a separate GitHub repo and an optional 3D desk.",
+    "description": "This site. First built in 2024 and rebuilt in 2026 with Next.js, with a résumé that updates itself from a separate GitHub repo and a 3D hero where messy spreadsheets snap into one clean table.",
     "github": "https://github.com/Koala3353/portfolio",
     "preview": "https://koala3353.github.io/portfolio/"
   },

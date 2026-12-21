@@ -169,7 +169,7 @@ export const featuredAchievements = achievementGroups
   .flatMap((g) => g.items)
   .filter((a) => a.featured);
 
-/** Wins to lead with on the home page, the desk, and the résumé preview. BPI DataWave first. */
+/** Wins to lead with on the home page and the résumé preview. BPI DataWave first. */
 const HEADLINE = [
   "Finalist, BPI DataWave 2026",
   "National Semifinalist, L'Oréal Brandstorm 2026",
