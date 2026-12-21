@@ -28,7 +28,7 @@ function Attribution({ t }: { t: Testimonial }) {
 function FullText({ t }: { t: Testimonial }) {
   return (
     <details className="group mt-6">
-      <summary className="cursor-pointer text-sm font-medium text-accent hover:text-accent-hover">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent hover:text-accent-hover">
         Read full recommendation
       </summary>
       <p className="mt-4 max-w-[65ch] leading-relaxed text-muted">&ldquo;{t.quote}&rdquo;</p>
