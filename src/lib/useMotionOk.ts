@@ -28,3 +28,7 @@ export const useMotionOk = () => useMedia(MOTION, true);
 
 /** Whether a section may pin itself and play as slides. Starts false, so the server sends the plain list. */
 export const usePinOk = () => useMedia(PINNED, false);
+
+const DRIFTS = [REDUCE, "(min-width: 640px)"];
+/** Whether a phone row may drift by itself. False from tablets up, where the same cards sit in a grid. */
+export const useDriftOk = () => useMedia(DRIFTS, false);

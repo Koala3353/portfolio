@@ -689,6 +689,20 @@ html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0
   .stage-item .stage-shot, .stage-item[data-size] .stage-shot { aspect-ratio: 4 / 3; }
   .stage-item[data-size="tall"] .stage-shot img { object-position: 50% 62%; }
 }
+/* The same row when it drifts by itself (PhotoReel) */
+.reel { margin-inline: -1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+.reel-track { display: flex; width: max-content; padding-inline: 1.25rem; }
+.reel-set {
+  display: flex; gap: 0.75rem; padding-right: 0.75rem;
+  & > li { flex: none; width: calc((100vw - 2.5rem) * 0.86); }
+  /* Holding a photo to read it should not open the browser's image menu. */
+  & img { pointer-events: none; -webkit-user-select: none; user-select: none; }
+  & .shot-inner { transform: none !important; }
+}
+.reel-toggle {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: 0.75rem; margin-left: auto;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+}
 
 .peek-visual { display: block; width: 240px; height: auto; background: var(--bg); padding: 0.5rem; }
 .rich-u { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
