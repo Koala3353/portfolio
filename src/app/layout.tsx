@@ -50,7 +50,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t
 // Scroll reveals start invisible and need React to show them. If React hasn't started within 6 seconds
 // (blocked or broken script), html[data-static] makes everything visible; Stats.tsx clears it later.
 const staticFallback = `setTimeout(function(){var r=document.documentElement;if(!r.dataset.ready)r.dataset.static='1';},6000);`;
-const SHOW_ALL = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
+const SHOW_ALL = `[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",

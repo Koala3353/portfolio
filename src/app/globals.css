@@ -233,6 +233,17 @@ html.lenis, html.lenis body { height: auto; }
 /* ── Home ── */
 /* Load stagger: each hero line rises 8px in turn, 40 ms apart (6 lines, ~240 ms). CSS only, so it runs before React. */
 .rise { animation: rise 520ms var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 40ms); }
+/* Reveal: children come in one after another. Titles with their own scroll-tied fade are left to it. */
+@keyframes cascade { from { opacity: 0; translate: 0 18px; } }
+[data-cascade] > :not([style*="opacity"]) {
+  animation: cascade 700ms var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--cascade-delay, 0s) + var(--n-in, 0) * 90ms);
+}
+[data-cascade] > :nth-child(2) { --n-in: 1; }
+[data-cascade] > :nth-child(3) { --n-in: 2; }
+[data-cascade] > :nth-child(4) { --n-in: 3; }
+[data-cascade] > :nth-child(n + 5) { --n-in: 4; }
+.reel [data-cascade] > *, .swipe-row [data-cascade] > * { animation: none !important; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 .hero { padding-block: 1.5rem 4rem; @media (width >= 1024px) { padding-block: 2rem 6rem; } }
@@ -346,10 +357,12 @@ html.lenis, html.lenis body { height: auto; }
 .story-where { display: block; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--subtle); }
 .story-stage {
   min-width: 0; display: flex; flex-direction: column; gap: 2rem; min-height: calc(100dvh - 8rem); container-type: inline-size;
-  padding: clamp(2.5rem, 7vh, 4.5rem) clamp(1.75rem, 3.5vw, 3.5rem) clamp(2rem, 5vh, 3.5rem); border-radius: 1.25rem; background: var(--surface); border: 1px solid var(--line);
+  position: relative; --pt: clamp(2.5rem, 7vh, 4.5rem); --px: clamp(1.75rem, 3.5vw, 3.5rem);
+  padding: var(--pt) var(--px) clamp(2rem, 5vh, 3.5rem); border-radius: 1.25rem; background: var(--surface); border: 1px solid var(--line);
 }
-.story-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
-.story-count { flex: none; font-family: var(--font-mono); font-size: 0.875rem; color: var(--subtle); padding-top: 0.1rem; }
+.story-head { padding-right: 5.2rem; }
+.story-slide { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: inherit; }
+.story-count { position: absolute; top: var(--pt); right: var(--px); font-family: var(--font-mono); font-size: 0.875rem; color: var(--subtle); padding-top: 0.1rem; }
 .story-body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: clamp(2rem, 6vh, 4.5rem); }
 .story-figures { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: clamp(0.75rem, 2.5vh, 1.75rem); }
 .story-side { font-family: var(--font-mono); font-size: clamp(1rem, 1.4vw, 1.25rem); color: var(--muted); }
@@ -365,8 +378,8 @@ html.lenis, html.lenis body { height: auto; }
 /* Phones: the slide fills the screen under the menu bar. svh keeps it still while the browser's toolbar hides. */
 @media (width < 640px) {
   .story-pin { top: 4.75rem; min-height: calc(100svh - 5.75rem); }
-  .story-stage { min-height: calc(100svh - 5.75rem); gap: 1.25rem; padding: clamp(1.25rem, 4svh, 2rem) 1.25rem 1.25rem; }
-  .story-head { gap: 1rem; }
+  .story-stage { min-height: calc(100svh - 5.75rem); gap: 1.25rem; --pt: clamp(1.25rem, 4svh, 2rem); --px: 1.25rem; padding-bottom: 1.25rem; }
+  .story-head { padding-right: 4.7rem; }
   .story-title { margin-top: 0.75rem; font-size: clamp(1.75rem, min(11cqi, 5.2svh), 2.75rem); }
   .story-body { gap: 1.25rem; }
   .story-side { font-size: 0.875rem; }
