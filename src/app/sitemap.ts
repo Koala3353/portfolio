@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 import type { MetadataRoute } from "next";
-import { allRoutes, site } from "@/lib/site";
+import { allRoutes, pageUrl, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -29,10 +29,10 @@ function lastModified(route: string): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return allRoutes.map((route) => ({
-    url: `${site.url}${route === "/" ? "/" : route}`,
+    url: pageUrl(route),
     lastModified: lastModified(route),
     changeFrequency: route === "/" || route === "/projects" ? "weekly" : "monthly",
     priority: priorities[route] ?? 0.5,
-    ...(route === "/" && { images: [`${site.url}/opengraph-image`] }),
+    ...(route === "/" && { images: [`${site.url}/og.png`] }),
   }));
 }

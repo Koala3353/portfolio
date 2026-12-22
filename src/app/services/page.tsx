@@ -12,8 +12,8 @@ import { testimonials } from "@/data/testimonials";
 import { availability, lookingFor, quickFacts, reasons, recruiterSummary, services } from "@/data/services";
 
 export const metadata: Metadata = pageMeta(
-  "For recruiters",
-  "A 30-second overview of Keene Brigado: roles sought, what he brings in business systems, operations and automation, plus résumé and contact.",
+  "For recruiters hiring in systems and operations",
+  "A 30-second overview of Keene Brigado for recruiters, with availability, hours, results in business systems, operations and automation, and a résumé.",
   "/services",
 );
 

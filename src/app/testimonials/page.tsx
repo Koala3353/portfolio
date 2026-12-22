@@ -7,8 +7,8 @@ import { pageMeta, site } from "@/lib/site";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 
 export const metadata: Metadata = pageMeta(
-  "Testimonials",
-  "Recommendations for Keene Brigado from a client and a direct supervisor.",
+  "Recommendations and testimonials",
+  "What a client and a direct supervisor say about working with Keene Brigado, on a bakery website and in a facilities management internship.",
   "/testimonials",
 );
 

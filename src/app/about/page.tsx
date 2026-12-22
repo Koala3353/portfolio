@@ -13,7 +13,7 @@ import { certifications } from "@/data/experience";
 import { academicHonors } from "@/data/achievements";
 
 export const metadata: Metadata = pageMeta(
-  "About",
+  "About me and my background",
   "Keene Xander Brigado fixes the systems businesses run on. Business systems at Ritual Matcha and Management Engineering at Ateneo de Manila University, Philippines.",
   "/about",
 );

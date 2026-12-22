@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
+import { pageUrl, shareImages, site } from "@/lib/site";
 import Boot, { BOOT_SCRIPT } from "@/components/brand/boot";
 import Stats from "@/components/Stats";
 import ScrollGrid from "@/components/motion/ScrollGrid";
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.shortName}` },
   description: site.description,
   authors: [{ name: site.name }],
-  keywords: ["Keene Brigado", "portfolio", "management engineering", "Ateneo", "operations", "AI", "full-stack"],
   openGraph: {
     title: site.title,
     description: site.description,
     type: "website",
     locale: "en_US",
     siteName: site.name,
+    images: shareImages,
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: shareImages },
   // Google Search Console verification (backup to public/google8b74c32466b39f11.html).
   verification: { google: "79XGjPRkm9k6JhyRhmhAPpMih3fp7CMtVm5F6v1HBWA" },
 };
@@ -55,8 +55,15 @@ const SHOW_ALL = `[style*="opacity:0"]{opacity:1!important;transform:none!import
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${pageUrl("/")}#keene`,
   name: site.name,
-  url: site.url,
+  alternateName: site.shortName,
+  url: pageUrl("/"),
+  description: site.description,
+  jobTitle: "Business Systems Consultant",
+  worksFor: { "@type": "Organization", name: "Ritual Matcha Co.", url: "https://ritualmatcha.ph" },
+  knowsAbout: ["Business systems", "Operations", "Workflow automation", "Spreadsheets", "Database migration", "Web development"],
+  address: { "@type": "PostalAddress", addressLocality: "Manila", addressCountry: "PH" },
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.linkedin],
   affiliation: { "@type": "CollegeOrUniversity", name: "Ateneo de Manila University" },

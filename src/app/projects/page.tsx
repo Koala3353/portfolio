@@ -19,8 +19,8 @@ const earlier = projects.filter((p) => p.year < CUTOFF);
 const earlierYears = `${earlier.at(-1)?.year}-${earlier[0]?.year}`;
 
 export const metadata: Metadata = pageMeta(
-  "Projects",
-  "Web apps, AI tools, Discord bots, and utilities built by Keene Xander Brigado from 2021 to today, with source code and live demos.",
+  "Business systems, web app and AI projects",
+  "Business systems, web apps, AI tools and automations built by Keene Brigado since 2021, with what was broken, how it was fixed, live demos and source code.",
   "/projects",
 );
 

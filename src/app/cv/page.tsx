@@ -5,7 +5,7 @@ import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "Résumé",
-  "View or download Keene Xander Brigado's full résumé: management engineering, full-stack development, and operations.",
+  "View or download the one-page résumé of Keene Xander Brigado, covering business systems, operations, automation and web development work.",
   "/cv",
 );
 

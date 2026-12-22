@@ -8,7 +8,7 @@ export const site = {
   url: "https://koala3353.github.io/portfolio",
   title: "Keene Xander Brigado | Business systems, operations and automation",
   description:
-    "I fix the systems businesses run on, usually the ones held together by spreadsheets. Business systems at Ritual Matcha, Management Engineering at Ateneo de Manila University. Open to remote roles in business systems, operations and automation.",
+    "I fix the systems businesses run on, usually the ones held together by spreadsheets. Open to remote roles in business systems, operations and automation.",
   email: "brigadokeene@gmail.com",
   github: "https://github.com/Koala3353",
   linkedin: "https://linkedin.com/in/keene-brigado",
@@ -36,15 +36,23 @@ export const secondaryNav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** The image shown when a link to the site is shared (src/app/og.png). */
+export const shareImages = [
+  { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.shortName}, business systems, operations and automation` },
+];
+
+/** The one address of a page. GitHub Pages redirects the version without the last slash. */
+export const pageUrl = (path: string) => `${site.url}${path === "/" ? "" : path}/`;
+
 /** Page metadata with its own share preview, so a shared link names the page instead of the home page. */
 export function pageMeta(title: string, description: string, path: string): Metadata {
   const full = `${title} | ${site.shortName}`;
-  const images = [{ url: `${site.url}/opengraph-image`, width: 1200, height: 630, alt: `${site.shortName}, business systems, operations and automation` }];
   return {
     title,
     description,
-    openGraph: { title: full, description, url: `${site.url}${path}/`, type: "website", locale: "en_US", siteName: site.name, images },
-    twitter: { card: "summary_large_image", title: full, description, images },
+    alternates: { canonical: pageUrl(path) },
+    openGraph: { title: full, description, url: pageUrl(path), type: "website", locale: "en_US", siteName: site.name, images: shareImages },
+    twitter: { card: "summary_large_image", title: full, description, images: shareImages },
   };
 }
 

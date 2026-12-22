@@ -7,7 +7,7 @@ import { competitionResults } from "@/data/achievements";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Experience",
+  "Work experience and leadership",
   "Work, leadership roles and competition results of Keene Xander Brigado, from founding Klick n Code to building operations systems for Ritual Matcha Co.",
   "/experience",
 );

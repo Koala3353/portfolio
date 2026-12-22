@@ -16,7 +16,7 @@ import ProblemFix from "@/components/projects/ProblemFix";
 import ProjectPeek from "@/components/projects/ProjectPeek";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import BtnArrow from "@/components/ui/BtnArrow";
-import { basePath, site } from "@/lib/site";
+import { basePath, pageUrl, site } from "@/lib/site";
 import { caseStudies, alsoBuilt, paths, workWithMe } from "@/data/home";
 import { projects, type Project } from "@/data/projects";
 import { testimonials } from "@/data/testimonials";
@@ -24,6 +24,7 @@ import { testimonials } from "@/data/testimonials";
 export const metadata: Metadata = {
   title: { absolute: site.title },
   description: site.description,
+  alternates: { canonical: pageUrl("/") },
 };
 
 const studies = caseStudies.map((c) => {
