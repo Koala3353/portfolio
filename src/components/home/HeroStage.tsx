@@ -51,8 +51,8 @@ export default function HeroStage() {
     };
   }, [rich]);
 
-  // Scroll drives progress. Beside the text (wide screens) the sheets sort over the first 45% of a screen.
-  // Below the text (phones) they stay messy until they are properly in view, and finish near the middle.
+  // Scroll drives progress. On tablets and up the sheets sort over the first 45% of a screen.
+  // On phones, where they sit below the text, they stay messy until they are properly in view, and finish near the middle.
   useEffect(() => {
     if (!moves) return;
     let start = 0;
@@ -62,7 +62,8 @@ export default function HeroStage() {
       let top = 0;
       for (let el: HTMLElement | null = stage.current; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
       const middle = top + (stage.current?.offsetHeight ?? 0) / 2;
-      start = Math.max(0, middle - vh * 0.7);
+      const phone = window.innerWidth < 640;
+      start = phone ? Math.max(0, middle - vh * 0.7) : 0;
       length = vh * (start > 0 ? 0.36 : 0.45);
     };
     const onScroll = () => {
