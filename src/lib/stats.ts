@@ -13,11 +13,15 @@ const queue: Event[] = [];
 let timer: ReturnType<typeof setTimeout> | undefined;
 let first = true;
 
+/** Search engines, link previews and testing tools run the page too, and would count as visitors. */
+const BOT = /bot\b|crawl|spider|slurp|Google-InspectionTool|GoogleOther|Google-Read-Aloud|facebookexternalhit|HeadlessChrome|Lighthouse|PageSpeed/i;
+
 /** localStorage "kb-me" is set by visiting ?me=1 once, so Keene's own visits aren't counted (?me=0 undoes it). */
 function allowed(): boolean {
   if (!site.statsEndpoint || typeof window === "undefined") return false;
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (nav.webdriver || nav.globalPrivacyControl || nav.doNotTrack === "1") return false;
+  if (BOT.test(nav.userAgent)) return false;
   if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return false;
   try {
     return !localStorage.getItem("kb-me");
