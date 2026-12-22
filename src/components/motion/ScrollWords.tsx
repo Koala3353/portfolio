@@ -8,7 +8,7 @@ type Word = { t: string; em?: boolean };
 
 /**
  * A heading whose words light up one after another as it scrolls up the screen.
- * The full text is always in the DOM (screen readers read it once); phones and reduced motion show it plainly.
+ * The full text is always in the DOM (screen readers read it once); reduced motion shows it plainly.
  */
 type Props = {
   id?: string;

@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { useScrollFx } from "@/lib/useMotionOk";
 
-/** Fades content up 8px once as it enters the viewport. Static on phones and under reduced motion. */
+/** Fades content up 8px once as it enters the viewport. Static under reduced motion. */
 export default function Reveal({
   children,
   delay = 0,

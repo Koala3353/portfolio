@@ -6,7 +6,7 @@ import { useScrollFx } from "@/lib/useMotionOk";
 /**
  * The page's backdrop: faint spreadsheet grid lines that start skewed and drifting, and settle into
  * a straight, even grid as you scroll down the page (the site's idea, sheets to system, in the background).
- * Fixed, behind everything, pointer-events none, transform-only. Still and straight on phones and under reduced motion.
+ * Fixed, behind everything, pointer-events none, transform-only. Still and straight under reduced motion.
  */
 export default function ScrollGrid() {
   const fx = useScrollFx();

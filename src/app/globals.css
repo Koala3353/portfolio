@@ -692,7 +692,8 @@ html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0
   & > li > article, & > li > div { height: 100%; }
   /* Holding a card to read it should not open the browser's image menu. */
   & img { pointer-events: none; -webkit-user-select: none; user-select: none; }
-  & .shot-inner { transform: none !important; }
+  /* Effects tied to scrolling down would clip or hide cards inside a sideways row. */
+  & > li, & > li > div > div, & .shot-inner { transform: none !important; opacity: 1 !important; }
 }
 .reel-toggle {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: 0.75rem; margin-left: auto;

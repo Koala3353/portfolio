@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { ledger } from "@/data/home";
 import RichText from "@/components/RichText";
-import { usePinOk, useScrollFx } from "@/lib/useMotionOk";
+import { useDriftOk, usePinOk } from "@/lib/useMotionOk";
 import Ledger from "./Ledger";
 
 /**
@@ -25,7 +25,7 @@ function Story() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const eased = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.35 });
   // Phones follow the finger directly; easing on top of the phone's own scrolling reads as lag.
-  const p = useScrollFx() ? eased : scrollYProgress;
+  const p = useDriftOk() ? scrollYProgress : eased;
   const [i, setI] = useState(0);
   useMotionValueEvent(p, "change", (v) => setI(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.9999)))));
 

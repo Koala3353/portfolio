@@ -6,7 +6,7 @@ import { useScrollFx } from "@/lib/useMotionOk";
 
 /**
  * Moves a screenshot a little inside its frame as the card crosses the screen, so the image
- * seems to sit behind the card. The image is scaled up 8% to keep the frame covered. Static on phones and under reduced motion.
+ * seems to sit behind the card. The image is scaled up 8% to keep the frame covered. Static under reduced motion.
  */
 type Props = { children: React.ReactNode; className?: string };
 

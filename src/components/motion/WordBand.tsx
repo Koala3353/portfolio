@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useScrollFx } from "@/lib/useMotionOk";
+import { useDriftOk, useScrollFx } from "@/lib/useMotionOk";
 
 /**
  * A band of big serif words that slides sideways as you scroll past it, the two rows in
@@ -10,7 +10,9 @@ import { useScrollFx } from "@/lib/useMotionOk";
  * screen readers). Static under reduced motion.
  */
 export default function WordBand({ words }: { words: readonly string[] }) {
-  if (useScrollFx()) return <Moving words={words} />;
+  const fx = useScrollFx();
+  const drift = useDriftOk();
+  if (fx && !drift) return <Moving words={words} />;
   return (
     <div className="band" aria-hidden="true">
       <p className="band-row band-drift"><Row words={words} serif loop /></p>

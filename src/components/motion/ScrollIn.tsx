@@ -7,7 +7,7 @@ import { useScrollFx } from "@/lib/useMotionOk";
 /**
  * Tips a block up into place as it scrolls in: it starts slightly smaller and tilted back, and
  * straightens out by the time it reaches the middle of the screen. Tied to scroll, so scrolling
- * back reverses it. Static on phones and under reduced motion.
+ * back reverses it. Static under reduced motion.
  */
 type Props = { children: React.ReactNode; className?: string };
 

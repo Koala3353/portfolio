@@ -7,7 +7,7 @@ import { useScrollFx } from "@/lib/useMotionOk";
 /**
  * A section title that settles into place as it scrolls up the screen, tied to scroll position
  * (no timers, so it never holds the page). It rises by default, so its left edge always lines up
- * with the text below; `slide` brings it in from the side instead (the home page). Static on phones and under reduced motion.
+ * with the text below; `slide` brings it in from the side instead (the home page). Static under reduced motion.
  */
 type Props = {
   children: React.ReactNode;
