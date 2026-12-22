@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 import Boot, { BOOT_SCRIPT } from "@/components/brand/boot";
+import Stats from "@/components/Stats";
 import ScrollGrid from "@/components/motion/ScrollGrid";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 
@@ -46,6 +47,11 @@ export const viewport: Viewport = {
 // Resolves the saved theme before first paint to avoid a flash.
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
+// Scroll reveals start invisible and need React to show them. If React hasn't started within 6 seconds
+// (blocked or broken script), html[data-static] makes everything visible; Stats.tsx clears it later.
+const staticFallback = `setTimeout(function(){var r=document.documentElement;if(!r.dataset.ready)r.dataset.static='1';},6000);`;
+const SHOW_ALL = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -67,6 +73,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: staticFallback }} />
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: SHOW_ALL }} />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -77,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Boot />
         <ScrollGrid />
         <SmoothScroll />
+        <Stats />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary"

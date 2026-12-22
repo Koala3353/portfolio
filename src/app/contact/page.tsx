@@ -7,13 +7,14 @@ import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/contact/ContactForm";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import { contactChannels, contactIntro } from "@/data/contact";
-import { site } from "@/lib/site";
+import { pageMeta, site } from "@/lib/site";
 import { availability } from "@/data/services";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Keene Xander Brigado about roles, projects, or collaboration.",
-};
+export const metadata: Metadata = pageMeta(
+  "Contact",
+  "Get in touch with Keene Xander Brigado about roles, projects, or collaboration.",
+  "/contact",
+);
 
 const icons = { email: EnvelopeSimple, linkedin: LinkedinLogo, github: GithubLogo };
 

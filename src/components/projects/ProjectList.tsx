@@ -61,6 +61,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                 <span className="proj-row-main">
                   <span className="proj-row-title">{p.title}</span>
                   <span className="proj-row-desc">{p.description}</span>
+                  <span className="proj-row-cat-sm">{p.category}</span>
                 </span>
                 <span className="proj-row-cat">{p.category}</span>
                 <span className="proj-row-links" aria-hidden="true">

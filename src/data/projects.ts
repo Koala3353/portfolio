@@ -46,8 +46,8 @@ export const eras: { year: string; label?: string; subtitle: string }[] = [
   },
   {
     "year": "2022",
-    "label": "Grade 10 · most productive year",
-    "subtitle": "My busiest year: Discord bots with databases behind them, for clients abroad."
+    "label": "Grade 10",
+    "subtitle": "My busiest year of client work: Discord bots with databases behind them, for people abroad."
   },
   {
     "year": "2021",

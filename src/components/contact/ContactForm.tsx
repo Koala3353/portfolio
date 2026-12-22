@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import { site } from "@/lib/site";
+import { saveMessage } from "@/lib/stats";
 
 type Fields = { name: string; email: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -60,6 +61,8 @@ export default function ContactForm() {
     }
 
     setStatus("submitting");
+    // Also file it in the dashboard inbox. Separate from the email, so neither can break the other.
+    saveMessage({ name: values.name.trim(), email: values.email.trim(), message: values.message.trim() });
     try {
       const res = await fetch(site.formEndpoint, {
         method: "POST",
@@ -177,7 +180,7 @@ export default function ContactForm() {
             {submitting ? "Sending..." : "Send message"}
             {!submitting && <ArrowRight size={16} aria-hidden />}
           </button>
-          <p className="text-sm text-subtle">Form submissions are forwarded to my email.</p>
+          <p className="text-sm text-subtle">Your message goes to my email and my private inbox, and I only use your address to reply.</p>
         </form>
       )}
     </div>

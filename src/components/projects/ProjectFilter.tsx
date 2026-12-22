@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ListBullets, SquaresFour } from "@phosphor-icons/react/dist/ssr";
 import ProjectList from "@/components/projects/ProjectList";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -8,11 +8,28 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import { categories, type Project, type ProjectCategory } from "@/data/projects";
 
 type Filter = "All" | ProjectCategory;
+/** How many projects show before "Show all". */
+const FIRST = 12;
 
 export default function ProjectFilter({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [view, setView] = useState<"list" | "grid">("list");
+  const [all, setAll] = useState(false);
   const reduce = useReducedMotion();
+
+  // A link to one project (#slug) opens the full list so there is something to scroll to
+  useEffect(() => {
+    const open = () => {
+      const slug = decodeURIComponent(location.hash.slice(1));
+      if (projects.findIndex((p) => p.slug === slug) < FIRST) return;
+      setAll(true);
+      setFilter("All");
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(slug)?.scrollIntoView()));
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [projects]);
 
   const counts = Object.fromEntries(
     categories.map((c) => [c, projects.filter((p) => p.category === c).length]),
@@ -21,7 +38,8 @@ export default function ProjectFilter({ projects }: { projects: Project[] }) {
     { key: "All", count: projects.length },
     ...categories.map((c) => ({ key: c, count: counts[c] })),
   ];
-  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const matching = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const visible = all ? matching : matching.slice(0, FIRST);
 
   return (
     <div>
@@ -59,7 +77,7 @@ export default function ProjectFilter({ projects }: { projects: Project[] }) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        Showing {visible.length} projects
+        Showing {visible.length} of {matching.length} projects
       </p>
 
       {visible.length === 0 ? (
@@ -92,6 +110,13 @@ export default function ProjectFilter({ projects }: { projects: Project[] }) {
             ))}
           </AnimatePresence>
         </motion.ul>
+      )}
+      {matching.length > visible.length && (
+        <div className="mt-8 flex justify-center">
+          <button type="button" className="btn btn-secondary" onClick={() => setAll(true)}>
+            Show all {matching.length}
+          </button>
+        </div>
       )}
     </div>
   );

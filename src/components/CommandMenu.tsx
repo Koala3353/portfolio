@@ -12,6 +12,7 @@ import {
   CircleHalf,
 } from "@phosphor-icons/react";
 import { primaryNav, secondaryNav, site } from "@/lib/site";
+import { track } from "@/lib/stats";
 import { useTheme } from "./theme";
 
 type Item = { id: string; label: string; group: string; icon: React.ReactNode; run: () => void };
@@ -44,7 +45,10 @@ export default function CommandMenu({ open, onClose }: { open: boolean; onClose:
         group: "Actions",
         icon: <Copy size={16} />,
         run: () => {
-          navigator.clipboard?.writeText(site.email).then(() => setCopied(true));
+          navigator.clipboard?.writeText(site.email).then(() => {
+            setCopied(true);
+            track("copy", "Email address");
+          });
         },
       },
       {
@@ -53,6 +57,7 @@ export default function CommandMenu({ open, onClose }: { open: boolean; onClose:
         group: "Actions",
         icon: <DownloadSimple size={16} />,
         run: () => {
+          track("resume");
           window.open(site.resume, "_blank", "noopener");
           onClose();
         },
@@ -69,14 +74,20 @@ export default function CommandMenu({ open, onClose }: { open: boolean; onClose:
         label: "Open GitHub",
         group: "Links",
         icon: <GithubLogo size={16} />,
-        run: () => window.open(site.github, "_blank", "noopener"),
+        run: () => {
+          track("link", "github.com/Koala3353");
+          window.open(site.github, "_blank", "noopener");
+        },
       },
       {
         id: "linkedin",
         label: "Open LinkedIn",
         group: "Links",
         icon: <LinkedinLogo size={16} />,
-        run: () => window.open(site.linkedin, "_blank", "noopener"),
+        run: () => {
+          track("link", "linkedin.com/in/keene-brigado");
+          window.open(site.linkedin, "_blank", "noopener");
+        },
       },
     ];
   }, [router, onClose, pref, cycle, copied]);

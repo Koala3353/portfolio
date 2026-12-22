@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react";
+import { track } from "@/lib/stats";
 
 export default function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -16,6 +17,7 @@ export default function CopyEmailButton({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      track("copy", "Email address");
     } catch {
       window.location.href = `mailto:${email}`;
     }

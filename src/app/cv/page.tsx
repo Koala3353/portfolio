@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import PageHeader from "@/components/PageHeader";
-import { site } from "@/lib/site";
+import { pageMeta, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Résumé",
-  description:
-    "View or download Keene Xander Brigado's full résumé: management engineering, full-stack development, and operations.",
-};
+export const metadata: Metadata = pageMeta(
+  "Résumé",
+  "View or download Keene Xander Brigado's full résumé: management engineering, full-stack development, and operations.",
+  "/cv",
+);
 
 export default function CVPage() {
   return (

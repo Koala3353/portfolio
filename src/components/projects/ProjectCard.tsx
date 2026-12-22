@@ -5,7 +5,7 @@ import type { Project } from "@/data/projects";
 import ProblemFix from "@/components/projects/ProblemFix";
 import { basePath } from "@/lib/site";
 
-export default function ProjectCard({ project: p }: { project: Project }) {
+export default function ProjectCard({ project: p, strike }: { project: Project; strike?: boolean }) {
   return (
     <article className="surface shot-card group flex h-full flex-col overflow-hidden">
       {p.image && (
@@ -31,7 +31,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
       </div>
       <h3 className="mt-3 font-display text-[1.75rem] leading-[1.05]">{p.title}</h3>
       {p.problem ? (
-        <ProblemFix project={p} size="sm" className="mt-4 flex-1 content-start" />
+        <ProblemFix project={p} size="sm" strike={strike} className="mt-4 flex-1 content-start" />
       ) : (
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
       )}

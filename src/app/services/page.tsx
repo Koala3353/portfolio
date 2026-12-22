@@ -7,14 +7,18 @@ import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import BtnArrow from "@/components/ui/BtnArrow";
 import CopyEmailButton from "@/components/services/CopyEmailButton";
-import { site } from "@/lib/site";
+import { pageMeta, site } from "@/lib/site";
+import { testimonials } from "@/data/testimonials";
 import { availability, lookingFor, quickFacts, reasons, recruiterSummary, services } from "@/data/services";
 
-export const metadata: Metadata = {
-  title: "For recruiters",
-  description:
-    "A 30-second overview of Keene Brigado: roles sought, what he brings in business systems, operations and automation, plus résumé and contact.",
-};
+export const metadata: Metadata = pageMeta(
+  "For recruiters",
+  "A 30-second overview of Keene Brigado: roles sought, what he brings in business systems, operations and automation, plus résumé and contact.",
+  "/services",
+);
+
+// The supervisor's recommendation: the one a recruiter weighs most
+const quote = testimonials.find((t) => t.name === "Melvin Martinez")!;
 
 const tones = ["sage", "slate", "clay"] as const;
 
@@ -74,6 +78,21 @@ export default function ServicesPage() {
             </Reveal>
           ))}
         </dl>
+      </section>
+
+      <section aria-label="Recommendation" className="container-page pb-24 md:pb-32">
+        <Reveal as="article" className="rec">
+          <blockquote>
+            <p className="font-display text-[clamp(1.875rem,3.4vw,2.875rem)] leading-[1.15]">&ldquo;{quote.excerpt}&rdquo;</p>
+          </blockquote>
+          <div>
+            <p className="font-medium">{quote.name}</p>
+            <p className="mt-1 text-sm text-muted">{quote.title}. {quote.relationship}.</p>
+            <Link href="/testimonials" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline">
+              Read recommendations <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       {/* The offer: three lanes */}

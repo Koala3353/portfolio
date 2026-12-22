@@ -32,7 +32,7 @@ export const ledger: {
     where: "Klick n Code · my own studio, 2021 to 2026",
     side: "US · UK · Singapore",
     after: "30+ clients",
-    note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of those clients came back, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit**.",
+    note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of those clients came back, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*, fitted around classes and robotics competitions.",
   },
   {
     what: "Moved Ritual Matcha off spreadsheets and onto one database",

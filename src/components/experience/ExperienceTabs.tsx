@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { categoryLabels, type ExperienceCategory, type ExperienceEntry as Entry } from "@/data/experience";
-import type { Achievement } from "@/data/achievements";
+import { categoryLabels, roleStats, type ExperienceCategory, type ExperienceEntry as Entry } from "@/data/experience";
+import { achievementStats, type Achievement } from "@/data/achievements";
 import ExperienceEntry from "./ExperienceEntry";
 import WinEntry from "./WinEntry";
 
@@ -25,7 +25,11 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
   const items: Item[] = [
     ...entries.map((entry) => ({ kind: "role" as const, date: entry.start, cat: entry.category as Filter, entry })),
     ...wins.map((a) => ({ kind: "win" as const, date: a.dateTime, cat: "competitions" as Filter, a })),
-  ].sort((x, y) => sortKey(y.date).localeCompare(sortKey(x.date)));
+  ].sort((x, y) => {
+    const lead = (i: Item) => (i.kind === "role" && i.entry.lead ? 1 : 0);
+    if (x.date.slice(0, 4) === y.date.slice(0, 4) && lead(x) !== lead(y)) return lead(y) - lead(x);
+    return sortKey(y.date).localeCompare(sortKey(x.date));
+  });
   // Opens on Work so recruiters see jobs first; /experience#competitions (or #leadership, #all) opens with that filter on
   useEffect(() => {
     const h = location.hash.slice(1) as Filter;
@@ -34,6 +38,7 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
   }, []);
   const countOf = (f: Filter) => (f === "all" ? items.length : items.filter((i) => i.cat === f).length);
   const shown = active === "all" ? items : items.filter((i) => i.cat === active);
+  const stats = active === "competitions" ? achievementStats : active === "leadership" ? roleStats.leadership : roleStats.work;
   const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
   const reduce = useReducedMotion();
   const railRef = useRef<HTMLDivElement>(null);
@@ -76,11 +81,19 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
                 selected ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-subtle hover:text-fg"
               }`}
             >
-              {label(f)} <span className="font-mono text-xs opacity-70 tabular">{count}</span>
+              {label(f)} <span className={`font-mono text-xs tabular ${selected ? "text-bg/75" : "text-subtle"}`}>{count}</span>
             </button>
           );
         })}
       </div>
+      <dl className="tl-stats">
+        {stats.map((s) => (
+          <div key={s.label}>
+            <dt>{s.label}</dt>
+            <dd className="tabular">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} className="tl mt-12" ref={railRef}>
         <div className="tl-rail" aria-hidden="true">
           <motion.div className="tl-rail-fill" style={{ scaleY: reduce ? 1 : fill }} />

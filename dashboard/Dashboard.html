@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root { color-scheme: light dark;
+  --bg:#F4F1EA; --surface:#FBF9F4; --surface-2:#ECE7DC; --fg:#161616; --muted:#55524B; --subtle:#67635C; --line:rgb(22 22 22/.12);
+  --accent:#7A4E00; --mark:#F6D58A; --plot:#A86A00; --bar:#EFD9A8; --good:#2F6B3A; --bad:#B42318; }
+@media (prefers-color-scheme: dark) { :root {
+  --bg:#111110; --surface:#1A1A18; --surface-2:#232320; --fg:#EDEAE3; --muted:#A9A59C; --subtle:#928E86; --line:rgb(237 234 227/.12);
+  --accent:#F2C46B; --mark:#F2C46B; --plot:#C98F2B; --bar:#4A3A1C; --good:#8FC27A; --bad:#F07A6A; } }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.55 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; line-height: 1; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); } h2 { font-size: 1.625rem; }
+button, input, textarea { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: auto; padding: 28px clamp(16px, 4vw, 40px) 72px; }
+.mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; color: var(--subtle); }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.seg button { min-height: 44px; padding: 0 16px; border-radius: 99px; color: var(--muted); font-weight: 500; font-size: 14px; }
+.seg button[aria-pressed=true], .seg button[aria-selected=true] { background: var(--fg); color: var(--bg); }
+.count { margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--mark); color: #161616; font-size: 12px; }
+.pill { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; text-decoration: none; color: var(--fg); }
+.pill:hover { border-color: var(--subtle); } .pill.main { background: var(--fg); color: var(--bg); border-color: var(--fg); } .pill:disabled { opacity: .55; cursor: default; }
+.status { min-height: 24px; margin-top: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 28px; margin-top: 12px; border-top: 1px solid var(--fg); }
+.kpi { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.kpi b { display: block; margin: 8px 0 6px; font: 400 2.5rem/1 "Instrument Serif", Georgia, serif; }
+.kpi span { display: block; font-size: 13px; color: var(--muted); } .up { color: var(--good) !important; } .down { color: var(--bad) !important; }
+.grid { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
+.card.wide { margin-top: 28px; } .card > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.link { min-height: 44px; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.empty { color: var(--muted); font-size: 14px; }
+.bars { list-style: none; padding: 0; display: grid; gap: 4px; }
+.bars li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 10px; border-radius: 4px; font-size: 14px; }
+.bars li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 0 4px 4px 0; background: var(--bar); }
+.bars li > * { position: relative; } .bars li > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars em { font-style: normal; font-variant-numeric: tabular-nums; } .bars small { color: var(--muted); margin-left: 8px; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; } th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.plot { position: relative; } .plot svg { display: block; width: 100%; height: 240px; overflow: visible; } .plot text { fill: var(--subtle); font: 12px "Geist Mono", monospace; }
+.tip { position: absolute; top: 0; pointer-events: none; transform: translateX(-50%); padding: 8px 12px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 13px; white-space: nowrap; }
+.visit { display: grid; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); grid-template-columns: 170px minmax(0, 1fr); }
+.visit p { overflow-wrap: anywhere; } .visit .did { color: var(--accent); font-weight: 500; font-size: 14px; } @media (max-width: 640px) { .visit { grid-template-columns: minmax(0, 1fr); } }
+.inbox { display: grid; gap: 16px; margin-top: 20px; align-items: start; grid-template-columns: minmax(0, 1fr); } @media (min-width: 860px) { .inbox { grid-template-columns: 340px minmax(0, 1fr); } }
+.msgs { list-style: none; padding: 0; border-top: 1px solid var(--fg); } .msgs button { width: 100%; text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); display: block; }
+.msgs button:hover, .msgs button[aria-current=true] { background: var(--surface-2); } .msgs b { font-weight: 500; } .msgs .new b { font-weight: 600; } .msgs .new b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 9px; background: var(--plot); }
+.msgs p { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.body { margin: 20px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.65; }
+label { display: block; margin: 18px 0 6px; font-weight: 500; font-size: 14px; }
+input, textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 16px; } textarea { resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.sent { margin-top: 18px; padding-left: 14px; border-left: 2px solid var(--plot); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><p class="mono" id="when">Loading</p><h1 style="margin-top:10px">Portfolio dashboard</h1></div>
+    <div class="tools">
+      <div class="seg" role="tablist" aria-label="Section"><button role="tab" id="tab-stats" aria-selected="true">Visitors</button><button role="tab" id="tab-inbox" aria-selected="false">Messages<span class="count" id="newCount" hidden></span></button></div>
+      <div class="seg" role="group" aria-label="Period" id="ranges"><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div>
+      <button class="pill" id="refresh">Refresh</button>
+    </div>
+  </div>
+  <p class="status mono" id="status" role="status"></p>
+  <main id="stats" role="tabpanel" aria-labelledby="tab-stats"></main>
+  <main id="inbox" role="tabpanel" aria-labelledby="tab-inbox" hidden></main>
+</div>
+<script>
+var ZONES = {"AD":"Europe/Andorra","AE":"Asia/Dubai","AF":"Asia/Kabul","AG":"America/Antigua","AI":"America/Anguilla","AL":"Europe/Tirane","AM":"Asia/Yerevan","AO":"Africa/Luanda","AQ":"Antarctica/McMurdo Antarctica/Casey Antarctica/Davis Antarctica/DumontDUrville Antarctica/Mawson Antarctica/Palmer Antarctica/Rothera Antarctica/Syowa Antarctica/Troll Antarctica/Vostok","AR":"America/Argentina/Buenos_Aires America/Argentina/Cordoba America/Argentina/Salta America/Argentina/Jujuy America/Argentina/Tucuman America/Argentina/Catamarca America/Argentina/La_Rioja America/Argentina/San_Juan America/Argentina/Mendoza America/Argentina/San_Luis America/Argentina/Rio_Gallegos America/Argentina/Ushuaia America/Buenos_Aires","AS":"Pacific/Pago_Pago","AT":"Europe/Vienna","AU":"Australia/Lord_Howe Antarctica/Macquarie Australia/Hobart Australia/Melbourne Australia/Sydney Australia/Broken_Hill Australia/Brisbane Australia/Lindeman Australia/Adelaide Australia/Darwin Australia/Perth Australia/Eucla","AW":"America/Aruba","AX":"Europe/Mariehamn","AZ":"Asia/Baku","BA":"Europe/Sarajevo","BB":"America/Barbados","BD":"Asia/Dhaka Asia/Dacca","BE":"Europe/Brussels","BF":"Africa/Ouagadougou","BG":"Europe/Sofia","BH":"Asia/Bahrain","BI":"Africa/Bujumbura","BJ":"Africa/Porto-Novo","BL":"America/St_Barthelemy","BM":"Atlantic/Bermuda","BN":"Asia/Brunei","BO":"America/La_Paz","BQ":"America/Kralendijk","BR":"America/Noronha America/Belem America/Fortaleza America/Recife America/Araguaina America/Maceio America/Bahia America/Sao_Paulo America/Campo_Grande America/Cuiaba America/Santarem America/Porto_Velho America/Boa_Vista America/Manaus America/Eirunepe America/Rio_Branco","BS":"America/Nassau","BT":"Asia/Thimphu","BW":"Africa/Gaborone","BY":"Europe/Minsk","BZ":"America/Belize","CA":"America/St_Johns America/Halifax America/Glace_Bay America/Moncton America/Goose_Bay America/Blanc-Sablon America/Toronto America/Iqaluit America/Atikokan America/Winnipeg America/Resolute America/Rankin_Inlet America/Regina America/Swift_Current America/Edmonton America/Cambridge_Bay America/Inuvik America/Vancouver America/Creston America/Dawson_Creek America/Fort_Nelson America/Whitehorse America/Dawson","CC":"Indian/Cocos","CD":"Africa/Kinshasa Africa/Lubumbashi","CF":"Africa/Bangui","CG":"Africa/Brazzaville","CH":"Europe/Zurich","CI":"Africa/Abidjan","CK":"Pacific/Rarotonga","CL":"America/Santiago America/Coyhaique America/Punta_Arenas Pacific/Easter","CM":"Africa/Douala","CN":"Asia/Shanghai Asia/Urumqi","CO":"America/Bogota","CR":"America/Costa_Rica","CU":"America/Havana","CV":"Atlantic/Cape_Verde","CW":"America/Curacao","CX":"Indian/Christmas","CY":"Asia/Nicosia Asia/Famagusta","CZ":"Europe/Prague","DE":"Europe/Berlin Europe/Busingen","DJ":"Africa/Djibouti","DK":"Europe/Copenhagen","DM":"America/Dominica","DO":"America/Santo_Domingo","DZ":"Africa/Algiers","EC":"America/Guayaquil Pacific/Galapagos","EE":"Europe/Tallinn","EG":"Africa/Cairo","EH":"Africa/El_Aaiun","ER":"Africa/Asmara","ES":"Europe/Madrid Africa/Ceuta Atlantic/Canary","ET":"Africa/Addis_Ababa","FI":"Europe/Helsinki","FJ":"Pacific/Fiji","FK":"Atlantic/Stanley","FM":"Pacific/Chuuk Pacific/Pohnpei Pacific/Kosrae","FO":"Atlantic/Faroe Atlantic/Faeroe","FR":"Europe/Paris","GA":"Africa/Libreville","GB":"Europe/London","GD":"America/Grenada","GE":"Asia/Tbilisi","GF":"America/Cayenne","GG":"Europe/Guernsey","GH":"Africa/Accra","GI":"Europe/Gibraltar","GL":"America/Nuuk America/Danmarkshavn America/Scoresbysund America/Thule","GM":"Africa/Banjul","GN":"Africa/Conakry","GP":"America/Guadeloupe","GQ":"Africa/Malabo","GR":"Europe/Athens","GS":"Atlantic/South_Georgia","GT":"America/Guatemala","GU":"Pacific/Guam","GW":"Africa/Bissau","GY":"America/Guyana","HK":"Asia/Hong_Kong","HN":"America/Tegucigalpa","HR":"Europe/Zagreb","HT":"America/Port-au-Prince","HU":"Europe/Budapest","ID":"Asia/Jakarta Asia/Pontianak Asia/Makassar Asia/Jayapura","IE":"Europe/Dublin","IL":"Asia/Jerusalem","IM":"Europe/Isle_of_Man","IN":"Asia/Kolkata Asia/Calcutta","IO":"Indian/Chagos","IQ":"Asia/Baghdad","IR":"Asia/Tehran","IS":"Atlantic/Reykjavik","IT":"Europe/Rome","JE":"Europe/Jersey","JM":"America/Jamaica","JO":"Asia/Amman","JP":"Asia/Tokyo","KE":"Africa/Nairobi","KG":"Asia/Bishkek","KH":"Asia/Phnom_Penh","KI":"Pacific/Tarawa Pacific/Kanton Pacific/Kiritimati","KM":"Indian/Comoro","KN":"America/St_Kitts","KP":"Asia/Pyongyang","KR":"Asia/Seoul","KW":"Asia/Kuwait","KY":"America/Cayman","KZ":"Asia/Almaty Asia/Qyzylorda Asia/Qostanay Asia/Aqtobe Asia/Aqtau Asia/Atyrau Asia/Oral","LA":"Asia/Vientiane","LB":"Asia/Beirut","LC":"America/St_Lucia","LI":"Europe/Vaduz","LK":"Asia/Colombo","LR":"Africa/Monrovia","LS":"Africa/Maseru","LT":"Europe/Vilnius","LU":"Europe/Luxembourg","LV":"Europe/Riga","LY":"Africa/Tripoli","MA":"Africa/Casablanca","MC":"Europe/Monaco","MD":"Europe/Chisinau","ME":"Europe/Podgorica","MF":"America/Marigot","MG":"Indian/Antananarivo","MH":"Pacific/Majuro Pacific/Kwajalein","MK":"Europe/Skopje","ML":"Africa/Bamako","MM":"Asia/Yangon Asia/Rangoon","MN":"Asia/Ulaanbaatar Asia/Hovd","MO":"Asia/Macau","MP":"Pacific/Saipan","MQ":"America/Martinique","MR":"Africa/Nouakchott","MS":"America/Montserrat","MT":"Europe/Malta","MU":"Indian/Mauritius","MV":"Indian/Maldives","MW":"Africa/Blantyre","MX":"America/Mexico_City America/Cancun America/Merida America/Monterrey America/Matamoros America/Chihuahua America/Ciudad_Juarez America/Ojinaga America/Mazatlan America/Bahia_Banderas America/Hermosillo America/Tijuana","MY":"Asia/Kuala_Lumpur Asia/Kuching","MZ":"Africa/Maputo","NA":"Africa/Windhoek","NC":"Pacific/Noumea","NE":"Africa/Niamey","NF":"Pacific/Norfolk","NG":"Africa/Lagos","NI":"America/Managua","NL":"Europe/Amsterdam","NO":"Europe/Oslo","NP":"Asia/Kathmandu Asia/Katmandu","NR":"Pacific/Nauru","NU":"Pacific/Niue","NZ":"Pacific/Auckland Pacific/Chatham","OM":"Asia/Muscat","PA":"America/Panama","PE":"America/Lima","PF":"Pacific/Tahiti Pacific/Marquesas Pacific/Gambier","PG":"Pacific/Port_Moresby Pacific/Bougainville","PH":"Asia/Manila","PK":"Asia/Karachi","PL":"Europe/Warsaw","PM":"America/Miquelon","PN":"Pacific/Pitcairn","PR":"America/Puerto_Rico","PS":"Asia/Gaza Asia/Hebron","PT":"Europe/Lisbon Atlantic/Madeira Atlantic/Azores","PW":"Pacific/Palau","PY":"America/Asuncion","QA":"Asia/Qatar","RE":"Indian/Reunion","RO":"Europe/Bucharest","RS":"Europe/Belgrade","RU":"Europe/Kaliningrad Europe/Moscow Europe/Kirov Europe/Volgograd Europe/Astrakhan Europe/Saratov Europe/Ulyanovsk Europe/Samara Asia/Yekaterinburg Asia/Omsk Asia/Novosibirsk Asia/Barnaul Asia/Tomsk Asia/Novokuznetsk Asia/Krasnoyarsk Asia/Irkutsk Asia/Chita Asia/Yakutsk Asia/Khandyga Asia/Vladivostok Asia/Ust-Nera Asia/Magadan Asia/Sakhalin Asia/Srednekolymsk Asia/Kamchatka Asia/Anadyr","UA":"Europe/Simferopol Europe/Kyiv Europe/Kiev","RW":"Africa/Kigali","SA":"Asia/Riyadh","SB":"Pacific/Guadalcanal","SC":"Indian/Mahe","SD":"Africa/Khartoum","SE":"Europe/Stockholm","SG":"Asia/Singapore","SH":"Atlantic/St_Helena","SI":"Europe/Ljubljana","SJ":"Arctic/Longyearbyen","SK":"Europe/Bratislava","SL":"Africa/Freetown","SM":"Europe/San_Marino","SN":"Africa/Dakar","SO":"Africa/Mogadishu","SR":"America/Paramaribo","SS":"Africa/Juba","ST":"Africa/Sao_Tome","SV":"America/El_Salvador","SX":"America/Lower_Princes","SY":"Asia/Damascus","SZ":"Africa/Mbabane","TC":"America/Grand_Turk","TD":"Africa/Ndjamena","TF":"Indian/Kerguelen","TG":"Africa/Lome","TH":"Asia/Bangkok","TJ":"Asia/Dushanbe","TK":"Pacific/Fakaofo","TL":"Asia/Dili","TM":"Asia/Ashgabat","TN":"Africa/Tunis","TO":"Pacific/Tongatapu","TR":"Europe/Istanbul","TT":"America/Port_of_Spain","TV":"Pacific/Funafuti","TW":"Asia/Taipei","TZ":"Africa/Dar_es_Salaam","UG":"Africa/Kampala","UM":"Pacific/Midway Pacific/Wake","US":"America/New_York America/Detroit America/Kentucky/Louisville America/Kentucky/Monticello America/Indiana/Indianapolis America/Indiana/Vincennes America/Indiana/Winamac America/Indiana/Marengo America/Indiana/Petersburg America/Indiana/Vevay America/Chicago America/Indiana/Tell_City America/Indiana/Knox America/Menominee America/North_Dakota/Center America/North_Dakota/New_Salem America/North_Dakota/Beulah America/Denver America/Boise America/Phoenix America/Los_Angeles America/Anchorage America/Juneau America/Sitka America/Metlakatla America/Yakutat America/Nome America/Adak Pacific/Honolulu America/Indianapolis America/Louisville","UY":"America/Montevideo","UZ":"Asia/Samarkand Asia/Tashkent","VA":"Europe/Vatican","VC":"America/St_Vincent","VE":"America/Caracas","VG":"America/Tortola","VI":"America/St_Thomas","VN":"Asia/Ho_Chi_Minh Asia/Saigon","VU":"Pacific/Efate","WF":"Pacific/Wallis","WS":"Pacific/Apia","YE":"Asia/Aden","YT":"Indian/Mayotte","ZA":"Africa/Johannesburg","ZM":"Africa/Lusaka","ZW":"Africa/Harare"};
+var SITE = 'https://koala3353.github.io/portfolio/';
+var state = { days: 30, data: null, open: null, filter: 'open', table: false };
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+var num = function (n) { return Number(n).toLocaleString('en-US'); };
+var names = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
+
+/* Country comes from the visitor's time zone, because no IP address is collected */
+var zoneToCountry = Object.create(null); Object.keys(ZONES).forEach(function (c) { ZONES[c].split(' ').forEach(function (z) { zoneToCountry[z] = c; }); });
+function country(tz) { var c = zoneToCountry[tz]; return c ? (names ? names.of(c) : c) : tz ? tz.split('/').pop().replace(/_/g, ' ') : 'Unknown'; }
+function time(s) { s = Math.round(s); return s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + (s % 60 ? (s % 60) + 's' : ''); }
+function date(ms, o) { return new Date(ms).toLocaleString('en-US', o || { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+function dayKey(ms) { var d = new Date(ms); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+function pageName(p) { return p === '/' ? 'Home' : p; }
+function median(a) { if (!a.length) return 0; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+
+function call(fn, args, ok, fail) {
+  var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { say(e.message || 'Something went wrong. Try again.'); if (fail) fail(); });
+  r[fn].apply(r, args);
+}
+function say(t) { $('status').textContent = t; }
+
+function load() {
+  say('Loading the latest numbers'); $('refresh').disabled = true;
+  Array.prototype.forEach.call($('ranges').children, function (b) { b.setAttribute('aria-pressed', String(+b.dataset.d === state.days)); });
+  var asked = state.days;
+  call('getData', [asked], function (d) { $('refresh').disabled = false; if (asked !== state.days) return; state.data = d; say(''); draw(); }, function () { $('refresh').disabled = false; });
+}
+
+/* Groups raw events into visits */
+function visits(events) {
+  var by = Object.create(null), list = [];
+  events.forEach(function (r) {
+    var v = by[r[1]];
+    if (!v) { v = by[r[1]] = { at: r[0], pages: [], did: [], seconds: 0, source: r[7], tz: r[8], device: r[10], browser: r[11] }; list.push(v); }
+    v.at = Math.min(v.at, r[0]);
+    if (r[2] === 'view') v.pages.push(r[3]); else if (r[2] === 'leave') v.seconds += r[5];
+    else v.did.push({ resume: 'Downloaded the résumé', project: 'Opened ' + r[4], link: 'Went to ' + r[4], contact: 'Clicked the email link', copy: 'Copied your email', form: 'Sent a message' }[r[2]]);
+  });
+  return list.sort(function (a, b) { return b.at - a.at; });
+}
+function tally(list, key) { var c = Object.create(null); list.forEach(function (x) { var k = key(x); if (k) c[k] = (c[k] || 0) + 1; }); return Object.keys(c).map(function (k) { return [k, c[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+
+function draw() { drawStats(); drawInbox(); $('when').textContent = 'Updated ' + date(state.data.now) + ', your time'; }
+
+function drawStats() {
+  var d = state.data, cut = d.now - d.days * 864e5;
+  var ev = d.events.filter(function (r) { return r[0] >= cut; }).sort(function (a, b) { return a[0] - b[0]; });
+  var old = d.events.filter(function (r) { return r[0] < cut; });
+  var vs = visits(ev), ovs = visits(old);
+  var of = function (rows, t) { return rows.filter(function (r) { return r[2] === t; }); };
+  var msgs = function (a, b) { return d.messages.filter(function (m) { return m.at >= a && m.at < b; }).length; };
+  var perVisit = function (v, rows) { return v.length ? of(rows, 'view').length / v.length : 0; };
+  var spent = function (v) { return median(v.filter(function (x) { return x.seconds; }).map(function (x) { return x.seconds; })); };
+  var id = function (n) { return num(n); };
+  var html = '<section class="kpis" aria-label="Totals">' + [
+    ['Visits', vs.length, ovs.length, id],
+    ['Pages per visit', perVisit(vs, ev), perVisit(ovs, old), function (n) { return n.toFixed(1); }],
+    ['Typical time on site', spent(vs), spent(ovs), time],
+    ['Résumé downloads', of(ev, 'resume').length, of(old, 'resume').length, id],
+    ['Messages', msgs(cut, Infinity), msgs(cut - d.days * 864e5, cut), id]
+  ].map(function (k) {
+    var up = k[1] >= k[2], same = k[3](k[1]) === k[3](k[2]);
+    var note = !old.length && !k[2] ? 'No earlier period yet' : same ? 'Same as the ' + d.days + ' days before' : (up ? '↑ from ' : '↓ from ') + k[3](k[2]);
+    return '<div class="kpi"><span>' + k[0] + '</span><b>' + k[3](k[1]) + '</b><span class="' + (same || (!old.length && !k[2]) ? '' : up ? 'up' : 'down') + '">' + note + '</span></div>';
+  }).join('') + '</section>';
+
+  if (!ev.length) {
+    $('stats').innerHTML = html + '<section class="card wide"><h2>No visits in these ' + d.days + ' days</h2><p class="empty" style="margin-top:12px">Visits show up here within a few seconds of someone opening the site. Your own don\'t count on a device where you have opened <a href="' + SITE + '?me=1">this link</a>.</p></section>';
+    return;
+  }
+
+  var days = [], count = {}; vs.forEach(function (v) { var k = dayKey(v.at); count[k] = (count[k] || 0) + 1; });
+  for (var i = d.days - 1; i >= 0; i--) { var t = new Date(d.now); t.setDate(t.getDate() - i); days.push([+t, count[dayKey(+t)] || 0]); }
+
+  html += '<section class="card wide"><header><h2>Visits per day</h2><button class="link" id="asTable">' + (state.table ? 'Show as chart' : 'Show as table') + '</button></header><div id="daily"></div></section>';
+
+  var pages = Object.create(null); of(ev, 'view').forEach(function (r) { (pages[r[3]] = pages[r[3]] || { v: 0, s: 0, d: Object.create(null) }).v++; });
+  // One page can report several times in a visit (each time the tab is hidden): add the seconds, keep the deepest scroll
+  of(ev, 'leave').forEach(function (r) { var p = pages[r[3]]; if (p) { p.s += r[5]; p.d[r[1]] = Math.max(p.d[r[1]] || 0, r[6]); } });
+  html += '<div class="grid"><section class="card" style="grid-column:1/-1"><header><h2>Pages</h2></header><div class="scroll"><table><thead><tr><th>Page</th><th class="r">Views</th><th class="r">Average time</th><th class="r">Average scroll</th></tr></thead><tbody>' +
+    Object.keys(pages).sort(function (a, b) { return pages[b].v - pages[a].v; }).slice(0, 15).map(function (k) {
+      var p = pages[k], ds = Object.keys(p.d).map(function (x) { return p.d[x]; });
+      return '<tr><td>' + esc(pageName(k)) + '</td><td class="r">' + num(p.v) + '</td><td class="r">' + (p.s ? time(p.s / p.v) : 'n/a') + '</td><td class="r">' + (ds.length ? Math.round(ds.reduce(function (a, b) { return a + b; }) / ds.length) + '%' : 'n/a') + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>' +
+    bars('Where they came from', tally(vs, function (v) { return v.source || 'Typed the address or no source'; }), vs.length) +
+    bars('Countries', tally(vs, function (v) { return country(v.tz); }), vs.length, 'Estimated from time zone') +
+    bars('Projects opened', tally(of(ev, 'project'), function (r) { return r[4]; })) +
+    bars('Links they followed', tally(of(ev, 'link'), function (r) { return r[4]; })) +
+    bars('Devices', tally(vs, function (v) { return v.device; }), vs.length) +
+    bars('Browsers', tally(vs, function (v) { return v.browser; }), vs.length) + '</div>';
+
+  html += '<section class="card wide" style="margin-top:16px"><header><h2>Latest visits</h2><button class="link" id="csv">Download as CSV</button></header>' + vs.slice(0, 25).map(function (v) {
+    return '<div class="visit"><p class="mono">' + date(v.at) + '</p><div><p>' + esc(country(v.tz)) + ' · ' + esc(v.device) + ' · ' + (v.source ? 'from ' + esc(v.source) : 'no source') + (v.seconds ? ' · ' + time(v.seconds) : '') + '</p><p style="color:var(--muted);font-size:14px">' + v.pages.map(function (p) { return esc(pageName(p)); }).join(' → ') + '</p>' + (v.did.length ? '<p class="did">' + v.did.map(esc).join(', ') + '</p>' : '') + '</div></div>';
+  }).join('') + '</section><p class="mono" style="margin-top:24px">Your own visits don\'t count on a device where you have opened <a href="' + SITE + '?me=1">this link</a>.</p>';
+  $('stats').innerHTML = html;
+  daily(days);
+  $('asTable').onclick = function () { state.table = !state.table; drawStats(); $('asTable').focus(); };
+  $('csv').onclick = function () { csv(vs); };
+}
+
+function bars(title, rows, total, note) {
+  var max = rows.length ? rows[0][1] : 1;
+  return '<section class="card"><header><h2>' + title + '</h2>' + (note ? '<span class="mono">' + note + '</span>' : '') + '</header>' + (rows.length ? '<ul class="bars">' + rows.slice(0, 8).map(function (r) {
+    return '<li style="--w:' + (r[1] / max * 100).toFixed(1) + '%" title="' + esc(r[0]) + '"><span>' + esc(r[0]) + '</span><em>' + num(r[1]) + (total ? '<small>' + Math.round(r[1] / total * 100) + '%</small>' : '') + '</em></li>';
+  }).join('') + '</ul>' : '<p class="empty">Nothing yet in this period.</p>') + '</section>';
+}
+
+function daily(days) {
+  var el = $('daily'), short = { month: 'short', day: 'numeric' };
+  if (state.table) {
+    el.innerHTML = '<div class="scroll" style="max-height:320px;overflow:auto"><table><thead><tr><th>Day</th><th class="r">Visits</th></tr></thead><tbody>' + days.slice().reverse().map(function (d) { return '<tr><td>' + date(d[0], { weekday: 'short', month: 'short', day: 'numeric' }) + '</td><td class="r">' + d[1] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    return;
+  }
+  var W = el.clientWidth || 800, H = 240, L = 34, B = 28, T = 12, R = 10;
+  var top = Math.max.apply(null, days.map(function (d) { return d[1]; }));
+  var step = Math.max(1, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000].filter(function (s) { return top / s <= 4; })[0] || top), max = Math.max(step, Math.ceil(top / step) * step);
+  var x = function (i) { return L + i * (W - L - R) / (days.length - 1); }, y = function (v) { return T + (1 - v / max) * (H - T - B); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visits per day, highest ' + top + '">';
+  for (var g = 0; g <= max; g += step) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '</text>';
+  var labels = Math.min(days.length, W < 520 ? 3 : 6);
+  for (var k = 0; k < labels; k++) { var i = Math.round(k * (days.length - 1) / (labels - 1)); s += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (k === 0 ? 'start' : k === labels - 1 ? 'end' : 'middle') + '">' + date(days[i][0], short) + '</text>'; }
+  var pts = days.map(function (d, i) { return x(i) + ',' + y(d[1]); }).join(' ');
+  s += '<polygon points="' + x(0) + ',' + y(0) + ' ' + pts + ' ' + x(days.length - 1) + ',' + y(0) + '" fill="var(--plot)" opacity=".12"/><polyline points="' + pts + '" fill="none" stroke="var(--plot)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  s += '<g id="hover" hidden><line id="cross" y1="' + T + '" y2="' + y(0) + '" stroke="var(--subtle)"/><circle id="dot" r="5" fill="var(--plot)" stroke="var(--surface)" stroke-width="2"/></g></svg>';
+  el.innerHTML = '<div class="plot">' + s + '<div class="tip" id="tip" hidden></div></div>';
+  var plot = el.firstChild, off = function () { $('hover').setAttribute('hidden', ''); $('hover').style.display = 'none'; $('tip').hidden = true; };
+  off();
+  plot.onpointermove = function (e) {
+    var b = plot.getBoundingClientRect(), i = Math.max(0, Math.min(days.length - 1, Math.round((e.clientX - b.left - L) / (W - L - R) * (days.length - 1)))), d = days[i];
+    $('hover').removeAttribute('hidden'); $('hover').style.display = ''; $('tip').hidden = false;
+    $('cross').setAttribute('x1', x(i)); $('cross').setAttribute('x2', x(i)); $('dot').setAttribute('cx', x(i)); $('dot').setAttribute('cy', y(d[1]));
+    $('tip').textContent = date(d[0], { weekday: 'short', month: 'short', day: 'numeric' }) + ': ' + d[1] + (d[1] === 1 ? ' visit' : ' visits');
+    $('tip').style.left = Math.max(80, Math.min(W - 80, x(i))) + 'px';
+  };
+  plot.onpointerleave = off;
+}
+
+function csv(vs) {
+  var cell = function (v) { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  var rows = [['When', 'Country', 'Device', 'Browser', 'Source', 'Seconds', 'Pages', 'Actions']].concat(vs.map(function (v) { return [new Date(v.at).toISOString(), country(v.tz), v.device, v.browser, v.source, v.seconds, v.pages.join(' > '), v.did.join('; ')]; }));
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(function (r) { return r.map(cell).join(','); }).join('\n')], { type: 'text/csv' })); a.download = 'portfolio-visits.csv'; a.click();
+}
+
+/* ---------- Messages ---------- */
+function drawInbox() {
+  var all = state.data.messages, fresh = all.filter(function (m) { return m.status === 'new'; }).length;
+  $('newCount').hidden = !fresh; $('newCount').textContent = fresh; $('newCount').setAttribute('aria-label', fresh + ' new');
+  var list = all.filter(function (m) { return state.filter === 'archived' ? m.status === 'archived' : m.status !== 'archived'; });
+  var m = all.filter(function (x) { return x.id === state.open; })[0];
+  $('inbox').innerHTML = '<div class="seg" role="group" aria-label="Which messages" id="filters"><button data-f="open" aria-pressed="' + (state.filter === 'open') + '">Inbox</button><button data-f="archived" aria-pressed="' + (state.filter === 'archived') + '">Archived</button></div><div class="inbox">' +
+    (list.length ? '<ul class="msgs">' + list.map(function (x) { return '<li class="' + esc(x.status) + '"><button data-id="' + esc(x.id) + '" aria-current="' + (x.id === state.open) + '"><b>' + esc(x.name || x.email) + '</b><p>' + esc(x.message) + '</p><span class="mono">' + date(x.at) + (x.status === 'replied' ? ' · replied' : x.status === 'new' ? ' · new' : '') + '</span></button></li>'; }).join('') + '</ul>' : '<p class="empty">' + (state.filter === 'archived' ? 'Nothing archived.' : 'No messages yet. Anything sent through your contact form lands here.') + '</p>') +
+    (m ? detail(m) : list.length ? '<section class="card"><p class="empty">Pick a message to read it and reply.</p></section>' : '') + '</div>';
+  Array.prototype.forEach.call($('filters').children, function (b) { b.onclick = function () { state.filter = b.dataset.f; state.open = null; drawInbox(); }; });
+  Array.prototype.forEach.call($('inbox').querySelectorAll('[data-id]'), function (b) { b.onclick = function () { open(b.dataset.id); }; });
+  if (m) wire(m);
+}
+function detail(m) {
+  var subject = 'Re: your message to Keene Brigado';
+  return '<section class="card" id="detail" tabindex="-1"><h2>' + esc(m.name || m.email) + '</h2><p class="mono" style="margin-top:8px;overflow-wrap:anywhere">' + esc(m.email) + ' · ' + date(m.at) + ' · ' + esc(country(m.timezone)) + (m.source ? ' · from ' + esc(m.source) : '') + '</p><div class="body">' + esc(m.message) + '</div>' +
+    (m.reply ? '<p class="mono">You replied ' + date(m.repliedAt) + '</p><div class="sent">' + esc(m.reply) + '</div>' : '') +
+    '<label for="subject">Subject</label><input id="subject" value="' + esc(subject) + '"><label for="reply">Your reply</label><textarea id="reply" rows="7" placeholder="Hi ' + esc((m.name || 'there').split(' ')[0]) + ',"></textarea>' +
+    '<div class="row"><button class="pill main" id="send">Send reply</button><a class="pill" id="gmail" href="#">Finish in Gmail</a><button class="pill" id="archive">' + (m.status === 'archived' ? 'Move to inbox' : 'Archive') + '</button>' + (m.status === 'new' ? '' : '<button class="pill" id="unread">Mark as new</button>') + '</div>' +
+    '<p class="mono" style="margin-top:12px">Goes from ' + esc(state.data.from) + ' to ' + esc(m.email) + ', with a copy to you.</p>' +
+    '<label for="note">Private note</label><textarea id="note" rows="2" placeholder="Only you can see this">' + esc(m.note) + '</textarea><div class="row"><button class="pill" id="saveNote">Save note</button></div></section>';
+}
+function swap(m) { state.data.messages = state.data.messages.map(function (x) { return x.id === m.id ? m : x; }); }
+function open(id) {
+  state.open = id; drawInbox(); $('detail').focus({ preventScroll: innerWidth >= 860 });
+  var m = state.data.messages.filter(function (x) { return x.id === id; })[0];
+  // Only the list changes when it is marked read, so a reply being typed is never lost
+  if (m.status === 'new') call('setStatus', [id, 'read'], function (n) { swap(n); var li = document.querySelector('[data-id="' + id + '"]'); if (li) { li.parentNode.className = 'read'; li.querySelector('.mono').textContent = date(n.at); } var c = state.data.messages.filter(function (x) { return x.status === 'new'; }).length; $('newCount').hidden = !c; $('newCount').textContent = c; });
+}
+function wire(m) {
+  $('gmail').onclick = function () { this.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(m.email) + '&su=' + encodeURIComponent($('subject').value) + '&body=' + encodeURIComponent($('reply').value); };
+  $('send').onclick = function () {
+    var b = this; if (!$('reply').value.trim()) { say('Write a reply first.'); $('reply').focus(); return; }
+    b.disabled = true; b.textContent = 'Sending'; say('');
+    call('sendReply', [m.id, $('subject').value, $('reply').value], function (n) { swap(n); drawInbox(); say('Reply sent to ' + n.email + '.'); }, function () { b.disabled = false; b.textContent = 'Send reply'; });
+  };
+  var change = function (status, done) { return function () { if ($('reply').value.trim() && !confirm('Leave without sending your reply?')) return; call('setStatus', [m.id, status], function (n) { swap(n); state.open = null; drawInbox(); say(done); }); }; };
+  $('archive').onclick = change(m.status === 'archived' ? 'read' : 'archived', m.status === 'archived' ? 'Moved to the inbox.' : 'Archived.');
+  if ($('unread')) $('unread').onclick = change('new', 'Marked as new.');
+  $('saveNote').onclick = function () { call('setNote', [m.id, $('note').value], function (n) { swap(n); say('Note saved.'); }); };
+}
+
+function tab(name) { ['stats', 'inbox'].forEach(function (t) { $(t).hidden = t !== name; $('tab-' + t).setAttribute('aria-selected', String(t === name)); }); $('ranges').hidden = name !== 'stats'; if (name === 'stats' && state.data) drawStats(); }
+$('tab-stats').onclick = function () { tab('stats'); }; $('tab-inbox').onclick = function () { tab('inbox'); };
+$('refresh').onclick = function () { if ($('reply') && $('reply').value.trim() && !confirm('Refresh and lose the reply you are writing?')) return; load(); };
+Array.prototype.forEach.call($('ranges').children, function (b) { b.onclick = function () { if ($('reply') && $('reply').value.trim() && !confirm('Reload and lose the reply you are writing?')) return; state.days = +b.dataset.d; load(); }; });
+var rs; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { if (state.data && !$('stats').hidden) drawStats(); }, 200); });
+load();
+</script>
+</body>
+</html>

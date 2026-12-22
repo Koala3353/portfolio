@@ -8,6 +8,8 @@ export type ExperienceEntry = {
   type?: string;
   /** YYYY-MM */
   start: string;
+  /** Listed first within its year, ahead of newer side roles. */
+  lead?: boolean;
   /** YYYY-MM, or null for ongoing */
   end: string | null;
   location?: string;
@@ -30,7 +32,7 @@ const entries: ExperienceEntry[] = [
     tags: ["iOS", "Mobile development"],
   },
   {
-    role: "Business Systems Consultant", org: "Ritual Matcha Co.", category: "work", type: "Consulting",
+    role: "Business Systems Consultant", org: "Ritual Matcha Co.", category: "work", type: "Consulting", lead: true,
     start: "2026-07", end: null,
     about: "Ritual Matcha is a B2B matcha supplier serving 500+ cafés in the Philippines. As the business grew, its 10+ spreadsheets were slowing down, on track to time out within a year, and the numbers often disagreed from sheet to sheet.",
     bullets: [
@@ -113,7 +115,7 @@ const entries: ExperienceEntry[] = [
     role: "Owner and Founder", org: "Klick n Code", category: "work",
     start: "2021-03", end: "2026-04",
     bullets: [
-      "Founded a dev studio and grew it to 30+ clients across the US, UK and Singapore, with repeat business, earning six-figure (PHP) profit on pitch and portfolio alone",
+      "Started at 13 and grew it to 30+ clients across the US, UK and Singapore, many of them repeat, on pitch and portfolio alone. It earned six-figure (PHP) profit from about 60 hours of actual work, around classes and robotics competitions",
       "Shipped Discord bots and websites reaching 10K+ users, including a system for a company serving 700+ clients, delivering most projects within a week through a reusable framework that cut build time 40%",
       "Built data summary tools for several companies, so they no longer had to summarize their data by hand",
       "Managed every client relationship end to end, from scoping to delivery",
@@ -236,7 +238,7 @@ export const educationEntries = [
 
 export const certifications = [
   { name: "Forward Program Graduate", issuer: "McKinsey & Company", date: "Jun 2026" },
-  { name: "Microsoft Power BI Data Analyst Associate (PL-300) Cert Prep", issuer: "Microsoft", date: "Jul 2025" },
+  { name: "Power BI Data Analyst (PL-300) exam prep course", issuer: "Microsoft", date: "Jul 2025" },
   { name: "Power BI Essential Training", issuer: "National Association of State Boards of Accountancy (NASBA)", date: "Jul 2025" },
   { name: "Data Analytics for Business Professionals", issuer: "National Association of State Boards of Accountancy (NASBA)", date: "Jul 2025" },
   { name: "Business Analysis Foundations", issuer: "National Association of State Boards of Accountancy (NASBA)", date: "Jul 2025" },
@@ -248,3 +250,19 @@ export const certifications = [
   { name: "Microsoft Access Complete Beginner to Advanced", issuer: "Udemy", date: "Jul 2020" },
   { name: "Microsoft Excel - Excel from Beginner to Advanced", issuer: "Udemy", date: "Jun 2020" },
 ];
+
+/** Four headline numbers for each Experience filter, all taken from the entries above. */
+export const roleStats: Record<ExperienceCategory, { value: string; label: string }[]> = {
+  work: [
+    { value: "2 months", label: "to move Ritual Matcha off 10+ spreadsheets" },
+    { value: "30+", label: "clients in the US, UK and Singapore" },
+    { value: "1,000+", label: "messages a week automated at GoRocky" },
+    { value: "8 → 1 min", label: "to receive a delivery at Ritual Matcha" },
+  ],
+  leadership: [
+    { value: "44", label: "people led across 6 committees" },
+    { value: "832", label: "members recruited, up 24% on the year before" },
+    { value: "142", label: "camp applicants, the most on record" },
+    { value: "17", label: "people in the department I led" },
+  ],
+};

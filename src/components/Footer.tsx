@@ -63,6 +63,7 @@ export default function Footer() {
         <p className="font-mono">
           © {new Date().getFullYear()} {site.name} · <LocalTime />
         </p>
+        {site.statsEndpoint && <p>Visits are counted without cookies.</p>}
         <p className="hidden sm:block">
           Press <kbd className="rounded border border-line px-1 font-mono">⌘K</kbd> to jump anywhere.
         </p>

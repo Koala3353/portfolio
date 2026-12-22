@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export const basePath = process.env.NODE_ENV === "production" ? "/portfolio" : "";
 
 export const site = {
@@ -13,6 +15,11 @@ export const site = {
   resume: `${basePath}/resume.pdf`,
   formEndpoint:
     "https://script.google.com/macros/s/AKfycbySc20ht17M5_nN1J_4khKAyDJewNazERoj2cZBrfu64L1DLm5v_uB4M3hfZbDVeLAx/exec",
+  /**
+   * Web app URL of the private dashboard's "collector" (see dashboard/README.md).
+   * While this is empty, no visitor stats are sent and messages only go to formEndpoint.
+   */
+  statsEndpoint: "",
 };
 
 export const primaryNav = [
@@ -28,4 +35,16 @@ export const secondaryNav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const allRoutes = ["/", ...primaryNav.map((l) => l.href), ...secondaryNav.map((l) => l.href)];
+/** Page metadata with its own share preview, so a shared link names the page instead of the home page. */
+export function pageMeta(title: string, description: string, path: string): Metadata {
+  const full = `${title} | ${site.shortName}`;
+  const images = [{ url: `${site.url}/opengraph-image`, width: 1200, height: 630, alt: `${site.shortName}, business systems, operations and automation` }];
+  return {
+    title,
+    description,
+    openGraph: { title: full, description, url: `${site.url}${path}/`, type: "website", locale: "en_US", siteName: site.name, images },
+    twitter: { card: "summary_large_image", title: full, description, images },
+  };
+}
+
+export const allRoutes = ["/", "/projects/ritual-matcha", ...primaryNav.map((l) => l.href), ...secondaryNav.map((l) => l.href)];

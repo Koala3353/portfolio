@@ -3,13 +3,14 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
-import { site } from "@/lib/site";
+import { pageMeta, site } from "@/lib/site";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 
-export const metadata: Metadata = {
-  title: "Testimonials",
-  description: "Recommendations from a client and a direct supervisor who have seen Keene's work firsthand.",
-};
+export const metadata: Metadata = pageMeta(
+  "Testimonials",
+  "Recommendations from a client and a direct supervisor who have seen Keene's work firsthand.",
+  "/testimonials",
+);
 
 function Attribution({ t }: { t: Testimonial }) {
   return (

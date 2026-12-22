@@ -110,7 +110,7 @@ export default function HomePage() {
       <section aria-labelledby="changed-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
           <p className="status-line">Results</p>
-          <ScrollTitle id="changed-title">
+          <ScrollTitle slide id="changed-title">
             Six things I&apos;ve <span className="em-serif">built</span>{" "}or fixed
           </ScrollTitle>
         </Reveal>
@@ -125,7 +125,7 @@ export default function HomePage() {
         <Reveal className="section-head md:flex md:items-end md:justify-between md:gap-10">
           <div>
             <p className="status-line">{projects.length} projects since 2021</p>
-            <ScrollTitle id="work-title">
+            <ScrollTitle slide id="work-title">
               Selected work
             </ScrollTitle>
             <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">
@@ -229,7 +229,7 @@ export default function HomePage() {
       <section aria-labelledby="paths-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
           <p className="status-line">Three lanes</p>
-          <ScrollTitle id="paths-title">
+          <ScrollTitle slide id="paths-title">
             What I&apos;ve done in each lane
           </ScrollTitle>
           <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
@@ -249,7 +249,7 @@ export default function HomePage() {
       <section aria-labelledby="stage-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">
           <p className="status-line">Competitions</p>
-          <ScrollTitle id="stage-title">
+          <ScrollTitle slide id="stage-title">
             Team leader in every case <span className="em-serif">competition</span>{" "}I&apos;ve entered
           </ScrollTitle>
         </div>
@@ -288,7 +288,7 @@ export default function HomePage() {
         <div className="clients">
           <div>
             <p className="status-line">Client projects</p>
-            <ScrollTitle id="clients-title">
+            <ScrollTitle slide id="clients-title">
               {workWithMe.title}
             </ScrollTitle>
             <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">{workWithMe.body}</p>

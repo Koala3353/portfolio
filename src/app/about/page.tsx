@@ -5,18 +5,18 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
-import { basePath } from "@/lib/site";
+import { pageMeta, basePath } from "@/lib/site";
 import Link from "next/link";
 import { aboutIntro, education, facts, skillGroups, story } from "@/data/about";
 import { traits } from "@/data/home";
 import { certifications } from "@/data/experience";
 import { academicHonors } from "@/data/achievements";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Keene Xander Brigado fixes the systems businesses run on. Business systems at Ritual Matcha and Management Engineering at Ateneo de Manila University, Philippines.",
-};
+export const metadata: Metadata = pageMeta(
+  "About",
+  "Keene Xander Brigado fixes the systems businesses run on. Business systems at Ritual Matcha and Management Engineering at Ateneo de Manila University, Philippines.",
+  "/about",
+);
 
 export default function AboutPage() {
   return (

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, GithubLogo, LockSimple, X } from "@phosphor-icons/react/dist/ssr";
 import type { Project } from "@/data/projects";
 import { basePath } from "@/lib/site";
+import { track } from "@/lib/stats";
 import BtnArrow from "@/components/ui/BtnArrow";
 import ProblemFix from "@/components/projects/ProblemFix";
 
@@ -40,7 +41,10 @@ export default function ProjectPeek({
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">
+      <button type="button" className={className} onClick={() => {
+          track("project", p.title);
+          setOpen(true);
+        }} aria-haspopup="dialog">
         {children}
       </button>
       <dialog
@@ -82,6 +86,12 @@ export default function ProjectPeek({
                   <span className="inline-flex min-h-11 items-center gap-2 text-sm text-subtle">
                     <LockSimple aria-hidden className="size-4" /> Private, no public link
                   </span>
+                )}
+                {p.slug === "rmc-platform" && (
+                  <Link href="/projects/ritual-matcha" className="btn btn-primary">
+                    Read the case study
+                    <BtnArrow />
+                  </Link>
                 )}
                 {p.preview && p.github && (
                   <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">

@@ -18,9 +18,10 @@ export interface AchievementGroup {
   items: Achievement[];
 }
 
+/** Shown on the Experience page while the Competitions filter is on. */
 export const achievementStats = [
   { value: "10", label: "Competition placements" },
-  { value: "3", label: "Countries" },
+  { value: "Top 4%", label: "of 5,861+ entrants, Case Consilium" },
   { value: "Top 24", label: "of 5,000+ teams, Brandstorm" },
   { value: "1st", label: "FIRST LEGO League Philippines 2024" },
 ];
