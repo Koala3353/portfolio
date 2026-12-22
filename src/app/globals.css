@@ -328,17 +328,7 @@ html.lenis, html.lenis body { height: auto; }
 .ledger-after { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.3rem; background: var(--mark); color: var(--mark-fg); }
 
 /* "What I changed" as a pinned scroll story (ChangeStory) */
-.story { position: relative; height: calc(var(--n) * 65vh + 40vh); @media (width < 640px) { height: calc(var(--n) * 60vh + 100vh); } }
-/* Phones: a swipe stops at the next result, so a hard flick never skips one. Nothing else on the page snaps. */
-.story-snap { display: none; }
-@media (width < 640px) and (prefers-reduced-motion: no-preference) {
-  html:has(.story) { scroll-snap-type: y proximity; }
-  .story-snap {
-    display: block; position: absolute; top: calc((var(--k) + 0.42) * 60vh); left: 0; width: 1px; height: 1px; pointer-events: none;
-    scroll-snap-align: start; scroll-snap-stop: always;
-  }
-  .story-snap:first-child { top: 4vh; }
-}
+.story { position: relative; height: calc(var(--n) * 65vh + 40vh); @media (width < 640px) { height: calc(var(--n) * 44vh + 100vh); } }
 .story-pin {
   position: sticky; top: 6rem; min-height: calc(100dvh - 8rem); display: grid; align-items: start; align-content: start; gap: 3rem;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -511,6 +501,10 @@ html.lenis, html.lenis body { height: auto; }
 }
 .band-row > span { display: inline-flex; align-items: center; }
 .band-row-outline { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--fg) 35%, transparent); }
+.band-drift { animation: band-drift 40s linear infinite; }
+.band-drift[data-back] { animation-direction: reverse; }
+@keyframes band-drift { to { transform: translateX(calc(-100% / 3)); } }
+@media (prefers-reduced-motion: reduce) { .band-drift { animation: none; } }
 .band-dot { display: inline-block; width: 0.16em; height: 0.16em; margin-inline: 0.45em; border-radius: 9999px; background: var(--accent); }
 .band-row-outline .band-dot { background: transparent; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); }
 .shot-inner { position: absolute; inset: 0; will-change: transform; }
@@ -689,13 +683,14 @@ html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0
   .stage-item .stage-shot, .stage-item[data-size] .stage-shot { aspect-ratio: 4 / 3; }
   .stage-item[data-size="tall"] .stage-shot img { object-position: 50% 62%; }
 }
-/* The same row when it drifts by itself (PhotoReel) */
+/* The same row when it drifts by itself (DriftRow) */
 .reel { margin-inline: -1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 .reel-track { display: flex; width: max-content; padding-inline: 1.25rem; }
 .reel-set {
   display: flex; gap: 0.75rem; padding-right: 0.75rem;
   & > li { flex: none; width: calc((100vw - 2.5rem) * 0.86); }
-  /* Holding a photo to read it should not open the browser's image menu. */
+  & > li > article, & > li > div { height: 100%; }
+  /* Holding a card to read it should not open the browser's image menu. */
   & img { pointer-events: none; -webkit-user-select: none; user-select: none; }
   & .shot-inner { transform: none !important; }
 }

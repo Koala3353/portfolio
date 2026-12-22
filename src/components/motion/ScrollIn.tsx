@@ -1,16 +1,27 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useScrollFx } from "@/lib/useMotionOk";
 
 /**
  * Tips a block up into place as it scrolls in: it starts slightly smaller and tilted back, and
  * straightens out by the time it reaches the middle of the screen. Tied to scroll, so scrolling
- * back reverses it. Static under reduced motion.
+ * back reverses it. Static on phones and under reduced motion.
  */
-export default function ScrollIn({ children, className }: { children: React.ReactNode; className?: string }) {
+type Props = { children: React.ReactNode; className?: string };
+
+export default function ScrollIn(props: Props) {
+  if (useScrollFx()) return <Moving {...props} />;
+  return (
+    <div className={props.className}>
+      <div className="h-full">{props.children}</div>
+    </div>
+  );
+}
+
+function Moving({ children, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 45%"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
   const scale = useTransform(p, [0, 1], [0.9, 1]);
@@ -20,7 +31,7 @@ export default function ScrollIn({ children, className }: { children: React.Reac
 
   return (
     <div ref={ref} className={className} style={{ perspective: 1400 }}>
-      <motion.div style={reduce ? undefined : { scale, rotateX, y, opacity, transformOrigin: "50% 0%" }} className="h-full">
+      <motion.div style={{ scale, rotateX, y, opacity, transformOrigin: "50% 0%" }} className="h-full">
         {children}
       </motion.div>
     </div>

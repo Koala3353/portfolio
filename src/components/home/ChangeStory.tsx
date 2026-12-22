@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { ledger } from "@/data/home";
 import RichText from "@/components/RichText";
-import { usePinOk } from "@/lib/useMotionOk";
+import { usePinOk, useScrollFx } from "@/lib/useMotionOk";
 import Ledger from "./Ledger";
 
 /**
@@ -23,7 +23,9 @@ const n = ledger.length;
 function Story() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.35 });
+  const eased = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.35 });
+  // Phones follow the finger directly; easing on top of the phone's own scrolling reads as lag.
+  const p = useScrollFx() ? eased : scrollYProgress;
   const [i, setI] = useState(0);
   useMotionValueEvent(p, "change", (v) => setI(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.9999)))));
 
@@ -39,10 +41,6 @@ function Story() {
 
   return (
     <div ref={ref} className="story" style={{ "--n": n } as React.CSSProperties}>
-      {/* Phones: where each swipe comes to rest, one per result. */}
-      {ledger.map((r, k) => (
-        <span key={r.what} className="story-snap" style={{ "--k": k } as React.CSSProperties} aria-hidden="true" />
-      ))}
       <div className="story-pin">
         <ol className="story-list" aria-label="Changes">
           {ledger.map((r, k) => (

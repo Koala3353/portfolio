@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useScrollFx } from "@/lib/useMotionOk";
 
-/** Fades content up 8px once as it enters the viewport. Static under reduced motion. */
+/** Fades content up 8px once as it enters the viewport. Static on phones and under reduced motion. */
 export default function Reveal({
   children,
   delay = 0,
@@ -17,13 +18,21 @@ export default function Reveal({
   /** Sets data-tone, for the sage, slate and clay accents. */
   tone?: string;
 }) {
-  const reduce = useReducedMotion();
+  const fx = useScrollFx();
+  if (!fx) {
+    const Plain = as;
+    return (
+      <Plain className={className} data-tone={tone}>
+        {children}
+      </Plain>
+    );
+  }
   const Tag = motion[as];
   return (
     <Tag
       className={className}
       data-tone={tone}
-      initial={reduce ? false : { opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}

@@ -10,28 +10,43 @@ const SPEED = 28;
 const REST = 1500;
 
 /**
- * The competition photos. On phones the row drifts left to right in an endless loop and stops while it is
- * hovered, pressed or swiped. Larger screens keep the grid; with reduced motion phones keep the plain swipe row.
+ * A list of cards. On phones it is one row that drifts left to right in an endless loop and stops while it is
+ * hovered, pressed, swiped or focused. Larger screens get `className` (a grid); with reduced motion phones
+ * keep the plain swipe row. Children are the <li> items.
  *
- * It moves the real scroll position, so swiping by hand still works. The photos are drawn three times and the
- * position is kept in the middle copy, which leaves a full set of photos to swipe through on either side.
+ * It moves the real scroll position, so swiping by hand still works. The cards are drawn three times and the
+ * position is kept in the middle copy, which leaves a full set to swipe through on either side.
  */
-export default function PhotoReel({ children }: { children: React.ReactNode }) {
+export default function DriftRow({
+  children,
+  className = "",
+  label,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** What the row holds, for the pause button: "Pause the {label}". */
+  label: string;
+}) {
   const drift = useDriftOk();
   const scroller = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [stopped, setStopped] = useState(false);
   const stoppedRef = useRef(false);
 
-  /** Width of one set of photos, gaps included. */
+  /** Width of one set of cards, gaps included. */
   const setWidth = () => {
     const sets = track.current?.children;
     return sets && sets.length > 1 ? (sets[1] as HTMLElement).offsetLeft - (sets[0] as HTMLElement).offsetLeft : 0;
   };
 
-  // Start on the first photo of the middle copy, before the browser paints.
+  // Start on the first card of the middle copy, before the browser paints.
   useLayoutEffect(() => {
-    if (drift && scroller.current) scroller.current.scrollLeft = setWidth();
+    if (!drift || !scroller.current) return;
+    scroller.current.scrollLeft = setWidth();
+    // The outer copies can be tapped, but the keyboard and screen readers only meet each card once.
+    track.current
+      ?.querySelectorAll<HTMLElement>(":scope > [aria-hidden] :is(a, button)")
+      .forEach((n) => { n.tabIndex = -1; });
   }, [drift]);
 
   useEffect(() => {
@@ -46,6 +61,7 @@ export default function PhotoReel({ children }: { children: React.ReactNode }) {
     let resumeAt = 0;
     let hovered = false;
     let pressed = false;
+    let focused = false;
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -58,7 +74,7 @@ export default function PhotoReel({ children }: { children: React.ReactNode }) {
         row.style.transform = "";
         resumeAt = now + REST;
       }
-      if (hovered || pressed || stoppedRef.current || now < resumeAt) return;
+      if (hovered || pressed || focused || stoppedRef.current || now < resumeAt) return;
 
       const width = setWidth();
       if (!width) return;
@@ -79,6 +95,10 @@ export default function PhotoReel({ children }: { children: React.ReactNode }) {
       pressed = false;
       resumeAt = performance.now() + REST;
     };
+    const focus = (e: FocusEvent) => { focused = (e.target as HTMLElement).matches(":focus-visible"); };
+    const blur = () => { focused = false; };
+    el.addEventListener("focusin", focus);
+    el.addEventListener("focusout", blur);
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("touchstart", press, { passive: true });
@@ -98,6 +118,8 @@ export default function PhotoReel({ children }: { children: React.ReactNode }) {
       io.disconnect();
       cancelAnimationFrame(frame);
       row.style.transform = "";
+      el.removeEventListener("focusin", focus);
+      el.removeEventListener("focusout", blur);
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
       el.removeEventListener("touchstart", press);
@@ -106,7 +128,7 @@ export default function PhotoReel({ children }: { children: React.ReactNode }) {
     };
   }, [drift]);
 
-  if (!drift) return <ul className="swipe-row stage-grid">{children}</ul>;
+  if (!drift) return <ul className={`swipe-row ${className}`}>{children}</ul>;
 
   return (
     <div>
@@ -122,7 +144,7 @@ export default function PhotoReel({ children }: { children: React.ReactNode }) {
       <button
         type="button"
         className="reel-toggle"
-        aria-label={stopped ? "Play the photo row" : "Pause the photo row"}
+        aria-label={`${stopped ? "Play" : "Pause"} the ${label}`}
         onClick={() => {
           stoppedRef.current = !stopped;
           setStopped(!stopped);

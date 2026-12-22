@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, GithubLogo } from "@phosphor-icons/react/dist
 import Reveal from "@/components/Reveal";
 import HomeHero from "@/components/home/HomeHero";
 import ChangeStory from "@/components/home/ChangeStory";
+import DriftRow from "@/components/motion/DriftRow";
 import ScrollIn from "@/components/motion/ScrollIn";
 import ScrollWords from "@/components/motion/ScrollWords";
 import ScrollTitle from "@/components/motion/ScrollTitle";
@@ -172,7 +173,8 @@ export default function HomePage() {
           </ScrollIn>
         )}
 
-        <ul className="swipe-row mt-5 grid gap-5 sm:grid-cols-2">
+        <div className="mt-5">
+        <DriftRow className="grid gap-5 sm:grid-cols-2" label="selected work">
           {others.map((c) => (
             <li key={c.slug}>
               <ScrollIn className="h-full">
@@ -202,7 +204,8 @@ export default function HomePage() {
               </ScrollIn>
             </li>
           ))}
-        </ul>
+        </DriftRow>
+        </div>
 
         <Reveal className="mt-10">
           <p className="status-line">Also built</p>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useScrollFx } from "@/lib/useMotionOk";
 import { categoryLabels, roleStats, type ExperienceCategory, type ExperienceEntry as Entry } from "@/data/experience";
 import { achievementStats, type Achievement } from "@/data/achievements";
 import ExperienceEntry from "./ExperienceEntry";
@@ -40,7 +41,7 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
   const shown = active === "all" ? items : items.filter((i) => i.cat === active);
   const stats = active === "competitions" ? achievementStats : active === "leadership" ? roleStats.leadership : roleStats.work;
   const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
-  const reduce = useReducedMotion();
+  const fx = useScrollFx();
   const railRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: railRef, offset: ["start 60%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
@@ -96,7 +97,7 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
       </dl>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} className="tl mt-12" ref={railRef}>
         <div className="tl-rail" aria-hidden="true">
-          <motion.div className="tl-rail-fill" style={{ scaleY: reduce ? 1 : fill }} />
+          <motion.div className="tl-rail-fill" style={{ scaleY: fx ? fill : 1 }} />
         </div>
         {years.map((y) => (
           <section key={y} className="tl-year" aria-label={y}>

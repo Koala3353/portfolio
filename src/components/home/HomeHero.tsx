@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useScrollFx } from "@/lib/useMotionOk";
 import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import BtnArrow from "@/components/ui/BtnArrow";
 import CyclingWord from "./CyclingWord";
@@ -22,7 +23,7 @@ const lanes = ["fix business systems", "run operations", "build automation"] as 
  */
 export default function HomeHero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const fx = useScrollFx();
   // Parallax as the hero scrolls away: the copy drifts up faster than the page, the sheets lag behind.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -90]);
@@ -33,7 +34,7 @@ export default function HomeHero() {
     <section ref={ref} aria-labelledby="home-title" className="hero">
       <div className="container-page">
         <div className="hero-grid">
-          <motion.div className="hero-copy" style={reduce ? undefined : { y: copyY, opacity: copyFade }}>
+          <motion.div className="hero-copy" style={fx ? { y: copyY, opacity: copyFade } : { y: 0, opacity: 1 }}>
             <h1 id="home-title" className="hero-name rise" style={{ "--i": 0 } as React.CSSProperties}>
               Keene Brigado
             </h1>
@@ -71,7 +72,7 @@ export default function HomeHero() {
             </p>
           </motion.div>
 
-          <motion.div className="hero-stage-col" style={reduce ? undefined : { y: stageY }}>
+          <motion.div className="hero-stage-col" style={{ y: fx ? stageY : 0 }}>
             <HeroStage />
           </motion.div>
         </div>

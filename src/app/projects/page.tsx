@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/site";
 import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
+import DriftRow from "@/components/motion/DriftRow";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import EarlierWork from "@/components/projects/EarlierWork";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -66,13 +67,13 @@ export default function ProjectsPage() {
             Problems I went <span className="em-serif">looking</span>{" "}for
           </ScrollTitle>
         </div>
-        <ul className="swipe-row grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <DriftRow className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" label="featured projects">
           {picks.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={(i % 3) * 0.05}>
               <ProjectCard project={p} strike />
             </Reveal>
           ))}
-        </ul>
+        </DriftRow>
       </section>
 
       <section aria-labelledby="all-projects" className="container-page pb-16">

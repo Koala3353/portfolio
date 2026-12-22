@@ -1,5 +1,5 @@
 import Image from "next/image";
-import PhotoReel from "@/components/home/PhotoReel";
+import DriftRow from "@/components/motion/DriftRow";
 import ShotParallax from "@/components/motion/ShotParallax";
 import { basePath } from "@/lib/site";
 
@@ -45,7 +45,7 @@ const photos = [
 
 export default function OnStage() {
   return (
-    <PhotoReel>
+    <DriftRow className="stage-grid" label="competition photos">
       {photos.map((p) => (
         <li key={p.src} className="stage-item" data-size={p.size}>
           <figure>
@@ -66,6 +66,6 @@ export default function OnStage() {
           </figure>
         </li>
       ))}
-    </PhotoReel>
+    </DriftRow>
   );
 }

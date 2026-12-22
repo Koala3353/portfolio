@@ -1,25 +1,37 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useScrollFx } from "@/lib/useMotionOk";
 
 type Word = { t: string; em?: boolean };
 
 /**
  * A heading whose words light up one after another as it scrolls up the screen.
- * The full text is always in the DOM (screen readers read it once); reduced motion shows it plainly.
+ * The full text is always in the DOM (screen readers read it once); phones and reduced motion show it plainly.
  */
-export default function ScrollWords({
-  id,
-  words,
-  className,
-}: {
+type Props = {
   id?: string;
   words: Word[];
   className?: string;
-}) {
+};
+
+export default function ScrollWords(props: Props) {
+  if (useScrollFx()) return <Moving {...props} />;
+  return (
+    <h2 id={props.id} className={props.className}>
+      {props.words.map((w, i) => (
+        <span key={i}>
+          {w.em ? <span className="em-serif">{w.t}</span> : w.t}
+          {i < props.words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </h2>
+  );
+}
+
+function Moving({ id, words, className }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 90%", "start 35%"] });
 
   return (
@@ -28,13 +40,9 @@ export default function ScrollWords({
         const inner = w.em ? <span className="em-serif">{w.t}</span> : w.t;
         return (
           <span key={i}>
-            {reduce ? (
-              inner
-            ) : (
-              <Lit progress={scrollYProgress} from={i / words.length} to={(i + 1) / words.length}>
-                {inner}
-              </Lit>
-            )}
+            <Lit progress={scrollYProgress} from={i / words.length} to={(i + 1) / words.length}>
+              {inner}
+            </Lit>
             {i < words.length - 1 ? " " : ""}
           </span>
         );
