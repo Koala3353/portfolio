@@ -3,7 +3,9 @@
  * Setup steps are in README.md. This one script is deployed twice:
  *   1. The collector ("Anyone"): the website sends events and messages to doPost.
  *   2. The dashboard ("Only myself"): doGet shows Dashboard.html.
- * Every function that reads data checks the signed-in account, so the public collector link shows nothing.
+ * The same page also lives on the website (public/dashboard.html). There it talks to doPost with the secret key
+ * from its link, so anyone who has that link can read and sort the inbox, but not send email.
+ * Nothing is returned without that key or the owner's own Google sign-in.
  *
  * @OnlyCurrentDoc
  */
@@ -14,6 +16,7 @@ var EVENT_COLS = ['at', 'visit', 'type', 'page', 'value', 'n', 'scroll', 'source
 var MESSAGE_COLS = ['id', 'at', 'name', 'email', 'message', 'timezone', 'source', 'status', 'note', 'repliedAt', 'reply'];
 var TYPES = ['view', 'leave', 'resume', 'project', 'link', 'contact', 'copy', 'form'];
 var STATUSES = ['new', 'read', 'replied', 'archived'];
+var PAGE = 'https://koala3353.github.io/portfolio/dashboard.html';
 var DAY = 86400000;
 var EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
@@ -24,11 +27,19 @@ function setup() {
   Logger.log('Ready. Emails you can still send today: ' + MailApp.getRemainingDailyQuota());
 }
 
+/** Run this to make the dashboard link. Running it again makes a new link and stops the old one working. */
+function newLink() {
+  var key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+  PropertiesService.getScriptProperties().setProperty('LINK_KEY', key);
+  Logger.log(PAGE + '#' + key);
+}
+
 /* ---------- Collector ---------- */
 
 function doPost(e) {
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents || '').slice(0, 40000));
+    if (body.kind === 'dashboard') return json_(linked_(body));
     if (body.kind === 'events') saveEvents_(body);
     else if (body.kind === 'message') saveMessage_(body);
   } catch (err) {
@@ -72,9 +83,30 @@ function doGet() {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
+/** What the link can do. sendReply is left out on purpose: a leaked link must not be able to send email. */
+var LINK_CAN = { getData: getData_, setStatus: setStatus_, setNote: setNote_ };
+
+function linked_(b) {
+  var key = PropertiesService.getScriptProperties().getProperty('LINK_KEY');
+  if (!key || typeof b.key !== 'string' || b.key !== key) return { error: 'This link no longer works. Ask Keene for the current one.' };
+  if (!Object.prototype.hasOwnProperty.call(LINK_CAN, b.fn) || !Array.isArray(b.args)) return { error: 'Not allowed.' };
+  try {
+    return { data: LINK_CAN[b.fn].apply(null, b.args) };
+  } catch (err) {
+    return { error: err.message };
+  }
+}
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getData(days) { requireOwner_(); return getData_(days); }
+function setStatus(id, status) { requireOwner_(); return setStatus_(id, status); }
+function setNote(id, note) { requireOwner_(); return setNote_(id, note); }
+
 /** Events for the chosen days plus the same length before it (for the comparison), and every message. */
-function getData(days) {
-  requireOwner_();
+function getData_(days) {
   var span = Math.max(1, Math.min(365, Number(days) || 30));
   var from = Date.now() - span * 2 * DAY;
   var events = read_(sheet_(EVENTS, EVENT_COLS)).filter(function (r) { return r[0] >= from; });
@@ -87,14 +119,12 @@ function getData(days) {
   };
 }
 
-function setStatus(id, status) {
-  requireOwner_();
+function setStatus_(id, status) {
   if (STATUSES.indexOf(status) < 0) throw new Error('Unknown status.');
   return update_(id, { status: status });
 }
 
-function setNote(id, note) {
-  requireOwner_();
+function setNote_(id, note) {
   return update_(id, { note: text_(note, 4000) });
 }
 
