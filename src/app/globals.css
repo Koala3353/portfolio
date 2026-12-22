@@ -279,10 +279,22 @@ html.lenis, html.lenis body { height: auto; }
 .peek-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-radius: 0.5rem; }
 .peek-caption { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.3; color: var(--subtle); padding-inline: 0.25rem; }
 
-/* Hero stage: the still drawing first, the 3D on top once it has loaded. */
+/* Phones: the two buttons share one row, and the sheets sit closer to the text. */
+@media (width < 640px) {
+  .hero { padding-block: 1rem 5.5rem; }
+  .hero-actions { gap: 0.5rem; .btn { flex: 1 1 auto; justify-content: center; padding-inline: 0.9rem; font-size: 0.875rem; white-space: nowrap; } }
+  .hero-stage .hero-toggle { bottom: -3.5rem; }
+}
+
+/* Hero stage: the sheets as SVG first, the WebGL scene on top once it has loaded (large screens). */
 .hero-stage { position: relative; width: 100%; max-width: 34rem; margin-inline: auto; aspect-ratio: 4 / 3.3; }
-.hero-still { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 500ms var(--ease-out-expo); }
-.hero-stage[data-live] .hero-still { opacity: 0; }
+.hero-still { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.hero-flat { position: absolute; inset: 0; perspective: 1100px; transition: opacity 500ms var(--ease-out-expo); }
+.hero-stage[data-live] .hero-flat { opacity: 0; }
+.sheet-layer { position: absolute; inset: 0; display: grid; place-items: center; }
+.sheet-svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgb(var(--shadow) / 0.18)); }
+.hero-stage[data-still] { .hero-still { display: block; } .hero-flat, .hero-toggle { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-stage { .hero-still { display: block; } .hero-flat, .hero-toggle { display: none; } } }
 .hero-canvas { position: absolute; inset: -8% -6%; opacity: 0; transition: opacity 600ms var(--ease-out-expo); }
 .hero-stage[data-live] .hero-canvas { opacity: 1; }
 .hero-canvas canvas { touch-action: pan-y; }
@@ -316,7 +328,17 @@ html.lenis, html.lenis body { height: auto; }
 .ledger-after { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.3rem; background: var(--mark); color: var(--mark-fg); }
 
 /* "What I changed" as a pinned scroll story (ChangeStory) */
-.story { position: relative; }
+.story { position: relative; height: calc(var(--n) * 65vh + 40vh); @media (width < 640px) { height: calc(var(--n) * 60vh + 100vh); } }
+/* Phones: a swipe stops at the next result, so a hard flick never skips one. Nothing else on the page snaps. */
+.story-snap { display: none; }
+@media (width < 640px) and (prefers-reduced-motion: no-preference) {
+  html:has(.story) { scroll-snap-type: y proximity; }
+  .story-snap {
+    display: block; position: absolute; top: calc((var(--k) + 0.42) * 60vh); left: 0; width: 1px; height: 1px; pointer-events: none;
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  .story-snap:first-child { top: 4vh; }
+}
 .story-pin {
   position: sticky; top: 6rem; min-height: calc(100dvh - 8rem); display: grid; align-items: start; align-content: start; gap: 3rem;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -349,6 +371,21 @@ html.lenis, html.lenis body { height: auto; }
 .story-after .mark { padding: 0 0.15em; border-radius: 0.12em; }
 .story-title { margin-top: clamp(0.75rem, 2.2vh, 1.5rem); font-family: var(--font-display); font-size: clamp(2rem, min(6cqi, 7vh), 3.75rem); line-height: 1.02; }
 .story-note { max-width: 46ch; font-size: clamp(1.25rem, min(3.6cqi, 2.8vh), 1.625rem); line-height: 1.6; color: var(--muted); }
+.story-note-short { display: none; }
+/* Phones: the slide fills the screen under the menu bar. svh keeps it still while the browser's toolbar hides. */
+@media (width < 640px) {
+  .story-pin { top: 4.75rem; min-height: calc(100svh - 5.75rem); }
+  .story-stage { min-height: calc(100svh - 5.75rem); gap: 1.25rem; padding: clamp(1.25rem, 4svh, 2rem) 1.25rem 1.25rem; }
+  .story-head { gap: 1rem; }
+  .story-title { margin-top: 0.75rem; font-size: clamp(1.75rem, min(11cqi, 5.2svh), 2.75rem); }
+  .story-body { gap: 1.25rem; }
+  .story-side { font-size: 0.875rem; }
+  .story-before { font-size: clamp(1.25rem, 7cqi, 1.75rem); }
+  .story-after { font-size: clamp(1.5rem, 11cqi, 3.25rem); }
+  .story-note { font-size: clamp(1rem, min(6.4cqi, 2.6svh), 1.375rem); line-height: 1.5; }
+  .story-note-full { display: none; }
+  .story-note-short { display: inline; }
+}
 .story-bar { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .story-bar span { display: block; height: 100%; background: var(--accent); }
 
@@ -639,6 +676,20 @@ html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0
 .stage-caption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
 .stage-item figure { height: 100%; }
 
+/* Phones: cards that sit side by side on larger screens become a row you swipe, with the next one peeking in. */
+@media (width < 640px) {
+  .swipe-row {
+    display: flex; gap: 0.75rem; margin-inline: -1.25rem; padding-inline: 1.25rem; padding-bottom: 0.5rem; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    & > li { flex: 0 0 86%; scroll-snap-align: start; }
+    /* No fade or tilt here: the next card has to show at the edge, and tilting would clip in a sideways row. */
+    & > li, & > li > div > div { transform: none !important; opacity: 1 !important; }
+  }
+  .stage-item .stage-shot, .stage-item[data-size] .stage-shot { aspect-ratio: 4 / 3; }
+  .stage-item[data-size="tall"] .stage-shot img { object-position: 50% 62%; }
+}
+
 .peek-visual { display: block; width: 240px; height: auto; background: var(--bg); padding: 0.5rem; }
 .rich-u { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
 
@@ -857,3 +908,15 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 
 /* React never started (see staticFallback in layout.tsx): show anything still waiting for its reveal */
 html[data-static] [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }
+
+/* Phones: figures pair up two to a row, and long text gets the full width of the screen. */
+@media (width < 640px) {
+  .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact { padding: 1.5rem 1rem 1.5rem 0; &:nth-child(2n) { padding: 1.5rem 0 1.5rem 1rem; border-left: 1px solid var(--line); } }
+  .fact dd { font-size: clamp(2.25rem, 11.5vw, 3rem); }
+  .fact dt { font-size: 0.875rem; }
+  .story-chapter { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 1.5rem 0; }
+  .story-chapter-num { padding-top: 0; }
+  /* A whole crossed-out paragraph is hard to read at this width, so the red dot marks it instead. */
+  .strike-text { background-image: none; }
+}

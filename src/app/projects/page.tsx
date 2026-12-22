@@ -66,7 +66,7 @@ export default function ProjectsPage() {
             Problems I went <span className="em-serif">looking</span>{" "}for
           </ScrollTitle>
         </div>
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="swipe-row grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {picks.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={(i % 3) * 0.05}>
               <ProjectCard project={p} strike />

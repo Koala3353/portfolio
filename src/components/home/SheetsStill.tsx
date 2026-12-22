@@ -1,6 +1,6 @@
 /**
  * The "after" state of the hero piece as a still drawing: one clean, ordered table.
- * Shown before the 3D loads, and instead of it without WebGL, on small phones and with reduced motion.
+ * The sheets merge into it, and it shows on its own with reduced motion.
  * Colours come from the theme tokens, so it matches light and dark mode.
  */
 export const stillRows = [

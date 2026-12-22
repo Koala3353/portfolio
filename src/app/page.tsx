@@ -172,7 +172,7 @@ export default function HomePage() {
           </ScrollIn>
         )}
 
-        <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+        <ul className="swipe-row mt-5 grid gap-5 sm:grid-cols-2">
           {others.map((c) => (
             <li key={c.slug}>
               <ScrollIn className="h-full">

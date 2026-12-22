@@ -30,7 +30,7 @@ export default function CVPage() {
             data={site.resume}
             type="application/pdf"
             aria-label={`${site.name} résumé (PDF)`}
-            className="block h-[80dvh] min-h-[480px] w-full rounded-xl bg-surface-2"
+            className="block aspect-[17/23] w-full rounded-xl bg-surface-2 sm:aspect-auto sm:h-[80dvh] sm:min-h-[480px]"
           >
             <div className="flex h-full flex-col items-start justify-center gap-4 p-8">
               <p className="max-w-[50ch] leading-relaxed text-muted">

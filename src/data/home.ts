@@ -26,6 +26,8 @@ export const ledger: {
   side?: string;
   after: string;
   note: string;
+  /** The note for phones, where one slide has to fit on the screen. */
+  short: string;
 }[] = [
   {
     what: "Started freelancing at 13 and grew it into a studio",
@@ -33,6 +35,7 @@ export const ledger: {
     side: "US · UK · Singapore",
     after: "30+ clients",
     note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of them came back for more, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*, fitted around classes and robotics competitions.",
+    short: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. The studio made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*.",
   },
   {
     what: "Moved Ritual Matcha off spreadsheets and onto one database",
@@ -40,6 +43,7 @@ export const ledger: {
     before: "10+ sheets",
     after: "1 database",
     note: "Orders, stock and sales used to live in **more than ten Google Sheets** that *disagreed with each other*. Now __each record is entered once__, in a system that carries **9-figure peso sales (millions in US dollars)** and hundreds of transactions a day.",
+    short: "Orders, stock and sales used to live in Google Sheets that *disagreed with each other*. Now __each record is entered once__, in a system that carries **9-figure peso sales (millions in US dollars)**.",
   },
   {
     what: "Built Ritual Matcha's operations platform, database and web app",
@@ -47,6 +51,7 @@ export const ledger: {
     side: "0 records lost · 0 new hires",
     after: "2 months",
     note: "It went from proposal to live in **two months** and has run the business __since September 2026__, built on Supabase Postgres and Cloudflare with *no new hires and no new software spend*. I __directed AI coding agents and reviewed their work closely__, managed one intern, and moved every record across **without losing any**.",
+    short: "It went from proposal to live in **two months** and has run the business __since September 2026__, with *no new hires and no new software spend*.",
   },
   {
     what: "Built the financial model that got a joint venture approved",
@@ -54,6 +59,7 @@ export const ledger: {
     side: "Approved to launch",
     after: "7-figure EBITDA",
     note: "I built an __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos**, or tens of thousands of US dollars a month, and leadership used it to *approve the launch*.",
+    short: "I built an __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos** (tens of thousands of US dollars), and leadership used it to *approve the launch*.",
   },
   {
     what: "Took Ritual Matcha's purchase orders off paper",
@@ -61,6 +67,7 @@ export const ledger: {
     before: "1 week",
     after: "Same day",
     note: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. After I __digitized the whole flow__, they clear the same day. I also rebuilt the receiving tool, which took logging a delivery **from 8 minutes to 1**.",
+    short: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. After I __digitized the whole flow__, they clear the same day.",
   },
   {
     what: "Automated a client's payroll report",
@@ -68,6 +75,7 @@ export const ledger: {
     before: "1 business day",
     after: "Under 20 min",
     note: "Payroll reporting and audit checks took **a full business day** every time, until I __automated both in Python__. The report now takes *under 20 minutes* and is still **fully compliant**.",
+    short: "Payroll reporting and audit checks took **a full business day** every time, until I __automated both in Python__. The report is still **fully compliant**.",
   },
 ];
 

@@ -65,11 +65,11 @@ export default function RitualMatchaCaseStudy() {
         }
         intro="Orders, stock and sales lived in more than ten Google Sheets that kept disagreeing. Here is how they became one system that now carries 9-figure peso sales (millions in US dollars) and hundreds of transactions a day."
       >
-        <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8 lg:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label} className="border-t border-fg pt-4">
               <dt className="status-line">{f.label}</dt>
-              <dd className="mt-2 leading-relaxed">{f.text}</dd>
+              <dd className="mt-2 text-[0.9375rem] leading-normal sm:text-base sm:leading-relaxed">{f.text}</dd>
             </div>
           ))}
         </dl>

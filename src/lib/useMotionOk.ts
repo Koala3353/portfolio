@@ -1,0 +1,30 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+const REDUCE = "(prefers-reduced-motion: reduce)";
+/** Phones held sideways: too short for a pinned slide. Below any upright phone, so a hiding toolbar never flips it. */
+const SHORT = "(max-height: 439px)";
+
+function useMedia(queries: string[], server: boolean) {
+  return useSyncExternalStore(
+    (cb) => {
+      const mqs = queries.map((q) => matchMedia(q));
+      mqs.forEach((m) => m.addEventListener("change", cb));
+      return () => mqs.forEach((m) => m.removeEventListener("change", cb));
+    },
+    () => !new URLSearchParams(location.search).has("flat") && !queries.some((q) => matchMedia(q).matches),
+    () => server,
+  );
+}
+
+const MOTION = [REDUCE];
+/** The smallest phones (first iPhone SE), where a slide would not fit. */
+const TINY = "(max-width: 359px) and (max-height: 599px)";
+const PINNED = [REDUCE, SHORT, TINY];
+
+/** Whether scroll-driven pieces may move at all. True on phones; false with reduced motion (or ?flat). */
+export const useMotionOk = () => useMedia(MOTION, true);
+
+/** Whether a section may pin itself and play as slides. Starts false, so the server sends the plain list. */
+export const usePinOk = () => useMedia(PINNED, false);

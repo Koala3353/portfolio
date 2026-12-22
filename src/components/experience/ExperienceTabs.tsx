@@ -59,7 +59,7 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
 
   return (
     <div>
-      <div role="tablist" aria-label="Filter experience" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Filter experience" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {filters.map((f, i) => {
           const selected = f === active;
           const count = countOf(f);
@@ -77,7 +77,7 @@ export default function ExperienceTabs({ entries, wins }: { entries: Entry[]; wi
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(f)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
+              className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
                 selected ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-subtle hover:text-fg"
               }`}
             >

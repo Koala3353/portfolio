@@ -4,18 +4,18 @@ import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { ledger } from "@/data/home";
 import RichText from "@/components/RichText";
-import { useRich3D } from "@/lib/useRich3D";
+import { usePinOk } from "@/lib/useMotionOk";
 import Ledger from "./Ledger";
 
 /**
- * "What I changed" as a pinned scroll story on large screens: the panel stays put while you scroll
+ * "What I changed" as a pinned scroll story, one result per slide: the panel stays put while you scroll
  * through it, and for each change the old figure is struck out and the new one rises in its place.
  * Scrolling is never held: the section is simply tall, and the sticky panel reads its position.
- * Small phones, reduced motion and no WebGL get the plain ledger list instead.
+ * Phones get a shorter note per slide, so it always fits. Phones held sideways and reduced motion get the plain list.
  */
 export default function ChangeStory() {
-  const rich = useRich3D();
-  return rich ? <Story /> : <Ledger />;
+  const pin = usePinOk();
+  return pin ? <Story /> : <Ledger />;
 }
 
 const n = ledger.length;
@@ -38,7 +38,11 @@ function Story() {
   const row = ledger[i];
 
   return (
-    <div ref={ref} className="story" style={{ height: `${n * 65 + 40}vh` }}>
+    <div ref={ref} className="story" style={{ "--n": n } as React.CSSProperties}>
+      {/* Phones: where each swipe comes to rest, one per result. */}
+      {ledger.map((r, k) => (
+        <span key={r.what} className="story-snap" style={{ "--k": k } as React.CSSProperties} aria-hidden="true" />
+      ))}
       <div className="story-pin">
         <ol className="story-list" aria-label="Changes">
           {ledger.map((r, k) => (
@@ -88,7 +92,8 @@ function Story() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <RichText text={row.note} />
+            <span className="story-note-full"><RichText text={row.note} /></span>
+            <span className="story-note-short"><RichText text={row.short} /></span>
           </motion.p>
           </div>
           <div className="story-bar" aria-hidden="true">

@@ -2,24 +2,29 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useMotionValue, useReducedMotion } from "motion/react";
 import { Rows, Shuffle } from "@phosphor-icons/react/dist/ssr";
+import { useMotionOk } from "@/lib/useMotionOk";
 import { useRich3D } from "@/lib/useRich3D";
+import SheetsFlat from "./SheetsFlat";
 import SheetsStill from "./SheetsStill";
 
 // three.js lives only in this chunk, fetched after the page has loaded and gone idle.
 const SheetsScene = dynamic(() => import("./SheetsScene"), { ssr: false });
 
 /**
- * The hero's signature piece. Always starts as the still "after" drawing (no 3D code in the first paint).
- * Where rich 3D is allowed, the scene loads once the browser is idle and takes over: messy sheets
- * that sort themselves as you scroll, or when you press the button. Scroll is only read, never held.
+ * The hero's signature piece: messy sheets that sort themselves as you scroll, or when you press the button.
+ * It starts as SheetsFlat (SVG and CSS, messy from the first paint), which is all that phones get.
+ * On larger screens with WebGL, the three.js scene loads once the browser is idle and takes over.
+ * With reduced motion the finished table shows as a still. Scroll is only read, never held.
  */
 export default function HeroStage() {
   const rich = useRich3D();
+  const moves = useMotionOk();
   const reduce = useReducedMotion() ?? false;
   const stage = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const flat = useMotionValue(0);
   const [load, setLoad] = useState(false);
   const [live, setLive] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -46,19 +51,39 @@ export default function HeroStage() {
     };
   }, [rich]);
 
-  // Scroll drives progress: sorted after scrolling about 45% of the viewport. Passive, read-only.
+  // Scroll drives progress. Beside the text (wide screens) the sheets sort over the first 45% of a screen.
+  // Below the text (phones) they stay messy until they are properly in view, and finish near the middle.
   useEffect(() => {
-    if (!load) return;
+    if (!moves) return;
+    let start = 0;
+    let length = 1;
+    const measure = () => {
+      const vh = window.innerHeight;
+      let top = 0;
+      for (let el: HTMLElement | null = stage.current; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+      const middle = top + (stage.current?.offsetHeight ?? 0) / 2;
+      start = Math.max(0, middle - vh * 0.7);
+      length = vh * (start > 0 ? 0.36 : 0.45);
+    };
     const onScroll = () => {
       if (manualRef.current !== null) return;
-      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.45)));
+      const p = Math.min(1, Math.max(0, (window.scrollY - start) / length));
       progress.current = p;
+      flat.set(p);
       setSorted((s) => (s === p > 0.5 ? s : p > 0.5));
     };
-    onScroll();
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    onResize();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [load]);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [moves, flat]);
 
   // Stop drawing while the hero is off screen.
   useEffect(() => {
@@ -74,24 +99,20 @@ export default function HeroStage() {
     setManual(next);
     setSorted(next === 1);
     progress.current = next;
+    flat.set(next);
   };
 
   const showScene = rich && load;
 
   return (
-    <div ref={stage} className="hero-stage" data-live={showScene && live ? "" : undefined}>
+    <div ref={stage} className="hero-stage" data-live={showScene && live ? "" : undefined} data-still={moves ? undefined : ""}>
       <SheetsStill className="hero-still" />
-      {showScene && (
-        <>
-          <SheetsScene progress={progress} reduce={reduce} active={visible} onReady={() => setLive(true)} />
-          {live && (
-            <button type="button" className="hero-toggle" onClick={toggle} aria-pressed={sorted}>
-              {sorted ? <Shuffle aria-hidden className="size-4" /> : <Rows aria-hidden className="size-4" />}
-              {sorted ? "Mess them up again" : "Sort the sheets"}
-            </button>
-          )}
-        </>
-      )}
+      <SheetsFlat progress={flat} />
+      {showScene && <SheetsScene progress={progress} reduce={reduce} active={visible} onReady={() => setLive(true)} />}
+      <button type="button" className="hero-toggle" onClick={toggle} aria-pressed={sorted}>
+        {sorted ? <Shuffle aria-hidden className="size-4" /> : <Rows aria-hidden className="size-4" />}
+        {sorted ? "Mess them up again" : "Sort the sheets"}
+      </button>
     </div>
   );
 }

@@ -44,7 +44,7 @@ const photos = [
 
 export default function OnStage() {
   return (
-    <ul className="stage-grid">
+    <ul className="swipe-row stage-grid">
       {photos.map((p) => (
         <li key={p.src} className="stage-item" data-size={p.size}>
           <figure>
