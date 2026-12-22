@@ -42,6 +42,15 @@ function newSendCode() {
   Logger.log('Send code: ' + code);
 }
 
+/** Run this to see the reply design in your own inbox. It answers your newest message only if you sent it yourself. */
+function testReply() {
+  var rows = read_(sheet_(MESSAGES, MESSAGE_COLS));
+  var last = rows.length && toMessage_(rows[rows.length - 1]);
+  if (!last || last.email !== Session.getEffectiveUser().getEmail()) throw new Error('Send yourself a message from the contact page first.');
+  sendReply_(last.id, 'Re: your message to Keene Brigado', 'Hi,\n\nThis is a test of the reply design, sent from the dashboard script.\n\nLinks work too: ' + SITE + 'projects/ritual-matcha/');
+  Logger.log('Test reply sent.');
+}
+
 /* ---------- Collector ---------- */
 
 function doPost(e) {
