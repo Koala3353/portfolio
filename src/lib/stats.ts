@@ -51,11 +51,20 @@ function context() {
 // The referrer and campaign belong to the landing page, so read them once
 let ctx: ReturnType<typeof context> | undefined;
 
-/** text/plain keeps this a "simple" request; the collector's reply is never read. */
+/**
+ * text/plain keeps this a "simple" request; the collector's reply is never read.
+ * Cookies are left out on purpose: Apps Script fails for visitors signed in to several Google accounts,
+ * and sendBeacon can't omit them. keepalive lets the request finish after the page closes.
+ */
 function post(body: unknown) {
-  const data = new Blob([JSON.stringify(body)], { type: "text/plain" });
-  if (navigator.sendBeacon?.(site.statsEndpoint, data)) return;
-  fetch(site.statsEndpoint, { method: "POST", body: data, mode: "no-cors", keepalive: true }).catch(() => {});
+  fetch(site.statsEndpoint, {
+    method: "POST",
+    body: JSON.stringify(body),
+    headers: { "Content-Type": "text/plain" },
+    mode: "no-cors",
+    credentials: "omit",
+    keepalive: true,
+  }).catch(() => {});
 }
 
 export function flush() {

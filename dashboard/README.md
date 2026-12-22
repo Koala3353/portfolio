@@ -21,6 +21,10 @@ Use your personal Gmail, because replies are sent from whichever account you use
 
 The collector URL is public by design, since the website has to reach it. Opened in a browser by anyone else, it only says "Nothing to see here."
 
+## If the dashboard says "unable to open the file"
+
+That is a Google problem with browsers signed in to several accounts at once. Open the dashboard in a Chrome profile (or a private window) where your personal Gmail is the only account.
+
 ## Changing the code later
 
 Paste the new version in, then go to **Deploy > Manage deployments**, edit both deployments, and choose **New version**. The URLs stay the same.

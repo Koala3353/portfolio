@@ -19,7 +19,8 @@ export const site = {
    * Web app URL of the private dashboard's "collector" (see dashboard/README.md).
    * While this is empty, no visitor stats are sent and messages only go to formEndpoint.
    */
-  statsEndpoint: "",
+  statsEndpoint:
+    "https://script.google.com/macros/s/AKfycbw7YVMDS_xFCI_CRPCiyipQ-x0zSwV8b_g8cwZG23tCxGwh_8O4rlKX6eoc-NHP6cpmVg/exec",
 };
 
 export const primaryNav = [
