@@ -108,7 +108,7 @@ function call(fn, args, ok, fail) {
 }
 /* On the website, the key after # in the address opens the data. Cookies are left out: Google's script pages fail in browsers signed in to several accounts. */
 function viaLink(fn, args, ok, fail) {
-  var bad = function (t) { say(t); if (fail) fail(); }, key = location.hash.slice(1);
+  var bad = function (t) { say(t); if (fail) fail(t); }, key = location.hash.slice(1);
   if (!key) return bad('This address is missing its key. Open the full dashboard link.');
   fetch(COLLECTOR, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind: 'dashboard', key: key, fn: fn, args: args }) })
     .then(function (r) { return r.json(); })
@@ -256,10 +256,12 @@ function detail(m) {
   return '<section class="card" id="detail" tabindex="-1"><h2>' + esc(m.name || m.email) + '</h2><p class="mono" style="margin-top:8px;overflow-wrap:anywhere">' + esc(m.email) + ' · ' + date(m.at) + ' · ' + esc(country(m.timezone)) + (m.source ? ' · from ' + esc(m.source) : '') + '</p><div class="body">' + esc(m.message) + '</div>' +
     (m.reply ? '<p class="mono">You replied ' + date(m.repliedAt) + '</p><div class="sent">' + esc(m.reply) + '</div>' : '') +
     '<label for="subject">Subject</label><input id="subject" value="' + esc(subject) + '"><label for="reply">Your reply</label><textarea id="reply" rows="7" placeholder="Hi ' + esc((m.name || 'there').split(' ')[0]) + ',"></textarea>' +
-    '<div class="row">' + (LINKED ? '<a class="pill main" id="gmail" href="#">Reply in Gmail</a>' + (m.status === 'replied' ? '' : '<button class="pill" id="done">Mark as replied</button>') : '<button class="pill main" id="send">Send reply</button><a class="pill" id="gmail" href="#">Finish in Gmail</a>') + '<button class="pill" id="archive">' + (m.status === 'archived' ? 'Move to inbox' : 'Archive') + '</button>' + (m.status === 'new' ? '' : '<button class="pill" id="unread">Mark as new</button>') + '</div>' +
-    '<p class="mono" style="margin-top:12px">' + (LINKED ? 'Opens a draft in Gmail for you to send.' : 'Goes from ' + esc(state.data.from) + ' to ' + esc(m.email) + ', with a copy to you.') + '</p>' +
+    '<div class="row">' + '<button class="pill main" id="send">Send reply</button><button class="pill" id="look">Preview</button><a class="pill" id="gmail" href="#">Finish in Gmail</a>' + (m.status === 'replied' ? '' : '<button class="pill" id="done">Mark as replied</button>') + '<button class="pill" id="archive">' + (m.status === 'archived' ? 'Move to inbox' : 'Archive') + '</button>' + (m.status === 'new' ? '' : '<button class="pill" id="unread">Mark as new</button>') + '</div>' +
+    '<p class="mono" style="margin-top:12px">' + 'Goes from ' + esc(state.data.from) + ' to ' + esc(m.email) + ' in your site\'s design, with a copy to you. Gmail drafts are plain text.</p>' + '<div id="codeBox" hidden><label for="code">Send code</label><input id="code" type="password" autocomplete="off"><p class="mono" style="margin-top:8px">Asked once on each device. Then press Send reply again.</p></div><iframe id="mail" title="Email preview" sandbox="" hidden style="width:100%;height:720px;margin-top:16px;border:1px solid var(--line);border-radius:14px;background:#ECE7DC"></iframe>' +
     '<label for="note">Note</label><textarea id="note" rows="2" placeholder="' + (LINKED ? 'Anyone with the dashboard link can see this' : 'Only visible in this dashboard') + '">' + esc(m.note) + '</textarea><div class="row"><button class="pill" id="saveNote">Save note</button></div></section>';
 }
+/* The send code stays in this browser, so it is typed once per device */
+function saved(v) { try { if (v === undefined) return localStorage.getItem('kb-send') || ''; if (v) localStorage.setItem('kb-send', v); else localStorage.removeItem('kb-send'); } catch (e) {} return ''; }
 function swap(m) { state.data.messages = state.data.messages.map(function (x) { return x.id === m.id ? m : x; }); }
 function open(id) {
   state.open = id; drawInbox(); $('detail').focus({ preventScroll: innerWidth >= 860 });
@@ -271,12 +273,22 @@ function wire(m) {
   $('gmail').onclick = function () { this.href = 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(state.data.from) + '&view=cm&fs=1&to=' + encodeURIComponent(m.email) + '&su=' + encodeURIComponent($('subject').value) + '&body=' + encodeURIComponent($('reply').value); };
   if ($('send')) $('send').onclick = function () {
     var b = this; if (!$('reply').value.trim()) { say('Write a reply first.'); $('reply').focus(); return; }
+    var code = '';
+    if (LINKED) {
+      code = $('code').value.trim() || saved();
+      if (!code) { $('codeBox').hidden = false; $('code').focus(); say('Enter your send code first.'); return; }
+    }
     b.disabled = true; b.textContent = 'Sending'; say('');
-    call('sendReply', [m.id, $('subject').value, $('reply').value], function (n) { swap(n); drawInbox(); say('Reply sent to ' + n.email + '.'); }, function () { b.disabled = false; b.textContent = 'Send reply'; });
+    call('sendReply', LINKED ? [m.id, $('subject').value, $('reply').value, code] : [m.id, $('subject').value, $('reply').value], function (n) { if (LINKED) saved(code); swap(n); drawInbox(); say('Reply sent to ' + n.email + '.'); }, function (t) { b.disabled = false; b.textContent = 'Send reply'; if (/send code/.test(t || '')) { saved(''); $('codeBox').hidden = false; $('code').value = ''; $('code').focus(); } });
   };
   var change = function (status, done) { return function () { if ($('reply').value.trim() && !confirm('Leave without sending your reply?')) return; call('setStatus', [m.id, status], function (n) { swap(n); state.open = null; drawInbox(); say(done); }); }; };
   $('archive').onclick = change(m.status === 'archived' ? 'read' : 'archived', m.status === 'archived' ? 'Moved to the inbox.' : 'Archived.');
   if ($('unread')) $('unread').onclick = change('new', 'Marked as new.');
+  $('look').onclick = function () {
+    var b = this, f = $('mail'); if (!f.hidden) { f.hidden = true; b.textContent = 'Preview'; return; }
+    b.disabled = true; say('Building the preview');
+    call('previewReply', [m.id, $('reply').value], function (h) { b.disabled = false; b.textContent = 'Hide preview'; say(''); f.srcdoc = h; f.hidden = false; }, function () { b.disabled = false; });
+  };
   if ($('done')) $('done').onclick = function () { call('setStatus', [m.id, 'replied'], function (n) { swap(n); drawInbox(); say('Marked as replied.'); }); };
   $('saveNote').onclick = function () { call('setNote', [m.id, $('note').value], function (n) { swap(n); say('Note saved.'); }); };
 }

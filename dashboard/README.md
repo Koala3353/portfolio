@@ -16,14 +16,15 @@ Use your personal Gmail, because replies are sent from whichever account you use
 5. Pick `setup` in the function list, click **Run**, and allow the permissions. Google warns that the app isn't verified, which is expected because you are its only developer. The sheet now has two new tabs, Events and Messages.
 6. **Deploy > New deployment > Web app.** Execute as **Me**, access **Anyone**. This is the collector. Copy its web app URL.
 7. Pick `newLink` in the function list and click **Run**. The log shows your secret dashboard link. Bookmark it, and never put it in this repo, which is public.
-8. Paste the collector URL (step 6) into `statsEndpoint` in `src/lib/site.ts` and into `COLLECTOR` in `public/dashboard.html`, then deploy the site.
-9. On each of your own devices, open the site once with `?me=1` at the end of the address, so your visits aren't counted. `?me=0` undoes it.
+8. Pick `newSendCode` and click **Run**. The log shows the code the dashboard asks for, once per device, before it sends an email. Keep it apart from the link.
+9. Paste the collector URL (step 6) into `statsEndpoint` in `src/lib/site.ts` and into `COLLECTOR` in `public/dashboard.html`, then deploy the site.
+10. On each of your own devices, open the site once with `?me=1` at the end of the address, so your visits aren't counted. `?me=0` undoes it.
 
 The collector URL is public by design, since the website has to reach it. Opened in a browser by anyone else, it only says "Nothing to see here."
 
 ## Who can open it
 
-Anyone with the full link, including the part after `#`, can see the stats, read messages with the senders' names and email addresses, archive them and edit notes. They can't send email as you.
+Anyone with the full link, including the part after `#`, can see the stats, read messages with the senders' names and email addresses, archive them and edit notes. They can't send email as you without the send code.
 
 If the link gets out, run `newLink` again. That makes a new link and the old one stops working straight away.
 
@@ -41,5 +42,8 @@ There are no cookies, IP addresses or fingerprints, so a returning visitor count
 
 ## Good to know
 
-- Messages are also still emailed to you by the original contact form script. The two are separate, so if one fails the other still works.
-- **Reply in Gmail** opens a draft addressed to the sender. After you send it, click **Mark as replied**.
+- New messages are emailed to you in the site's design. If that ever fails, the site falls back to the older contact form script, which sends a plain email.
+- **Send reply** emails the visitor in the site's design, with a copy to you. **Preview** shows it first. Their answers arrive in Gmail.
+- **Finish in Gmail** opens a plain-text draft instead. After you send it, click **Mark as replied**.
+- The design lives in `Code.gs` under "Email design". `scripts/email-header.py` draws the animated header.
+- A personal Gmail account can send to about 100 people a day this way. Each reply counts as two because you get a copy.

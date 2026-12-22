@@ -4,7 +4,7 @@
  *   1. The collector ("Anyone"): the website sends events and messages to doPost.
  *   2. The dashboard ("Only myself"): doGet shows Dashboard.html.
  * The same page also lives on the website (public/dashboard.html). There it talks to doPost with the secret key
- * from its link, so anyone who has that link can read and sort the inbox, but not send email.
+ * from its link, so anyone who has that link can read and sort the inbox. Sending email also needs the send code.
  * Nothing is returned without that key or the owner's own Google sign-in.
  *
  * @OnlyCurrentDoc
@@ -16,7 +16,8 @@ var EVENT_COLS = ['at', 'visit', 'type', 'page', 'value', 'n', 'scroll', 'source
 var MESSAGE_COLS = ['id', 'at', 'name', 'email', 'message', 'timezone', 'source', 'status', 'note', 'repliedAt', 'reply'];
 var TYPES = ['view', 'leave', 'resume', 'project', 'link', 'contact', 'copy', 'form'];
 var STATUSES = ['new', 'read', 'replied', 'archived'];
-var PAGE = 'https://koala3353.github.io/portfolio/dashboard.html';
+var SITE = 'https://koala3353.github.io/portfolio/';
+var PAGE = SITE + 'dashboard.html';
 var DAY = 86400000;
 var EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
@@ -34,6 +35,13 @@ function newLink() {
   Logger.log(PAGE + '#' + key);
 }
 
+/** Run this to make the code the dashboard asks for before it sends an email. Running it again replaces the code. */
+function newSendCode() {
+  var code = Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+  PropertiesService.getScriptProperties().setProperty('SEND_CODE', code);
+  Logger.log('Send code: ' + code);
+}
+
 /* ---------- Collector ---------- */
 
 function doPost(e) {
@@ -41,11 +49,10 @@ function doPost(e) {
     var body = JSON.parse((e && e.postData && e.postData.contents || '').slice(0, 40000));
     if (body.kind === 'dashboard') return json_(linked_(body));
     if (body.kind === 'events') saveEvents_(body);
-    else if (body.kind === 'message') saveMessage_(body);
+    else if (body.kind === 'message') return json_({ ok: saveMessage_(body) });
   } catch (err) {
     console.error(err);
   }
-  // Same answer every time, so a stranger learns nothing from it
   return ContentService.createTextOutput('ok');
 }
 
@@ -67,11 +74,22 @@ function saveEvents_(b) {
 function saveMessage_(b) {
   var email = String(b.email || '').trim();
   var message = String(b.message || '').trim();
-  if (!EMAIL.test(email) || email.length > 200 || !message || !underLimit_('messages', 10, 600)) return;
+  if (!EMAIL.test(email) || email.length > 200 || !message || !underLimit_('messages', 10, 600)) return false;
   append_(sheet_(MESSAGES, MESSAGE_COLS), [[
     text_(Utilities.getUuid(), 40), Date.now(), text_(b.name, 120), text_(email, 200), text_(message, 8000),
     text_(b.tz, 60), text_(b.ref, 80), 'new', '', '', ''
   ]]);
+  // If this fails, the website falls back to the older form script, so the message still reaches the inbox
+  var name = line_(b.name, 120) || email;
+  MailApp.sendEmail({
+    to: Session.getEffectiveUser().getEmail(),
+    replyTo: email,
+    name: 'Portfolio',
+    subject: 'New message from ' + name,
+    body: name + ' (' + email + ') wrote:\n\n' + message.slice(0, 8000),
+    htmlBody: noticeHtml_({ name: name, email: email, message: message.slice(0, 8000), timezone: line_(b.tz, 60), source: line_(b.ref, 80) })
+  });
+  return true;
 }
 
 /* ---------- Dashboard ---------- */
@@ -83,8 +101,8 @@ function doGet() {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
-/** What the link can do. sendReply is left out on purpose: a leaked link must not be able to send email. */
-var LINK_CAN = { getData: getData_, setStatus: setStatus_, setNote: setNote_ };
+/** What the link can do. Sending asks for the send code too, so a leaked link can't send email. */
+var LINK_CAN = { getData: getData_, setStatus: setStatus_, setNote: setNote_, previewReply: previewReply_, sendReply: sendWithCode_ };
 
 function linked_(b) {
   var key = PropertiesService.getScriptProperties().getProperty('LINK_KEY');
@@ -104,6 +122,8 @@ function json_(o) {
 function getData(days) { requireOwner_(); return getData_(days); }
 function setStatus(id, status) { requireOwner_(); return setStatus_(id, status); }
 function setNote(id, note) { requireOwner_(); return setNote_(id, note); }
+function previewReply(id, reply) { requireOwner_(); return previewReply_(id, reply); }
+function sendReply(id, subject, reply) { requireOwner_(); return sendReply_(id, subject, reply); }
 
 /** Events for the chosen days plus the same length before it (for the comparison), and every message. */
 function getData_(days) {
@@ -129,8 +149,18 @@ function setNote_(id, note) {
 }
 
 /** Sends a reply from this Google account, with a copy to yourself, and marks the message as replied. */
-function sendReply(id, subject, reply) {
-  requireOwner_();
+function sendWithCode_(id, subject, reply, code) {
+  if (!underLimit_('code', 20, 3600)) throw new Error('Too many tries. Wait an hour, or finish in Gmail.');
+  var real = PropertiesService.getScriptProperties().getProperty('SEND_CODE');
+  if (!real || code !== real) throw new Error('That send code is not right.');
+  return sendReply_(id, subject, reply);
+}
+
+function previewReply_(id, reply) {
+  return replyHtml_(find_(id).message, String(reply || '').trim() || 'Your reply shows up here.');
+}
+
+function sendReply_(id, subject, reply) {
   reply = String(reply || '').trim();
   if (!reply) throw new Error('Write a reply first.');
   var m = find_(id).message;
@@ -139,10 +169,87 @@ function sendReply(id, subject, reply) {
     to: m.email,
     bcc: Session.getEffectiveUser().getEmail(),
     name: 'Keene Brigado',
-    subject: String(subject || 'Re: your message').replace(/[\r\n]+/g, ' ').slice(0, 200),
-    body: reply + '\n\n' + m.name + ' wrote:\n' + quoted
+    subject: line_(subject, 200) || 'Re: your message',
+    body: reply + '\n\n' + m.name + ' wrote:\n' + quoted,
+    htmlBody: replyHtml_(m, reply)
   });
   return update_(id, { status: 'replied', repliedAt: Date.now(), reply: text_(reply, 8000) });
+}
+
+/* ---------- Email design ----------
+ * Email apps ignore most modern CSS, so this is tables with inline styles. The header animation is
+ * public/email/header.gif (made by scripts/email-header.py). Every email also has a plain-text version.
+ */
+
+var SANS = "font-family:Geist,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;";
+var SERIF = "font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;";
+var MONO = "font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;";
+
+function esc_(s) {
+  return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+}
+
+/** Blank lines become paragraphs, single line breaks stay, and web addresses become links. */
+function paragraphs_(text, style) {
+  return String(text).trim().split(/\n\s*\n/).map(function (p) {
+    var html = p.split(/(https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]])/).map(function (part, i) {
+      return i % 2 ? '<a class="k-link" href="' + esc_(part) + '" style="color:#7A4E00;text-decoration:underline">' + esc_(part) + '</a>' : esc_(part).replace(/\n/g, '<br>');
+    }).join('');
+    return '<p style="margin:0 0 18px;overflow-wrap:anywhere;word-break:break-word;' + style + '">' + html + '</p>';
+  }).join('');
+}
+
+/** A numbered row, like a row in a sheet. */
+function row_(n, label, html) {
+  return '<tr><td class="k-line k-sub" width="40" align="center" valign="top" style="border-top:1px solid #D9D4C9;border-right:1px solid #D9D4C9;padding:14px 0;' + MONO + 'font-size:12px;line-height:22px;color:#67635C">' + n + '</td>' +
+    '<td class="k-line k-text" valign="top" style="border-top:1px solid #D9D4C9;padding:14px 18px;' + SANS + 'font-size:15px;line-height:22px;color:#161616;word-break:break-word">' +
+    (label ? '<span class="k-sub" style="display:block;' + MONO + 'font-size:12px;color:#67635C">' + label + '</span>' : '') + html + '</td></tr>';
+}
+
+function grid_(title, rows) {
+  return '<table role="presentation" class="k-card k-line" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #D9D4C9;border-radius:14px;border-collapse:separate;overflow:hidden;background:#FBF9F4">' +
+    '<tr><td class="k-line k-head" width="40" style="border-right:1px solid #D9D4C9;background:#ECE7DC;font-size:0">&nbsp;</td><td class="k-head k-sub" style="background:#ECE7DC;padding:9px 18px;' + MONO + 'font-size:12px;line-height:18px;color:#55524B">' + title + '</td></tr>' + rows + '</table>';
+}
+
+function button_(href, label) {
+  return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td class="k-btn" style="border-radius:999px;background:#161616"><a class="k-btn" href="' + esc_(href) + '" style="display:inline-block;padding:14px 26px;border-radius:999px;' + SANS + 'font-size:15px;line-height:20px;font-weight:500;color:#F4F1EA;text-decoration:none">' + label + ' &nbsp;&rarr;</a></td></tr></table>';
+}
+
+function layout_(preview, content, footer) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>' +
+    "@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap');" +
+    '@media (max-width:480px){.k-pad{padding-left:24px!important;padding-right:24px!important}.k-h1{font-size:36px!important}}' +
+    '@media (prefers-color-scheme:dark){.k-bg{background:#0B0B0A!important}.k-paper{background:#1A1A18!important}.k-card{background:#111110!important}.k-head{background:#232320!important}.k-text{color:#EDEAE3!important}.k-sub{color:#A9A59C!important}.k-link{color:#F2C46B!important}.k-line{border-color:#3A3934!important}.k-btn{background:#EDEAE3!important;color:#161616!important}}' +
+    '</style></head><body class="k-bg" style="margin:0;padding:0;background:#ECE7DC">' +
+    '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">' + esc_(preview) + '</div>' +
+    '<table role="presentation" class="k-bg" width="100%" cellpadding="0" cellspacing="0" style="background:#ECE7DC"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" class="k-paper" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F4F1EA;border-radius:22px;overflow:hidden;border-collapse:separate">' +
+    '<tr><td style="background:#111110;border-radius:22px 22px 0 0;font-size:0"><a href="' + SITE + '"><img src="' + SITE + 'email/header.gif" width="600" alt="Keene Brigado. I fix the systems businesses run on." style="display:block;width:100%;height:auto;border:0;border-radius:22px 22px 0 0;background:#111110;color:#EDEAE3;' + SERIF + 'font-size:24px"></a></td></tr>' +
+    '<tr><td class="k-pad" style="padding:44px 48px 40px">' + content + '</td></tr>' +
+    '<tr><td class="k-pad k-line k-sub" style="border-top:1px solid #D9D4C9;padding:22px 48px 28px;' + MONO + 'font-size:12px;line-height:22px;color:#67635C">' + footer + '</td></tr>' +
+    '</table></td></tr></table></body></html>';
+}
+
+function replyHtml_(m, reply) {
+  var link = function (href, label) { return '<a class="k-link" href="' + href + '" style="color:#7A4E00;text-decoration:underline">' + label + '</a>'; };
+  return layout_(reply.replace(/\s+/g, ' ').slice(0, 110),
+    '<div class="k-text" style="color:#161616">' + paragraphs_(reply, SANS + 'font-size:17px;line-height:1.65') + '</div>' +
+    '<p class="k-text" style="margin:30px 0 2px;' + SERIF + 'font-style:italic;font-size:38px;line-height:1.1;color:#161616">Keene</p>' +
+    '<p class="k-sub" style="margin:0 0 30px;' + SANS + 'font-size:14px;line-height:1.5;color:#55524B">Business systems, operations and automation</p>' +
+    button_(SITE + 'projects/', 'See what I&#39;ve built') +
+    '<div style="height:40px;line-height:40px;font-size:0">&nbsp;</div>' +
+    grid_('What you wrote', row_(1, '', esc_(m.message).replace(/\n/g, '<br>'))),
+    link(SITE, 'Portfolio') + ' &nbsp;&middot;&nbsp; ' + link('https://linkedin.com/in/keene-brigado', 'LinkedIn') + ' &nbsp;&middot;&nbsp; ' + link('https://github.com/Koala3353', 'GitHub') + '<br>Manila, UTC+8. Reply to this email and it comes straight to me.');
+}
+
+function noticeHtml_(m) {
+  var first = m.name.split(' ')[0];
+  return layout_(m.message.replace(/\s+/g, ' ').slice(0, 110),
+    '<h1 class="k-text k-h1" style="margin:0 0 28px;overflow-wrap:anywhere;word-break:break-word;' + SERIF + 'font-size:44px;line-height:1.05;color:#161616">A new message from <em>' + esc_(m.name) + '</em></h1>' +
+    grid_('Contact form', row_(1, 'Message', esc_(m.message).replace(/\n/g, '<br>')) + row_(2, 'Email', esc_(m.email)) + row_(3, 'Time zone', esc_(m.timezone || 'Unknown')) + row_(4, 'Came from', esc_(m.source || 'Typed the address or no source'))) +
+    '<div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>' +
+    button_('mailto:' + encodeURIComponent(m.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Re: your message to Keene Brigado'), 'Reply to ' + esc_(first)),
+    'Sent by your portfolio. This message is also in your dashboard, where a reply goes out in this same design.');
 }
 
 /* ---------- Helpers (the trailing underscore keeps them out of the page's reach) ---------- */
@@ -217,6 +324,11 @@ function text_(v, max) {
 function num_(v, max) {
   var n = Math.round(Number(v));
   return isFinite(n) ? Math.max(0, Math.min(max, n)) : 0;
+}
+
+/** One line of plain text, for subjects and names. */
+function line_(v, max) {
+  return String(v === undefined || v === null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 }
 
 /** Slows down anyone flooding the public link: at most `max` calls in each window of `seconds`. */

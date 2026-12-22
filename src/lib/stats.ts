@@ -85,10 +85,23 @@ export function track(t: EventType, v = "", extra: { p?: string; n?: number; s?:
   timer ??= setTimeout(flush, wait);
 }
 
-/** Saves a contact form message to the dashboard inbox. The visitor chose to send this, so it skips allowed(). */
-export function saveMessage(m: { name: string; email: string; message: string }) {
-  if (!site.statsEndpoint) return;
+/**
+ * Sends a contact form message to the dashboard inbox, which also emails it to Keene.
+ * True only when both worked. The visitor chose to send this, so it skips allowed().
+ */
+export async function saveMessage(m: { name: string; email: string; message: string }): Promise<boolean> {
+  if (!site.statsEndpoint) return false;
   ctx ??= context();
-  post({ kind: "message", ...m, tz: ctx.tz, ref: ctx.ref });
   track("form");
+  try {
+    const res = await fetch(site.statsEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      credentials: "omit",
+      body: JSON.stringify({ kind: "message", ...m, tz: ctx.tz, ref: ctx.ref }),
+    });
+    return (await res.json()).ok === true;
+  } catch {
+    return false;
+  }
 }

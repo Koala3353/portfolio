@@ -61,19 +61,17 @@ export default function ContactForm() {
     }
 
     setStatus("submitting");
-    // Also file it in the dashboard inbox. Separate from the email, so neither can break the other.
-    saveMessage({ name: values.name.trim(), email: values.email.trim(), message: values.message.trim() });
+    const message = { name: values.name.trim(), email: values.email.trim(), message: values.message.trim() };
     try {
-      const res = await fetch(site.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          message: values.message.trim(),
-        }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // The dashboard files the message and emails it. The older form script is the backup if that fails.
+      if (!(await saveMessage(message))) {
+        const res = await fetch(site.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(message),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      }
       setStatus("success");
       setValues(EMPTY);
       setTouched(false);
