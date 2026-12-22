@@ -14,19 +14,19 @@ export const aboutIntro =
 export const story: { title: string; body: string }[] = [
   {
     title: "How I started",
-    body: "I started at 13, building Discord bots and websites for clients in the US, UK and Singapore. They hired me on my pitch and portfolio alone. By the time I closed the studio in 2026, I'd worked with 30+ clients, several more than once. Along the way I also built a financial model and an n8n outreach pipeline at GoRocky, a German-founded men's health startup, and automated payroll and accounting reports for other businesses.",
+    body: "I started at 13, building Discord bots and websites for clients in the US, UK and Singapore. All they had to go on was my pitch and my portfolio. By the time I closed the studio in 2026, I'd worked with 30+ clients, several more than once. I also built a financial model and an n8n outreach pipeline at GoRocky, a German-founded men's health startup, and automated payroll and accounting reports for other businesses.",
   },
   {
     title: "Now",
-    body: "I run business systems at Ritual Matcha, which supplies matcha to 500+ cafés in the Philippines. I joined in March 2026 as a sales ops intern and fixed the Google Sheets the company ran on. Then I flagged that they'd start timing out within a year and proposed moving everything to one database. The founders put me in charge, with an intern to lead. It went live in September 2026, about two months later, and now handles 9-figure (PHP) Shopify sales and hundreds of transactions a day. Not one record was lost in the move.",
+    body: "I run business systems at Ritual Matcha, which supplies matcha to 500+ cafés in the Philippines. I joined in March 2026 as a sales ops intern, fixing the Google Sheets the company ran on. Even once they worked, they were on track to start timing out within a year, so I proposed moving everything to one database. The founders put me in charge and gave me an intern to lead. The new system went live in September 2026, about two months later, with every record accounted for, and it now handles 9-figure (PHP) Shopify sales and hundreds of transactions a day.",
   },
   {
     title: "School",
-    body: "I study Management Engineering at Ateneo de Manila University, an honors program in its business school open only to the top 10% of entrance exam takers. The program combines business management with decision science and data analytics. In practice, that means I learn how a team actually works before I build anything for it. I also use AI coding agents a lot, and I review and test everything they write.",
+    body: "I study Management Engineering at Ateneo de Manila University, an honors program in its business school open only to the top 10% of entrance exam takers. It mixes business management with decision science and data analytics, and it's a big part of why I learn how a team works before I build anything for it. I use AI coding agents a lot, and I review and test everything they write.",
   },
   {
     title: "Outside work",
-    body: "Outside work and class, I compete in hackathons and case competitions, and I've led the team in every case competition I've entered. This year that meant a finalist spot at BPI DataWave, a data competition run by the Bank of the Philippine Islands (Top 5 of 200+ teams), and a national semifinal at L'Oréal Brandstorm in the Philippines (Top 24 of 5,000+ teams). Every result is on my experience timeline, next to the roles.",
+    body: "I compete in hackathons and case competitions, and I've led the team in every case competition I've entered. This year we made the finals at BPI DataWave, a data competition run by the Bank of the Philippine Islands (Top 5 of 200+ teams), and the national semifinals of L'Oréal Brandstorm in the Philippines (Top 24 of 5,000+ teams). The rest are on my experience timeline.",
   },
 ];
 

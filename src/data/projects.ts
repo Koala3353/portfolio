@@ -68,7 +68,7 @@ export const projects: Project[] = [
     "preview": "https://script.google.com/a/student.ateneo.edu/macros/s/AKfycbw_zN1l9PCFGz35TdrD-ClBp77L8Csi8Sd7rPUljYO7Z3L7uvLhKkhGQb2rvokNbfYB/exec#/",
     "featured": true,
     "problem": "Booking a room on campus meant checking 152 venue calendars one by one, and by the time you found a free one, the day's capped request slots had usually run out.",
-    "fix": "So I built one page that reads all 152 calendars at once, shows every free room, and prefills the request form for you.",
+    "fix": "I built one page that reads all 152 calendars at once, shows every free room, and prefills the request form for you.",
     "result": "152",
     "resultLabel": "calendars in one search"
   },
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     "category": "Web",
     "description": "Ritual Matcha Co.'s internal platform, which moved the company's operations off Google Sheets and Apps Script and onto Postgres and a web app in about two months. Built with Astro on Cloudflare Workers and Supabase Postgres, with Google sign-in and row-level security. Private company code, so there is no public link.",
     "problem": "Ritual Matcha ran on 10+ Google Sheets held together by Apps Script, and the sheets rarely agreed with each other.",
-    "fix": "So I proposed one Postgres database and web app, with sign-in and row-level security built in, and it went live in September 2026, about two months later. I moved each system across only after checking its records against the old sheets.",
+    "fix": "I proposed one Postgres database and web app, with sign-in and row-level security built in, and it went live in September 2026, about two months later. I moved each system across only after checking its records against the old sheets.",
     "result": "10+ → 1",
     "resultLabel": "sheets into one database"
   },
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     "preview": "https://koala3353.github.io/setstamp/",
     "featured": true,
     "problem": "Most lifting logs stop working the moment you lose signal, which in a basement gym is most of the time.",
-    "fix": "This one saves every set to the phone first and quietly syncs once you're back online.",
+    "fix": "Setstamp saves every set to the phone first and syncs once you're back online.",
     "result": "1,383",
     "resultLabel": "exercises, searchable offline"
   },
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     "description": "Ateneo Celadon's first mahjong leaderboard, built to pull people to the tables during Recruitment Week. Players log games by scanning a QR code, compete on a live leaderboard and earn cosmetics, and in 4 days 350+ players logged more than 1,000 games.",
     "image": "/projects/mahjong-leaderboard.webp",
     "problem": "Celadon wanted more people playing mahjong during Recruitment Week, but casual games alone weren't enough to keep visitors coming back to the tables.",
-    "fix": "So I turned it into a competition: players scan their table's QR code to log each game, climb a live leaderboard, and unlock cosmetics for their profile as they play.",
+    "fix": "I made it a competition. Players scan their table's QR code to log each game, then climb a live leaderboard and unlock cosmetics for their profile.",
     "result": "1,000+",
     "resultLabel": "games logged by 350+ players in 4 days"
   },
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     "category": "Tools",
     "description": "The model behind every number in our deck for the TikTok Shop SEA Regional Case Challenge 2026, on failed cash-on-delivery orders in the Philippines. Plain Python that sizes the problem by stage and segment, then runs 10,000 simulations for bear, realistic, and bull cases.",
     "github": "https://github.com/Koala3353/for-you-delivery-model",
-    "problem": "Failed cash-on-delivery orders cost Philippine sellers real money, and our case deck needed numbers that would hold up to the judges.",
+    "problem": "Failed cash-on-delivery orders cost Philippine sellers money, and our case deck needed numbers that would hold up with the judges.",
     "fix": "I wrote a Python model that sizes the problem by stage and segment, then runs 10,000 simulations across bear, realistic and bull cases.",
     "result": "10,000",
     "resultLabel": "simulations behind every number in the deck"
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     "preview": "https://koala3353.github.io/enlistment-planner/",
     "image": "/projects/enlistment-planner.webp",
     "problem": "Planning class registration meant trying schedule combinations by hand in AISIS, the university's enrollment system, and hoping they fit.",
-    "fix": "Now you paste in the pre-registration page, and it ranks every combination that fits around your personal time."
+    "fix": "You paste in the pre-registration page, and the planner ranks every combination that fits around your personal time."
   },
   {
     "slug": "ceda-console",
@@ -253,7 +253,7 @@ export const projects: Project[] = [
     "title": "Scht",
     "year": "2026",
     "category": "Tools",
-    "description": "Invite-only, local-first school and work planner. Current-term planning, imports of your degree's course plan, and offline task persistence with owner-only operational metrics.",
+    "description": "Invite-only, local-first school and work planner. It plans your current term, imports your degree's course plan, and keeps your tasks available offline.",
     "github": "https://github.com/Koala3353/scht",
     "preview": "https://scht-admu.vercel.app",
     "image": "/projects/scht.webp"
@@ -292,7 +292,7 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/splurge",
     "preview": "https://koala3353.github.io/splurge/",
     "problem": "After a group dinner, one person usually pays, and working out who owes what is slow and rarely adds up.",
-    "fix": "With this, you scan the receipt, assign each line to whoever had it, and the shares are worked out to the cent.",
+    "fix": "You scan the receipt and assign each line to whoever had it, and Splurge works out the shares to the cent.",
     "result": "57%",
     "resultLabel": "of receipt lines read, up from 12.5%"
   },
@@ -310,7 +310,7 @@ export const projects: Project[] = [
     "title": "Vaultie",
     "year": "2026",
     "category": "Web",
-    "description": "Weekly budgeting PWA, a differently themed sibling to Budge with the same no-clutter approach to tracking spend.",
+    "description": "Weekly budgeting PWA, a sibling to Budge with a different look.",
     "github": "https://github.com/Koala3353/vaultie",
     "preview": "https://koala3353.github.io/vaultie/",
     "image": "/projects/vaultie.webp"
@@ -325,8 +325,8 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/budge",
     "preview": "https://koala3353.github.io/budge/",
     "featured": true,
-    "problem": "Every budgeting app I tried wanted a sign-up and a subscription for something that should be simple.",
-    "fix": "So I made a weekly budget tracker that needs nothing more than an account key and works offline."
+    "problem": "Every budgeting app I tried wanted a sign-up and a subscription just to track a week of spending.",
+    "fix": "I made a weekly tracker that works offline and needs only an account key."
   },
   {
     "slug": "poker-chips-tracker",
@@ -389,7 +389,7 @@ export const projects: Project[] = [
     "title": "MediGuard AI",
     "year": "2025",
     "category": "AI",
-    "description": "Clinical assistant using OpenAI GPT-4 for personalized treatment plans, enforcing safety protocols with AI reasoning and a deterministic rule engine.",
+    "description": "Clinical assistant that drafts personalized treatment plans with OpenAI GPT-4, with AI reasoning and a fixed rule engine keeping them within safety protocols.",
     "github": "https://github.com/Koala3353/AI-Powered-Treatment-Plan-Assistant"
   },
   {
@@ -397,7 +397,7 @@ export const projects: Project[] = [
     "title": "CodeHonesty",
     "year": "2025",
     "category": "Tools",
-    "description": "Code submission integrity and similarity checking application with a dashboard for analytics and tracking.",
+    "description": "Checks code submissions for similarity and integrity, with a dashboard to track the results.",
     "github": "https://github.com/Koala3353/CodeHonesty"
   },
   {
@@ -433,7 +433,7 @@ export const projects: Project[] = [
     "title": "Ateneo Eats",
     "year": "2025",
     "category": "Web",
-    "description": "Modern web app helping students find, filter, and order food from every canteen and stall on the Ateneo campus.",
+    "description": "Web app where students find, filter, and order food from every canteen and stall on the Ateneo campus.",
     "github": "https://github.com/Koala3353/ateneo-eats",
     "preview": "https://koala3353.github.io/ateneo-eats/",
     "image": "/projects/ateneo-eats.webp"
@@ -460,7 +460,7 @@ export const projects: Project[] = [
     "title": "Multipurpose Discord Bot",
     "year": "2025",
     "category": "Bots",
-    "description": "Feature-rich discord bot with multiple functionalities from utilities to games and more.",
+    "description": "Discord bot with utilities and games.",
     "github": "https://github.com/Koala3353/multipurpose-discord-bot"
   },
   {
@@ -476,7 +476,7 @@ export const projects: Project[] = [
     "title": "FLL Website",
     "year": "2024",
     "category": "Web",
-    "description": "Platform for Spark Hobby Kit, providing tools and inspiration to spark creative projects. FIRST LEGO League 2024 submission.",
+    "description": "Website for Spark Hobby Kit, with tools and ideas for creative projects. FIRST LEGO League 2024 submission.",
     "github": "https://github.com/Koala3353/FLL-website",
     "preview": "https://koala3353.github.io/FLL-website/",
     "image": "/projects/fll-website.webp"
@@ -486,7 +486,7 @@ export const projects: Project[] = [
     "title": "SPARK Music App",
     "year": "2024",
     "category": "AI",
-    "description": "AI-powered chord detection engine helping users learn and practice chords accurately. FIRST LEGO League 2024 submission.",
+    "description": "AI chord detection that tells you whether you're playing a chord right while you practice. FIRST LEGO League 2024 submission.",
     "github": "https://github.com/Koala3353/SPARK-app",
     "image": "/projects/spark-music-app.webp"
   },
@@ -515,7 +515,7 @@ export const projects: Project[] = [
     "title": "Klick N Code",
     "year": "2024",
     "category": "Web",
-    "description": "Business website/shop showcasing services, projects, and statistics for freelance development business.",
+    "description": "The website and shop for my freelance studio, with its services, projects and stats.",
     "github": "https://github.com/Koala3353/klickncode",
     "preview": "https://koala3353.github.io/klickncode/",
     "image": "/projects/klick-n-code.webp"
@@ -525,7 +525,7 @@ export const projects: Project[] = [
     "title": "Dashboard Template",
     "year": "2024",
     "category": "Web",
-    "description": "Reusable dashboard template designed for Discord bots needing an online dashboard interface.",
+    "description": "Reusable web dashboard template for Discord bots.",
     "github": "https://github.com/Koala3353/dashboard-template",
     "preview": "https://koala3353.github.io/dashboard-template/",
     "image": "/projects/dashboard-template.webp"
@@ -535,7 +535,7 @@ export const projects: Project[] = [
     "title": "3v3 Rank Discord Bot",
     "year": "2023",
     "category": "Bots",
-    "description": "Paid bot facilitating 3v3 ranked matches with a queue system where up to six users can join or leave.",
+    "description": "Paid bot that runs 3v3 ranked matches, with a queue six players can join or leave.",
     "github": "https://github.com/Koala3353/Xero_Competitive",
     "image": "/projects/3v3-rank-discord-bot.webp"
   },
@@ -568,7 +568,7 @@ export const projects: Project[] = [
     "title": "Kaijuto Era Discord Bot",
     "year": "2022",
     "category": "Bots",
-    "description": "Paid bot rewarding users with currency for gaming time, featuring a customizable shop with SQLite and Steam integration.",
+    "description": "Paid bot rewarding users with currency for gaming time, with a customizable shop, SQLite and Steam integration.",
     "github": "https://github.com/Koala3353/Kaijuto-Era"
   },
   {
@@ -600,7 +600,7 @@ export const projects: Project[] = [
     "title": "Ignite Discord Bot",
     "year": "2021",
     "category": "Bots",
-    "description": "Multipurpose bot for a church (GCCP) managed Discord server with every feature imaginable."
+    "description": "Multipurpose bot for a church (GCCP) managed Discord server."
   },
   {
     "slug": "elo-discord-bot",
@@ -623,7 +623,7 @@ export const projects: Project[] = [
     "title": "Userphone Discord Bot",
     "year": "2021",
     "category": "Bots",
-    "description": "Social bot promoting cross-server communication between strangers from different Discord servers.",
+    "description": "Bot that connects strangers from different Discord servers so they can chat.",
     "github": "https://github.com/Koala3353/Userphone"
   }
 ];

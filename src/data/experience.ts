@@ -36,7 +36,7 @@ const entries: ExperienceEntry[] = [
     start: "2026-07", end: null,
     about: "Ritual Matcha is a B2B matcha supplier serving 500+ cafés in the Philippines. As the business grew, its 10+ spreadsheets were slowing down, on track to time out within a year, and the numbers often disagreed from sheet to sheet.",
     bullets: [
-      "Personally flagged the problem and proposed moving the company to one central database and web portal. The co-founders approved it, put me in charge of the whole process and assigned me an intern to lead",
+      "Flagged the problem and proposed moving the company to one central database and web portal. The co-founders approved it, put me in charge and assigned me an intern to lead",
       "Designed it so every record is entered once and shows up everywhere, ending conflicting numbers and giving the founders one trusted source for restocking decisions",
       "Built it to handle 9-figure (PHP) Shopify sales and hundreds of daily transactions without slowing down",
       "Replaced ID-only logins, where anyone could open any portal, with Google sign-in and role-based access",
@@ -60,11 +60,11 @@ const entries: ExperienceEntry[] = [
   {
     role: "Growth Analyst Intern", org: "GoRocky", category: "work", type: "Internship",
     start: "2026-01", end: "2026-04", location: "Remote",
-    about: "GoRocky is a men's health startup run by German founders. Working with them taught me to collaborate across cultures and communication styles.",
+    about: "GoRocky is a men's health startup run by German founders. I worked with them directly and remotely.",
     bullets: [
       "Built an end-to-end financial model for a joint venture projecting seven-figure (PHP) monthly EBITDA, securing leadership approval to launch",
       "Built an n8n CRM pipeline automating 1,000+ messages a week over SMS and Viber, a messaging app widely used in the Philippines, removing manual outreach",
-      "Tracked funnel numbers across marketing, product and operations, and built dashboards that made reporting to leadership simpler",
+      "Tracked funnel numbers across marketing, product and operations, and built dashboards leadership used for reporting",
     ],
     tags: ["Financial Modeling", "n8n", "Dashboards"],
   },
@@ -96,9 +96,9 @@ const entries: ExperienceEntry[] = [
     role: "Web Solutions Engineer", org: "TLB Kitchen", category: "work", type: "Contract",
     start: "2024-06", end: "2025-08",
     bullets: [
-      "Developed a dynamic digital storefront for The Little Baker Kitchen",
-      "Launched a promotional blog hub (35% increase in repeat traffic)",
-      "Implemented a lead-generation contact form (25% boost in catering inquiries)",
+      "Built the online storefront for The Little Baker Kitchen, a custom cake and pastry shop",
+      "Added a promo blog, and repeat traffic went up 35%",
+      "Added a contact form for catering, and inquiries went up 25%",
     ],
     tags: ["Web Development", "MongoDB", "JavaScript"],
   },
@@ -106,8 +106,8 @@ const entries: ExperienceEntry[] = [
     role: "Software Developer", org: "BetDEX Labs Inc.", category: "work", type: "Contract",
     start: "2022-06", end: "2022-07",
     bullets: [
-      "Designed and deployed BetDUX Bot for community engagement",
-      "Achieved 70% reduction in manual data compilation time",
+      "Built BetDUX Bot, a Discord bot for the company's community",
+      "Cut the time spent compiling data by hand by 70%",
     ],
     tags: ["Java", "APIs", "Databases"],
   },
@@ -118,7 +118,7 @@ const entries: ExperienceEntry[] = [
       "Started at 13 and grew it to 30+ clients across the US, UK and Singapore, many of them repeat, on pitch and portfolio alone. It earned six-figure (PHP) profit from about 60 hours of actual work, around classes and robotics competitions",
       "Shipped Discord bots and websites reaching 10K+ users, including a system for a company serving 700+ clients, delivering most projects within a week through a reusable framework that cut build time 40%",
       "Built data summary tools for several companies, so they no longer had to summarize their data by hand",
-      "Managed every client relationship end to end, from scoping to delivery",
+      "Handled every client myself, from scoping to delivery",
     ],
     tags: ["Java", "JavaScript", "Full-Stack Development"],
   },
@@ -144,7 +144,7 @@ const entries: ExperienceEntry[] = [
   {
     org: "Ateneo Celadon", role: "Recruitment and Strategy Head, Jade Business Summit", category: "leadership",
     start: "2026-07", end: null,
-    bullets: ["Oversaw recruitment and strategy for a one-day business summit serving 80+ high-school and college students, leading a team of 6 across participant tracking, registration, and backend systems using Google Suite"],
+    bullets: ["Led a team of 6 on recruitment and strategy for a one-day business summit for 80+ high-school and college students, with registration and participant tracking built in Google Workspace"],
     tags: ["Recruitment Strategy", "Google Apps Script", "Team Collaboration"],
   },
   {
@@ -170,7 +170,7 @@ const entries: ExperienceEntry[] = [
     start: "2025-09", end: "2026-06",
     bullets: [
       "Ran event logistics and built a table reservation system in Google Workspace, so seating for 70+ guests was managed in one place",
-      "Managed documentation and compliance by developing and distributing event forms, including parental consent and registration, in line with organizational guidelines",
+      "Wrote and handled the event forms, including registration and parental consent",
     ],
     tags: ["Data Analytics", "Google Apps Script"],
   },
@@ -179,8 +179,8 @@ const entries: ExperienceEntry[] = [
     start: "2025-09", end: "2026-03",
     bullets: [
       "Built an online store that writes orders straight into Google Sheets, replacing the old Google Forms, and about 850 people used it",
-      "Developed an automated Delivery Portal using Google Apps Script to manage end-to-end fulfillment, increasing delivery volume by 35% and eliminating manual data entry for runners",
-      "Authored a project audit report with data-driven recommendations to optimize resource allocation and operational efficiency for future iterations",
+      "Built a delivery portal in Google Apps Script so runners no longer typed in data by hand, and delivery volume went up 35%",
+      "Wrote the project audit, with recommendations for how the next team should spend its people and money",
     ],
     tags: ["Web Development", "Team Collaboration", "Process Automation", "Google Apps Script"],
   },
@@ -188,9 +188,9 @@ const entries: ExperienceEntry[] = [
     org: "Ateneo Gabay", role: "Logistics Head, 16th Scholars' Week", category: "leadership",
     start: "2025-11", end: "2026-04",
     bullets: [
-      "Led end-to-end logistics and technical execution for five campus-wide events serving 304 total attendees, including a 118-person flagship gathering night",
-      "Led the logistics team in event execution and contingency planning",
-      "Managed venue procurement and independently operated a 5-hour light and sound system during peak sessions with zero technical downtime",
+      "Ran logistics and tech for five campus-wide events with 304 attendees in total, including a 118-person gathering night",
+      "Led the logistics team on event days and planned the backups",
+      "Booked the venues, and ran lights and sound alone for 5 hours without a technical failure",
     ],
     tags: ["Logistics Management", "Team Collaboration", "Event Execution"],
   },
@@ -198,8 +198,8 @@ const entries: ExperienceEntry[] = [
     org: "SOBO (Student Venture)", role: "Co-Founder and Student Entrepreneur", category: "leadership",
     start: "2024-04", end: "2024-04",
     bullets: [
-      "Launched and managed a rapid-turnover retail venture, generating five-figure (PHP) net profit in 72 hours",
-      "Oversaw end-to-end supply chain logistics, forecasting demand to minimize food waste and optimize inventory turnover during the peak sales period",
+      "Co-founded and ran a short retail venture that made a five-figure (PHP) net profit in 72 hours",
+      "Handled supply and forecast demand, to keep stock moving and waste low",
     ],
     tags: ["Entrepreneurship", "Supply Chain Logistics", "Financial Forecasting"],
   },

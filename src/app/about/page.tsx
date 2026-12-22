@@ -188,7 +188,7 @@ export default function AboutPage() {
       <PageCloser
         id="about-cta"
         words={[{ t: "Want" }, { t: "to" }, { t: "know" }, { t: "more?", em: true }]}
-        body="See the work, or reach out directly. Email is the fastest way to reach me."
+        body="The projects show the work itself. If you'd rather just ask, email me."
         links={[
           { href: "/projects", label: "See the projects" },
           { href: "/experience", label: "Every role" },

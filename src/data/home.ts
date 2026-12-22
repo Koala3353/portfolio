@@ -32,21 +32,21 @@ export const ledger: {
     where: "Klick n Code · my own studio, 2021 to 2026",
     side: "US · UK · Singapore",
     after: "30+ clients",
-    note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of those clients came back, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*, fitted around classes and robotics competitions.",
+    note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of them came back for more, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*, fitted around classes and robotics competitions.",
   },
   {
     what: "Moved Ritual Matcha off spreadsheets and onto one database",
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     before: "10+ sheets",
     after: "1 database",
-    note: "Orders, stock and sales used to live in **more than ten Google Sheets** that *disagreed with each other*. Now __each record is entered once__, and that same system carries **9-figure peso sales (millions in US dollars)** and hundreds of transactions a day.",
+    note: "Orders, stock and sales used to live in **more than ten Google Sheets** that *disagreed with each other*. Now __each record is entered once__, in a system that carries **9-figure peso sales (millions in US dollars)** and hundreds of transactions a day.",
   },
   {
     what: "Built Ritual Matcha's operations platform, database and web app",
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     side: "0 records lost · 0 new hires",
     after: "2 months",
-    note: "It went from proposal to live in **two months** and has run the business __since September 2026__, built on Supabase Postgres and Cloudflare with *no new hires and no new software spend*. To get there, I __directed AI coding agents under close review__, managed one intern, and moved every record across **without losing a single one**.",
+    note: "It went from proposal to live in **two months** and has run the business __since September 2026__, built on Supabase Postgres and Cloudflare with *no new hires and no new software spend*. I __directed AI coding agents and reviewed their work closely__, managed one intern, and moved every record across **without losing any**.",
   },
   {
     what: "Built the financial model that got a joint venture approved",
@@ -60,14 +60,14 @@ export const ledger: {
     where: "Ritual Matcha Co. · as a sales operations intern",
     before: "1 week",
     after: "Same day",
-    note: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. I __digitized the whole flow__, so they now clear the same day. While I was at it, I rebuilt the receiving tool, and logging a delivery dropped **from 8 minutes to 1**.",
+    note: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. After I __digitized the whole flow__, they clear the same day. I also rebuilt the receiving tool, which took logging a delivery **from 8 minutes to 1**.",
   },
   {
     what: "Automated a client's payroll report",
     where: "Amada Corporation · freelance data processing",
     before: "1 business day",
     after: "Under 20 min",
-    note: "Payroll reporting and audit checks took **a full business day** every time. I __automated both in Python__, and the same report now takes *under 20 minutes*, **with full compliance**.",
+    note: "Payroll reporting and audit checks took **a full business day** every time, until I __automated both in Python__. The report now takes *under 20 minutes* and is still **fully compliant**.",
   },
 ];
 
@@ -75,26 +75,26 @@ export const ledger: {
 export const traits: { title: string; body: string }[] = [
   {
     title: "I learn fast",
-    body: "Running my own studio for five years meant learning to pitch, negotiate and deliver on my own, for clients in three countries. Since then I've worked directly with GoRocky's German founders, building a financial model and an automation pipeline for them.",
+    body: "I learned to pitch, negotiate and deliver by running my own studio for five years, with clients in three countries. At GoRocky I worked with the German founders and built them a financial model and an automation pipeline.",
   },
   {
     title: "I go looking for what's broken",
-    body: "As an intern at Ritual Matcha, I noticed the dashboards took 2 minutes to load and would likely start timing out within a year. I flagged it before it became a problem and proposed one database. The founders put me in charge, and I delivered it in about two months.",
+    body: "As an intern at Ritual Matcha, I noticed the dashboards took 2 minutes to load and would likely start timing out within a year. I brought that to the founders along with a proposal for one database, and they put me in charge of building it. It took about two months.",
   },
   {
     title: "I propose it, then build it end to end",
-    body: "I pitched the Management Engineering Association's first custom applicant portal, as well as Ateneo Celadon's first website, applicant portal and project manager toolkit. In each case I didn't stop at the idea; I built it and shipped it.",
+    body: "The Management Engineering Association's leadership camp took applications through Google Forms until I pitched a custom portal and led the team that built it. I also built Ateneo Celadon's first professional website, with an applicant portal and a project manager toolkit inside.",
   },
   {
     title: "I lead teams",
-    body: "I've directed a 44-person recruitment team across 6 committees and run a 17-person department. On top of that, I've been team leader in every case competition I've entered, including a top-4% international semifinal at Case Consilium.",
+    body: "The biggest was a recruitment team of 44 people across 6 committees, and I've also led a 17-person department. I've been team leader in every case competition I've entered, and at Case Consilium we reached the international semifinals, in the top 4%.",
   },
 ];
 
 /** "Work with me" on the home page, for client projects. Approved by Keene. */
 export const workWithMe = {
   title: "Need a system built for your business?",
-  body: "For five years I ran my own dev studio, working with 30+ clients in the US, UK and Singapore, many of them repeat. I found, pitched and delivered every job myself before I closed it in 2026. So if your team runs on spreadsheets that no longer agree, tell me about it.",
+  body: "For five years I ran my own dev studio, working with 30+ clients in the US, UK and Singapore, many of them repeat. I found, pitched and delivered every job myself before I closed it in 2026. If your team runs on spreadsheets that no longer agree, tell me about it.",
   kinds: [
     "One database and web portal in place of a pile of spreadsheets",
     "Internal tools for orders, stock, bookings and applications",
@@ -136,7 +136,7 @@ export const paths = [
     id: "tech",
     title: "Business systems",
     kicker: "Databases, portals and internal tools",
-    body: "I replace spreadsheets that disagree with one trusted source of records, built so that each record only has to be entered once.",
+    body: "I replace spreadsheets that disagree with one database, where each record only has to be entered once.",
     proof: [
       "Moved Ritual Matcha off 10+ spreadsheets onto one database, with zero data lost",
       "5 years of client builds for 30+ clients in the US, UK and Singapore",

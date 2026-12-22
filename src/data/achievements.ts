@@ -50,7 +50,7 @@ export const achievementGroups: AchievementGroup[] = [
         dateTime: "2026-09",
         role: "Team Leader",
         description:
-          "Made the international semifinals of Case Consilium 2026, a global strategy case competition, which put us in the top 4% of 5,861+ entrants. Our proposal covered how to enter the market, whether the numbers worked, and how to roll it out.",
+          "Made the international semifinals of Case Consilium 2026, a global strategy case competition, which put us in the top 4% of 5,861+ entrants. Our proposal covered market entry, the financials and the rollout.",
       },
       {
         placement: "1st Runner-Up",
@@ -91,7 +91,7 @@ export const achievementGroups: AchievementGroup[] = [
         dateTime: "2025-12",
         role: "Solo Developer",
         description:
-          "Built a production-ready React widget for Ripe, winning two separate bounty prizes while competing solo against 4-person teams.",
+          "Built a React widget for Ripe and won two separate bounties, competing alone against 4-person teams.",
       },
     ],
   },
@@ -108,7 +108,7 @@ export const achievementGroups: AchievementGroup[] = [
         location: "Norway",
         role: "Lead Developer",
         description:
-          "EdTech solution featuring AI chord detection (90%+ accuracy), computer vision karaoke, and a personalized exercise generator. Reduced learning time by 40%.",
+          "A music-learning app with AI chord detection (90%+ accuracy), karaoke that uses computer vision, and exercises generated for each learner. It cut learning time by 40%.",
         featured: true,
       },
       {
@@ -118,7 +118,7 @@ export const achievementGroups: AchievementGroup[] = [
         dateTime: "2024-02",
         role: "National Champion",
         description:
-          "B2C educational website with MongoDB dashboards and GSAP animations, achieving a 35% increase in user engagement.",
+          "An educational website with MongoDB dashboards and animations, which raised user engagement by 35%.",
         featured: true,
       },
       {
@@ -128,7 +128,7 @@ export const achievementGroups: AchievementGroup[] = [
         dateTime: "2025-02",
         role: "Software Architect",
         description:
-          "BlueHaven: IoT sensor network integrated with Python/Tkinter dashboard and OpenAI analytics for monitoring marine ecosystems.",
+          "BlueHaven, a set of Arduino sensors that monitor the sea, with a Python dashboard and OpenAI analysis.",
       },
       {
         placement: "Top 25-80",

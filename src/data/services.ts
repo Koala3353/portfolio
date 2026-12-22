@@ -50,7 +50,7 @@ export const services: Service[] = [
   {
     title: "Automation",
     description:
-      "Reports and outreach that used to be done by hand. At GoRocky I built an n8n pipeline sending 1,000+ messages a week, and for another client I cut a payroll report from one business day to under 20 minutes.",
+      "I automate the reports and outreach people do by hand. At GoRocky I built an n8n pipeline sending 1,000+ messages a week, and for another client I cut a payroll report from one business day to under 20 minutes.",
     highlights: [
       "Google Apps Script and Python",
       "n8n workflows",
@@ -64,23 +64,23 @@ export const reasons = [
   {
     title: "I build what I recommend",
     description:
-      "Most analysis stops at the slide. I can take a fix from diagnosis to a working system, then hand it over so the team can run it.",
+      "If I tell you a process needs fixing, I can also build the fix, document it, and hand it over so your team can run it without me.",
   },
   {
-    title: "Comfortable on both sides",
+    title: "I speak business and code",
     description:
-      "Management Engineering trained me to think in processes and stakeholders. Five years of building trained me to ship.",
+      "I study Management Engineering, so I map a process and talk to the people in it before I build. I've also been shipping software for clients for five years.",
   },
   {
-    title: "Other people depend on it",
+    title: "People use what I build",
     description:
-      "Systems in daily use at a growing supplier, 30+ clients across the US, UK and Singapore since I was 13, and 10 competition placements.",
+      "Ritual Matcha runs on a system I built. Before that came 30+ clients in the US, UK and Singapore, the first of them when I was 13.",
   },
 ];
 
 /** Résumé-backed numbers, each with what changed and where. */
 export const quickFacts = [
-  { kicker: "Ritual Matcha", value: "10+ → 1", label: "Google Sheets merged into one database in about two months, without losing a single record" },
+  { kicker: "Ritual Matcha", value: "10+ → 1", label: "Google Sheets merged into one database in about two months, with no records lost" },
   { kicker: "My own studio", value: "30+", label: "Clients in the US, UK and Singapore, won and served on my own through the studio I started at 13" },
   { kicker: "Student leadership", value: "44", label: "People I directed across 6 committees, beating the previous year's recruitment by 24%" },
   { kicker: "BPI DataWave 2026", value: "Top 5", label: "Out of 200+ teams in a data competition run by the Bank of the Philippine Islands, as team leader" },

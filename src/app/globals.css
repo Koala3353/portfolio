@@ -635,6 +635,7 @@ html[data-boot="full"][data-boot-leave] .boot { opacity: 1; clip-path: inset(0 0
 .stage-item[data-size="tall"] .stage-shot { aspect-ratio: 3 / 4; }
 @media (width >= 640px) { .stage-item[data-size="tall"] .stage-shot { aspect-ratio: auto; height: calc(100% - 5.5rem); min-height: 22rem; } }
 .stage-shot .shot-inner { position: absolute; inset: 0; }
+.stage-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .stage-caption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
 .stage-item figure { height: 100%; }
 

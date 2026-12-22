@@ -129,9 +129,8 @@ export default function HomePage() {
               Selected work
             </ScrollTitle>
             <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">
-              Each of these started with something that wasn&apos;t working, whether it was 152 room calendars checked
-              one by one, a camp run on separate forms, or a recruitment event that needed a reason for people to stay
-              at the mahjong tables. In every case, I spotted the problem first and then built the fix.
+              Students were checking 152 room calendars one by one, a leadership camp ran on scattered forms, and a
+              recruitment event needed a reason for people to stay at the mahjong tables. I built something for each.
             </p>
           </div>
           <Link

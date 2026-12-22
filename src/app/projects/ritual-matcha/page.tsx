@@ -25,15 +25,15 @@ const facts = [
 const steps = [
   {
     title: "First, I fixed what was there",
-    body: "I joined in March 2026 as a sales operations intern, and the tools were already struggling. Scripts loaded slowly, and the founders couldn't rely on the numbers. So I rebuilt the ones running daily operations, merged 8+ scattered sheets into one working portal, and replaced an inventory ledger whose formulas gave wrong stock counts.",
+    body: "When I joined in March 2026 as a sales operations intern, scripts loaded slowly and the founders couldn't rely on the numbers. I rebuilt the tools running daily operations and merged 8+ scattered sheets into one working portal. The inventory ledger had to be replaced outright, because its formulas gave wrong stock counts.",
   },
   {
     title: "Then I saw it wouldn't last",
-    body: "Even after the repairs, dashboards took two minutes to load, and at the rate the company was growing they would likely start timing out within a year. I raised it before it became an emergency and proposed moving everything to one central database with a web app on top. The co-founders approved it and put me in charge.",
+    body: "Even after the repairs, dashboards took two minutes to load, and at the rate the company was growing they would likely start timing out within a year. I proposed moving everything to one central database with a web app on top, and the co-founders approved it and put me in charge.",
   },
   {
     title: "I mapped the data before building",
-    body: "Before writing any code, I traced every data flow, so that each record would be entered once and show up everywhere it was needed. That is what ended the conflicting numbers, and it gave the founders one trusted source for restocking decisions.",
+    body: "I traced every data flow before writing any code. The goal was for each record to be entered once and show up everywhere it was needed, so two sheets could never disagree about the same number again. The founders now make restocking decisions from it.",
   },
   {
     title: "I moved one system at a time",
@@ -41,7 +41,7 @@ const steps = [
   },
   {
     title: "I left it so others can run it",
-    body: "I directed AI coding agents to write much of the code and reviewed what they produced closely. I also documented the system in full, so that a future developer, or an AI agent, can pick it up without needing me in the room.",
+    body: "AI coding agents wrote much of the code under my direction, and I reviewed it closely. I documented the whole system too, so a future developer, or another agent, can pick it up without me.",
   },
 ];
 
@@ -133,7 +133,7 @@ export default function RitualMatchaCaseStudy() {
       <PageCloser
         id="case-cta"
         words={[{ t: "Do" }, { t: "your" }, { t: "spreadsheets" }, { t: "disagree" }, { t: "too?", em: true }]}
-        body="Tell me what you're running on now. Email is the fastest way to reach me."
+        body="Tell me what you're running on now and where it breaks."
         links={[
           { href: "/contact", label: "Start a project" },
           { href: "/experience", label: "See my experience" },

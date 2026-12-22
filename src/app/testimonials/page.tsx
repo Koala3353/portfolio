@@ -8,7 +8,7 @@ import { testimonials, type Testimonial } from "@/data/testimonials";
 
 export const metadata: Metadata = pageMeta(
   "Testimonials",
-  "Recommendations from a client and a direct supervisor who have seen Keene's work firsthand.",
+  "Recommendations for Keene Brigado from a client and a direct supervisor.",
   "/testimonials",
 );
 
@@ -43,7 +43,7 @@ export default function TestimonialsPage() {
   return (
     <>
       <PageHeader status="In their words" title="Testimonials"
-        intro="These come from clients and supervisors who saw the work firsthand, in their own words."
+        intro="One is from a client and the other is from a supervisor who managed me directly."
       />
 
       {/* Treatment 1: large full-width pull-quote */}
@@ -94,7 +94,7 @@ export default function TestimonialsPage() {
       <PageCloser
         id="testimonials-cta"
         words={[{ t: "Want" }, { t: "to" }, { t: "work" }, { t: "together?", em: true }]}
-        body="Email is the fastest way to reach me. The résumé is one page."
+        body="Send me an email, or read the résumé first. It's one page."
         links={[
           { href: "/cv", label: "Read the résumé" },
           { href: "/projects", label: "See the projects" },

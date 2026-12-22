@@ -12,7 +12,7 @@ import { availability } from "@/data/services";
 
 export const metadata: Metadata = pageMeta(
   "Contact",
-  "Get in touch with Keene Xander Brigado about roles, projects, or collaboration.",
+  "Email Keene Xander Brigado or send a message about a role or a project.",
   "/contact",
 );
 

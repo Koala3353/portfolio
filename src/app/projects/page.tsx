@@ -30,7 +30,7 @@ export default function ProjectsPage() {
       <PageHeader
         status={`${projects.length} projects since 2021`}
         title="Projects"
-        intro="Most of these began with something that wasn't working for the people around me. Here are the ones that show it best, and then everything else."
+        intro="Most of these began with something that wasn't working for me or the people around me. The best six come after the Ritual Matcha case study, and everything else is below them."
       />
 
       <section aria-labelledby="rmc-title" className="container-page pb-20 md:pb-28">

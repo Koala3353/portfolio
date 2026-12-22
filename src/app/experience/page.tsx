@@ -18,7 +18,7 @@ export default function ExperiencePage() {
       <PageHeader
         status={`${experience.length} roles and ${competitionResults.length} competition results · current work first`}
         title="Experience"
-        intro="I've been building for 5+ years, starting with Discord bots made at home and growing into automation systems and consulting work for real companies. Along the way I've competed in case competitions and robotics championships, usually as team leader, so those results sit on the same timeline as the roles."
+        intro="I started out making Discord bots at home, and 5+ years later I build systems for companies. I've also competed in case competitions and robotics championships, usually as team leader, so those results are on the same timeline."
       />
 
       <section aria-labelledby="roles-heading" className="container-page pb-20">
