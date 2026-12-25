@@ -1,5 +1,5 @@
 export const recruiterSummary =
-  "I find what slows a team down, propose a fix and lead the work until people are using it. I'm looking for a remote role in tech consulting, systems operations or business analysis.";
+  "I look for what's slowing a team down, and I stay with the fix until people are using it. I'm after a remote role in tech consulting, systems operations or business analysis.";
 
 export const lookingFor = {
   headline: "Open to remote roles in tech consulting, systems operations and business analysis.",
@@ -9,7 +9,7 @@ export const lookingFor = {
 
 /** What kind of hire Keene is, in plain terms. Graduation year and payment confirmed by Keene (Dec 2026). */
 export const availability = {
-  short: "Student until 2029, taking part-time remote work now",
+  short: "Student until 2029, taking remote work now, up to 20 hours a week",
   rows: [
     { label: "Studying", text: "Management Engineering at Ateneo de Manila University, graduating in 2029." },
     { label: "Taking now", text: "Part-time remote roles, internships and contract projects, up to 20 hours a week. Full-time from 2029." },
@@ -28,7 +28,7 @@ export const services: Service[] = [
   {
     title: "Systems consulting",
     description:
-      "I learn how your team works, propose what should change, and lead the change. At Ritual Matcha I proposed and led the move off 10+ Google Sheets, delivered in about 2 months with zero data lost.",
+      "Tell me how your team works today and I'll work out what should change, then lead it. At Ritual Matcha that meant moving the company off 10+ Google Sheets, which took about 2 months and lost no data.",
     highlights: [
       "Mapping a process before changing it",
       "Taking a proposal to the founders",
@@ -39,7 +39,7 @@ export const services: Service[] = [
   {
     title: "Systems operations",
     description:
-      "Inventory, purchasing, reporting and outreach. I cut purchase-order turnaround from a week to same-day and receiving a delivery from 8 minutes to 1, and automated 1,000+ messages a week at GoRocky.",
+      "This is the day-to-day side, like stock, purchasing and reports. At Ritual Matcha, purchase orders went from a week to the same day, and checking in a delivery went from 8 minutes to 1.",
     highlights: [
       "Inventory across 40+ SKUs and 3 locations",
       "Purchase orders and receiving",
@@ -50,7 +50,7 @@ export const services: Service[] = [
   {
     title: "Business analysis",
     description:
-      "I work out the numbers behind a decision. GoRocky's leadership approved a joint venture using the financial model I built, and I've led case teams into national and international semifinals.",
+      "When a decision needs numbers, I build the model. GoRocky's leadership used one of mine to approve a joint venture. I also lead case competition teams, and we've reached national and international semifinals.",
     highlights: [
       "Financial modeling",
       "Market research and entry strategy",
@@ -62,19 +62,19 @@ export const services: Service[] = [
 
 export const reasons = [
   {
-    title: "I speak up early",
+    title: "You'll hear from me early",
     description:
-      "If I see a process that needs fixing, I'll say so and offer to lead the fix. That's how I went from intern to running Ritual Matcha's systems.",
+      "If something looks like it's going to break, I'll say so, and I'll usually offer to fix it. That's how I went from intern to running Ritual Matcha's systems.",
   },
   {
-    title: "I start with the people",
+    title: "I ask before I build",
     description:
-      "I study Management Engineering, so I map a process and talk to the people in it before I change anything. I can explain the technical side in plain words, too.",
+      "My degree mixes business with operations, so I map a process and talk to the people in it before I change anything. I'll explain the technical side in plain words, too.",
   },
   {
-    title: "I see it through",
+    title: "You can run it without me",
     description:
-      "I build the fix, document it and hand it over so your team can run it without me. I've done that for 30+ clients in the US, UK and Singapore, the first of them when I was 13.",
+      "I document what I build and hand it over properly. I've been handing work over to clients since I was 13.",
   },
 ];
 
@@ -83,5 +83,5 @@ export const quickFacts = [
   { kicker: "Ritual Matcha", value: "10+ → 1", label: "Google Sheets merged into one database in about two months, with no records lost" },
   { kicker: "My own studio", value: "30+", label: "Clients in the US, UK and Singapore, won and served on my own through the studio I started at 13" },
   { kicker: "Student leadership", value: "44", label: "People I directed across 6 committees, beating the previous year's recruitment by 24%" },
-  { kicker: "BPI DataWave 2026", value: "Top 5", label: "Out of 200+ teams in a data competition run by the Bank of the Philippine Islands, as team leader" },
+  { kicker: "BPI DataWave 2026", value: "Top 5", label: "Out of 200+ teams in an AI hackathon run by the Bank of the Philippine Islands, as team leader" },
 ];

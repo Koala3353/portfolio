@@ -24,24 +24,24 @@ const facts = [
 
 const steps = [
   {
-    title: "First, I fixed what was there",
+    title: "Fixing what was there",
     body: "When I joined in March 2026 as a sales operations intern, scripts loaded slowly and the founders couldn't rely on the numbers. I rebuilt the tools running daily operations and merged 8+ scattered sheets into one working portal. The inventory ledger had to be replaced outright, because its formulas gave wrong stock counts.",
   },
   {
-    title: "Then I saw it wouldn't last",
+    title: "It still wasn't going to last",
     body: "Even after the repairs, dashboards took two minutes to load, and at the rate the company was growing they would likely start timing out within a year. I proposed moving everything to one central database with a web app on top, and the co-founders approved it and put me in charge.",
   },
   {
-    title: "I mapped the data before building",
-    body: "I traced every data flow before writing any code. The goal was for each record to be entered once and show up everywhere it was needed, so two sheets could never disagree about the same number again. The founders now make restocking decisions from it.",
+    title: "Mapping before building",
+    body: "I traced where every number came from and where it went before writing any code. I wanted each record entered once and visible everywhere it was needed, so that two sheets couldn't disagree about the same number again. The founders now decide on restocking from it.",
   },
   {
-    title: "I moved one system at a time",
-    body: "Each system moved across only after its records had been checked against the old sheets, and not one record was lost. The old logins used only an ID, which meant anyone could open any portal, so I replaced them with Google sign-in and access based on each person's role.",
+    title: "One system at a time",
+    body: "A system only moved across once its records matched the old sheets, and we didn't lose any. I also changed how people sign in. The old logins used just an ID, so anyone could open any portal. Now it's Google sign-in, and what you see depends on your role.",
   },
   {
-    title: "I left it so others can run it",
-    body: "AI coding agents wrote much of the code under my direction, and I reviewed it closely. I documented the whole system too, so a future developer, or another agent, can pick it up without me.",
+    title: "Leaving it for the next person",
+    body: "AI coding agents wrote much of the code under my direction, and I reviewed it closely. The whole system is documented, so another developer (or another agent) can pick it up without me.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function RitualMatchaCaseStudy() {
             Ritual Matcha, from <span className="em-serif">spreadsheets</span>{" "}to one system
           </>
         }
-        intro="Orders, stock and sales lived in more than ten Google Sheets that kept disagreeing. Here is how they became one system that now carries 9-figure peso sales (millions in US dollars) and hundreds of transactions a day."
+        intro="Orders, stock and sales lived in more than ten Google Sheets that kept disagreeing. They're now one system that carries 9-figure peso sales (millions in US dollars) and hundreds of transactions a day."
       >
         <dl className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8 lg:grid-cols-4">
           {facts.map((f) => (

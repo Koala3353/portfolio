@@ -124,8 +124,8 @@ export default function HomePage() {
             I don&apos;t <span className="em-serif">wait</span>{" "}to be asked
           </ScrollTitle>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
-            At each of these places, something was slow or scattered. I found a better way to do it, got people on board,
-            and stayed until they were using it.
+            Most of these places were getting by on forms, shared sheets or somebody&apos;s manual work when I came in.
+            Here&apos;s what they use now.
           </p>
         </div>
         <ChangeStory />
@@ -160,7 +160,7 @@ export default function HomePage() {
             School, clients and competitions, <span className="em-serif">side by side</span>
           </ScrollTitle>
           <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted">
-            I freelanced, competed and ran student teams while studying, and my grades held up.
+            My clients, competitions and student teams all happened around school. The grades are at the end.
           </p>
         </div>
         <AtOnce />
@@ -175,8 +175,8 @@ export default function HomePage() {
               Selected work
             </ScrollTitle>
             <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">
-              Students were checking 152 room calendars one by one, a leadership camp ran on scattered forms, and a
-              recruitment event needed a reason for people to stay at the mahjong tables. I built something for each.
+              Finding a free room on campus used to mean checking 152 calendars one by one, so that&apos;s where this starts.
+              The others are for club treasurers, mahjong players, a market entry and splitting the bill after dinner.
             </p>
           </div>
           <Link

@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
       "I had the pleasure of supervising Keene Xander during his internship with our Facilities Management team. From day one, Keene showed a strong sense of initiative and picked up tasks quickly, often needing very little supervision. He understood instructions clearly and could work independently, which made him a real asset to our team. What stood out most was his technical capability and positive attitude, not just toward his work but also in how he collaborated with colleagues. He even contributed beyond his main duties, helping the Purchasing Department and improving the efficiency of our internal trackers. Keene's performance speaks volumes about his potential, and I'm confident he has a solid foundation for professional growth. He'd be a great addition to any team.",
     name: "Melvin Martinez",
     title: "Registered Electrical Engineer",
-    relationship: "Melvin managed Keene directly",
+    relationship: "Melvin managed Keene at Primer Group",
     date: "Jul 10, 2025",
     dateTime: "2025-07-10",
   },

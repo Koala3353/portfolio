@@ -233,7 +233,7 @@ export const projects: Project[] = [
     "title": "CEDA Request Desk",
     "year": "2026",
     "category": "AI",
-    "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DataWave 2026, a data competition run by the Bank of the Philippine Islands, where we finished in the top 5 of 200+ teams. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up.",
+    "description": "Working prototype of an intake and triage desk for data and AI requests, built with my team for BPI DataWave 2026, an AI hackathon run by the Bank of the Philippine Islands, where we finished in the top 5 of 200+ teams. Requesters describe what they need, the desk checks the request is complete and suggests a type and team, and a named reviewer makes the decision. The AI only suggests and drafts. All data in the demo is made up.",
     "problem": "Data and AI requests often reach the right team only after rounds of back-and-forth about what's missing.",
     "fix": "Our team built an intake desk that checks each request is complete and suggests a team, while a named reviewer still makes the final call.",
     "result": "Top 5",
@@ -358,7 +358,7 @@ export const projects: Project[] = [
     "github": "https://github.com/Koala3353/pop-portal",
     "preview": "https://koala3353.github.io/pop-portal/",
     "image": "/projects/pop-portal.webp",
-    "problem": "Student org treasurers were checking GCash, Maya and BDO receipt screenshots against their transaction history one by one.",
+    "problem": "Student org treasurers were checking payment screenshots from e-wallets and banks against their transaction history one by one.",
     "fix": "The portal now cross-checks those screenshots against the official transaction history automatically."
   },
   {
@@ -374,7 +374,7 @@ export const projects: Project[] = [
     "problem": "Celadon's annual Rose Sale took its orders through Google Forms, which made tracking them a chore.",
     "fix": "I replaced it with an online store whose orders sync live to the Google Sheet the team already used.",
     "result": "~850",
-    "resultLabel": "people ordered through it"
+    "resultLabel": "people used it"
   },
   {
     "slug": "ripe-fx",

@@ -20,7 +20,7 @@ export const story: { title: string; figure: string; body: string }[] = [
   {
     title: "Now",
     figure: "2 months",
-    body: "I joined **Ritual Matcha** in March 2026 as a sales ops intern, fixing the Google Sheets it ran on. They were on track to time out within a year, so I __proposed one database__ and *the founders put me in charge*. It went live in September, **about two months later**, with every record accounted for.",
+    body: "I joined **Ritual Matcha** in March 2026 as a sales ops intern, fixing the Google Sheets it ran on. By July I was __leading the move off them__, onto one database I'd proposed. It took **about two months** and went live in September with every record accounted for. *I'm now their systems consultant.*",
   },
   {
     title: "School",

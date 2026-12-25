@@ -33,15 +33,15 @@ export const ledger: {
     where: "Ritual Matcha · matcha supplier to 500+ cafés",
     before: "10+ spreadsheets",
     after: "One database",
-    note: "The dashboards took **2 minutes to load** and were on track to time out within a year. I was an intern, and *nobody had asked me to look into it*. I __proposed a replacement__, the founders put me in charge, and two months later the company ran on it, with **zero records lost**.",
+    note: "The dashboards took **2 minutes to load** and were on track to time out within a year. I was an intern and *nobody had asked me to look into it*, but I __took a plan to the founders__ anyway. They put me in charge of it. About two months later the company was running on the new system, with **zero records lost**.",
     short: "The dashboards were on track to time out within a year. As an intern, I __proposed a replacement__, the founders *put me in charge*, and we moved with **zero records lost**.",
   },
   {
-    what: "I pitched a portal, then led the team that built it",
+    what: "The portal I pitched became the camp's sign-up system",
     where: "LEADS · a 3-day student leadership camp",
     before: "Google Forms",
     after: "Custom portal",
-    note: "Sign-ups had always been a plain form. I __proposed a portal__ that takes people from application to room booking, and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
+    note: "People signed up on a plain form, and everything after that happened somewhere else. I __pitched one portal__ to carry them from application to room booking, then *led the 5 of us who built it*. The camp got **142 applicants**, its most ever and **67% more** than the year before.",
     short: "I __proposed a portal__ and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
   },
   {
@@ -53,11 +53,11 @@ export const ledger: {
     short: "I __pitched a store of its own__ and built it so every order still landed *in the sheet the team already used*. **About 850 people** used it.",
   },
   {
-    what: "I gave the event team one place to work from",
+    what: "The event team now works from one app",
     where: "TEDxAteneodeManilaU · an independently organized TEDx event",
     before: "Scattered files",
     after: "One team app",
-    note: "Student events here usually run on *shared sheets and folders*. I built __a dashboard app for the whole team__, with tasks, requests and contacts together. It's the **first one** our association has had, and I'm now leading **3 people** on the event's website.",
+    note: "Student events here usually run on *shared sheets and folders*. I built __a dashboard app for the whole team__ instead, with tasks, requests and contacts together. It's the **first one** our association has had, and I'm now leading **3 people** on the event's website.",
     short: "Student events here usually run on *shared sheets and folders*. I built __one app for the whole team__, the **first** our association has had.",
   },
   {
@@ -65,7 +65,7 @@ export const ledger: {
     where: "Ateneo Celadon · student organization of 800+ members",
     before: "No professional site",
     after: "Site and tools",
-    note: "Leading a **17-person department**, I built __the site, an applicant portal and a toolkit__ for project managers. I also made the **first link shortener** by *any student organization at Ateneo*.",
+    note: "I help run a **17-person department** there, and the organization had no proper site. I built __one with an applicant portal__ and a toolkit for project managers. I also made a link shortener, the **first** by *any student organization at Ateneo*.",
     short: "I led a **17-person department** and built __the site, an applicant portal and a project manager toolkit__, plus the **first link shortener** by *any Ateneo student organization*.",
   },
   {
@@ -73,7 +73,7 @@ export const ledger: {
     where: "GoRocky · men's health startup with German founders",
     before: "Sent by hand",
     after: "1,000+ a week",
-    note: "I __built a pipeline over SMS and chat__, so **1,000+ messages a week** go out *without anyone sending them*. I also built the financial model that leadership used to **approve a joint venture**.",
+    note: "These used to be sent by hand. The __pipeline I built over SMS and chat__ now does **1,000+ a week** *on its own*. In the same internship I put together the financial model that leadership used to **approve a joint venture**.",
     short: "I __built a pipeline over SMS and chat__, so messages go out *without anyone sending them*. I also built the financial model behind an **approved joint venture**.",
   },
 ];
@@ -81,27 +81,27 @@ export const ledger: {
 /** "How I work" on the About page: the habits behind the numbers, each with proof from the résumé. RichText markup. */
 export const traits: { title: string; body: string }[] = [
   {
-    title: "I look for what's broken",
-    body: "As an intern at Ritual Matcha, I noticed the dashboards took **2 minutes to load** and would likely start timing out within a year. *Nobody had assigned me that problem.* I brought it to the founders with a proposal, and __they put me in charge__.",
+    title: "I notice what's slow",
+    body: "The dashboards at Ritual Matcha took **2 minutes to load**, which wasn't an intern's problem to solve. *I looked into it anyway*, saw they'd likely start timing out within a year, and __went to the founders with a plan__.",
   },
   {
-    title: "I propose it, then see it through",
-    body: "The LEADS camp took applications through Google Forms until I __pitched a custom portal__ and led the team behind it. It drew **142 applicants, a record**. I did the same for the Rose Sale's online shop.",
+    title: "If I pitch it, I build it",
+    body: "The Rose Sale took orders on a Google Form until I __pitched an online shop__ and built it, and **about 850 people** used it. The LEADS camp's applicant portal went the same way, *with a team of 5*.",
   },
   {
-    title: "I bring people with me",
-    body: "I directed **44 people across 6 committees** for Recruitment Week and led a **17-person department**. I've also been __team leader in every case competition__ I've entered.",
+    title: "I'm usually leading the team",
+    body: "The biggest was Recruitment Week, with **44 people in 6 committees**. Case competition teams are much smaller, and __I've led every one__ I've been on.",
   },
   {
-    title: "I learn fast",
-    body: "I learned to pitch, negotiate and deliver by __running my own studio for five years__, with clients in **three countries**. At GoRocky I worked *directly with the German founders*.",
+    title: "I pick things up quickly",
+    body: "I learned to pitch and negotiate by __running my own studio__, with clients in **three countries**, *starting at 13*. At GoRocky I went from a financial model to an automation pipeline in one internship.",
   },
 ];
 
 /** "Work with me" on the home page, for client projects. Approved by Keene. */
 export const workWithMe = {
   title: "I also build systems for clients",
-  body: "For five years I ran my own dev studio, working with 30+ clients in the US, UK and Singapore, many of them repeat. I found, pitched and delivered every job myself. I closed the studio in 2026, but I still take on contract projects. If your team runs on spreadsheets that no longer agree, tell me about it.",
+  body: "I ran my own dev studio for five years and worked with 30+ clients in the US, UK and Singapore, many of whom came back. The studio closed in 2026, but I still take on contract projects. If your team's spreadsheets don't agree with each other anymore, tell me about it.",
   kinds: [
     "One database and web portal in place of a pile of spreadsheets",
     "Internal tools for orders, stock, bookings and applications",
@@ -125,9 +125,9 @@ export const now = {
  */
 export const caseStudies: { slug: string; blurb?: string; impact?: string; impactLabel?: string }[] = [
   { slug: "he-venue-explorer", impact: "152", impactLabel: "venue calendars in one search" },
-  { slug: "leads-applicant-portal", impact: "142", impactLabel: "applicants, a new record" },
+  { slug: "pop-portal" },
   { slug: "mahjong-leaderboard", impact: "1,000+", impactLabel: "games logged in 4 days" },
-  { slug: "celadon-rose-sale-system", impact: "~850", impactLabel: "people ordered through it" },
+  { slug: "kandama-market-entry-model" },
   { slug: "splurge" },
 ];
 
@@ -140,11 +140,11 @@ export const paths = [
     id: "consulting",
     title: "Systems consulting",
     kicker: "Finding what slows a team down and fixing it",
-    body: "I learn how a team works, propose what should replace the spreadsheets and forms, and stay until people are using it.",
+    body: "A team has outgrown its spreadsheets and forms. I work out what should replace them and stay until people are using it.",
     proof: [
       "Proposed and led Ritual Matcha's move off 10+ spreadsheets, with zero records lost",
       "Pitched and led the portal behind a record 142 applicants for the LEADS camp",
-      "Won and served 30+ clients in the US, UK and Singapore on my own",
+      "Found and served 30+ clients in the US, UK and Singapore on my own",
     ],
     work: ["rmc-platform", "leads-applicant-portal", "celadon-rose-sale-system", "celadon-website", "celadon-pm-toolkit"],
   },
@@ -164,7 +164,7 @@ export const paths = [
     id: "analysis",
     title: "Business analysis",
     kicker: "Process mapping, financial models and research",
-    body: "I work out the numbers behind a decision, then say what I'd do about it.",
+    body: "Someone has a decision to make. I work out the numbers, then say what I'd do.",
     proof: [
       "Built the financial model GoRocky's leadership used to approve a joint venture",
       "Top 5 of 200+ teams at BPI DataWave, with a desk that sorts data and AI requests",
@@ -183,21 +183,21 @@ export const answers: { ask: string; answer: string; more: string; see: string; 
   {
     ask: "Do you take initiative?",
     answer: "I propose the fix before anyone asks",
-    more: "I was an intern at Ritual Matcha when I told the founders __their spreadsheets were about to give out__. They *put me in charge* of the replacement. The sign-up portal for a student leadership camp and the online shop for a student flower sale also **started as my proposals**.",
+    more: "At Ritual Matcha I was only the intern when I told the founders __their spreadsheets were about to give out__, and that's how I ended up *in charge of replacing them*. A student leadership camp's sign-up portal and a flower sale's online shop **were my idea too**.",
     see: "Six places I did this",
     href: "#moves-title",
   },
   {
     ask: "Can you solve problems?",
-    answer: "8-minute deliveries now take 1",
-    more: "Checking in a delivery at Ritual Matcha used to take **8 minutes**. Purchase orders went from **a week to the same day**, and a payroll report at Amada from **a full day to under 20 minutes**. I __learn how the work is done first__, *then change it*.",
+    answer: "I find what's slow and fix it",
+    more: "I like to __see how the work gets done__ before I touch it. At Ritual Matcha, a purchase order used to take a week and now goes out **the same day**. At Amada, a payroll report that ate up *a whole working day* is done in **under 20 minutes**.",
     see: "Problems and what I built",
     href: "#work-title",
   },
   {
     ask: "Can you handle a lot at once?",
-    answer: "3.61 out of 4.00, through all of it",
-    more: "In March 2026 I had **two internships, my own business, a national semifinal and three student projects** in the same month. I'm still a __3x Dean's Lister__ in *Management Engineering, an honors program*.",
+    answer: "Two internships, a business and school at once",
+    more: "In March 2026 I had **two internships, my own business, a national semifinal and three student projects** in the same month. My grade average is __3.61 out of 4.00__, and I'm a 3x Dean's Lister in *Management Engineering, an honors program*.",
     see: "Everything on one timeline",
     href: "#once-title",
   },

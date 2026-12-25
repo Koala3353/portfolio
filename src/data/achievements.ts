@@ -30,7 +30,7 @@ export const achievementGroups: AchievementGroup[] = [
   {
     id: "case",
     title: "Case competitions",
-    subtitle: "Case competitions, a data competition and a hackathon, mostly as team leader.",
+    subtitle: "Case competitions and hackathons, mostly as team leader.",
     items: [
       {
         placement: "Top 5",
@@ -39,7 +39,7 @@ export const achievementGroups: AchievementGroup[] = [
         date: "Nov 2026",
         dateTime: "2026-11",
         description:
-          "Top 5 of 200+ teams in a data competition run by one of the largest banks in the Philippines. My team built a working intake and triage desk for data and AI requests. The result came with a job offer.",
+          "Top 5 of 200+ teams in an AI hackathon run by one of the largest banks in the Philippines. My team built a working intake and triage desk for data and AI requests. The result came with a job offer.",
         featured: true,
       },
       {
