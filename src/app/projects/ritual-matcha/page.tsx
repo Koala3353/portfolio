@@ -76,9 +76,7 @@ export default function RitualMatchaCaseStudy() {
       </PageHeader>
 
       <section aria-label="Before and after" className="container-page pb-24 md:pb-32">
-        <Reveal>
-          <RmcDiagram />
-        </Reveal>
+        <RmcDiagram />
       </section>
 
       <section aria-labelledby="how-title" className="container-page pb-24 md:pb-32">
@@ -88,9 +86,9 @@ export default function RitualMatchaCaseStudy() {
             How it <span className="em-serif">happened</span>
           </ScrollTitle>
         </div>
-        <ol className="case-steps">
+        <ol className="stack">
           {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} className="case-step">
+            <Reveal as="li" key={s.title} className="stack-card case-step">
               <span className="pt-1 font-mono text-sm text-subtle">0{i + 1}</span>
               <h3 className="font-display text-[clamp(1.75rem,2.8vw,2.375rem)] leading-[1.05]">{s.title}</h3>
               <p className="max-w-[60ch] text-lg leading-relaxed text-muted">{s.body}</p>

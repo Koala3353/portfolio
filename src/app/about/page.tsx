@@ -79,12 +79,12 @@ export default function AboutPage() {
             How I <span className="em-serif">work</span>
           </ScrollTitle>
         </div>
-        <ol className="grid grid-cols-1 border-t border-fg md:grid-cols-2">
+        <ol className="stack">
           {traits.map((t, i) => (
-            <Reveal as="li" key={t.title} delay={(i % 2) * 0.06} className="habit">
+            <Reveal as="li" key={t.title} className="stack-card habit-card">
               <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">{t.title}</h3>
-              <p className="mt-3 max-w-[52ch] leading-relaxed text-muted"><RichText text={t.body} /></p>
+              <h3 className="mt-4 font-display text-[clamp(2.25rem,5vw,4rem)] leading-none">{t.title}</h3>
+              <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted"><RichText text={t.body} /></p>
             </Reveal>
           ))}
         </ol>

@@ -8,15 +8,26 @@ import { useReducedMotion } from "motion/react";
  * (only one visible), so the line keeps the width of the longest and nothing shifts.
  * Screen readers get the full list once; reduced motion shows all three as plain text.
  */
-export default function CyclingWord({ words, interval = 2400 }: { words: readonly string[]; interval?: number }) {
+export default function CyclingWord({
+  words,
+  interval = 2400,
+  index,
+}: {
+  words: readonly string[];
+  interval?: number;
+  /** Show this phrase instead of cycling, for a line that follows the scroll. */
+  index?: number;
+}) {
   const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
+  const [auto, setI] = useState(0);
+  const held = index !== undefined;
+  const i = index ?? auto;
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || held) return;
     const id = setInterval(() => setI((n) => (n + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [reduce, words.length, interval]);
+  }, [reduce, held, words.length, interval]);
 
   const list = `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
 
