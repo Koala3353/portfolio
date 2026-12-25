@@ -1,98 +1,146 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll } from "motion/react";
-import Reveal from "@/components/Reveal";
+import { motion } from "motion/react";
 import RichText from "@/components/RichText";
-import { lanes, pagesSites, peak, years, type Entry } from "@/data/initiative";
+import { grades, pagesSites, peak, tracks, years } from "@/data/initiative";
 import { useScrollFx } from "@/lib/useMotionOk";
 
-const lastYear = (e: Entry) => (e.to === null ? Infinity : (e.to ?? e.from));
+const TOTAL = years.length * 12;
+const month = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return (y - years[0]) * 12 + m - 1;
+};
+const pct = (n: number) => `${((n / TOTAL) * 100).toFixed(2)}%`;
+const spoken = (ym: string) =>
+  new Date(`${ym}-15T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
-/**
- * Year by year, everything that ran side by side: what was new, and what was still going from before.
- * The line on the left fills as you scroll, and each year's squares count what was on at the time.
- */
+const ease = [0.22, 1, 0.36, 1] as const;
+const lane = { hide: {}, show: { transition: { staggerChildren: 0.07 } } };
+const row = { hide: {}, show: {} };
+const grow = { hide: { clipPath: "inset(0 100% 0 0 round 6px)" }, show: { clipPath: "inset(0 0% 0 0 round 6px)", transition: { duration: 0.8, ease } } };
+const pop = { hide: { scale: 0, rotate: 45 }, show: { scale: 1, rotate: 45, transition: { duration: 0.45, ease } } };
+const fade = { hide: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.5, delay: 0.1 } } };
+
+const rise = { hide: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } } };
+
+const thisYear = String(years.at(-1));
+const siteStats = [
+  { value: pagesSites.count, label: "live now" },
+  { value: pagesSites.started.filter((m) => m.at.startsWith(thisYear)).reduce((n, m) => n + m.n, 0), label: `started in ${thisYear}` },
+  { value: pagesSites.publicCode, label: "with public code" },
+];
+
+/** School, work, competitions and leadership as overlapping bars on one time axis, then the grades. */
 export default function AtOnce() {
-  const ref = useRef<HTMLOListElement>(null);
   const fx = useScrollFx();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 65%", "end 65%"] });
-
   return (
     <>
-      <Reveal className="pages-count">
-        <p className="pages-num">{pagesSites.count}</p>
-        <p className="pages-text">
-          <span className="font-medium text-fg">websites live on GitHub Pages</span>, including student organization
-          portals, tools I use myself and this portfolio. The code for {pagesSites.publicCode} of them is public.
-        </p>
-        <p className="pages-dots" aria-hidden="true">
-          {Array.from({ length: pagesSites.count }, (_, i) => (
-            <span key={i} />
+      <div className="once">
+        <div className="once-years" aria-hidden="true">
+          {years.map((y) => (
+            <span key={y}>{y}</span>
           ))}
-        </p>
-      </Reveal>
-      <div className="yr-heads" aria-hidden="true">
-        {lanes.map((l) => (
-          <span key={l.label}>{l.label}</span>
+        </div>
+        {tracks.map((t) => (
+          <div key={t.label} className="once-track">
+            <div className="once-head">
+              <h3 className="font-medium">{t.label}</h3>
+              <p className="mt-1 text-sm leading-snug text-muted">{t.summary}</p>
+            </div>
+            <motion.ul
+              className="once-lane"
+              variants={lane}
+              initial="hide"
+              animate={fx ? undefined : "show"}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+            >
+              <li aria-hidden="true" className="once-peak" style={{ left: pct(month(peak.at)), width: pct(1) }} />
+              {t.items.map((b) => {
+                const from = month(b.start);
+                const event = b.end === undefined;
+                const to = event ? from + 1 : b.end ? month(b.end) + 1 : TOTAL;
+                // Long bars carry their name; short ones have it alongside, on the side with room
+                const inside = !event && to - from >= 36;
+                const right = !inside && from < 24;
+                return (
+                  <motion.li key={b.name} variants={row} className="once-row">
+                    {event ? (
+                      <motion.span variants={pop} className="once-dot" style={{ left: pct(from + 0.5) }} />
+                    ) : (
+                      <motion.span
+                        variants={grow}
+                        className="once-bar"
+                        data-now={b.end === null ? "" : undefined}
+                        style={{ left: pct(from), width: pct(to - from) }}
+                      />
+                    )}
+                    <motion.span
+                      variants={fade}
+                      className="once-name"
+                      data-in={inside ? "" : undefined}
+                      style={inside ? { left: pct(from) } : right ? { left: pct(to) } : { right: pct(TOTAL - from) }}
+                    >
+                      {b.name}
+                    </motion.span>
+                    <span className="sr-only">
+                      , {spoken(b.start)}
+                      {event ? "" : ` to ${b.end ? spoken(b.end) : "now"}`}
+                    </span>
+                  </motion.li>
+                );
+              })}
+            </motion.ul>
+          </div>
         ))}
-      </div>
-      <ol ref={ref} className="yrs">
-        <li aria-hidden="true" className="yr-line">
-          <motion.span style={fx ? { scaleY: scrollYProgress } : undefined} />
-        </li>
-        {years.map((y) => {
-          const cells = lanes.map((l) => ({
-            label: l.label,
-            fresh: l.entries.filter((e) => e.from === y),
-            still: l.entries.filter((e) => e.from < y && lastYear(e) >= y),
-          }));
-          const fresh = cells.reduce((n, c) => n + c.fresh.length, 0);
-          const still = cells.reduce((n, c) => n + c.still.length, 0);
-          return (
-            <li key={y} className="yr">
-              <div className="yr-side">
-                <h3 className="yr-num">{y}</h3>
-                <p className="yr-dots" aria-hidden="true">
-                  {Array.from({ length: fresh + still }, (_, i) => (
-                    <span key={i} data-new={i >= still ? "" : undefined} />
-                  ))}
-                </p>
-              </div>
-              <Reveal className="yr-cells">
-                {cells.map((c) => (
-                  <div key={c.label} className="yr-cell" data-empty={c.fresh.length + c.still.length ? undefined : ""}>
-                    <h4 className="yr-label">{c.label}</h4>
-                    {c.fresh.length > 0 && (
-                      <ul className="grid gap-2.5">
-                        {c.fresh.map((e) => (
-                          <li key={e.name}>
-                            {e.big && <span className="yr-big">{e.big}</span>}
-                            <span className="yr-name">{e.name}</span>
-                            {e.note && <span className="yr-note">{e.note}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {c.still.length > 0 && (
-                      <p className="yr-still">
-                        <span className="sr-only">Still going: </span>
-                        <span aria-hidden="true">+ </span>
-                        {c.still.map((e) => e.name).join(", ")}
-                      </p>
-                    )}
-                  </div>
+        <div className="once-track">
+          <div className="once-head">
+            <h3 className="font-medium">Websites on GitHub Pages</h3>
+            <p className="mt-1 text-sm leading-snug text-muted">One square for each site, in the month I started it</p>
+            <dl className="once-stats">
+              {siteStats.map((x) => (
+                <div key={x.label}>
+                  <dt>{x.label}</dt>
+                  <dd>{x.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <motion.div
+            className="once-lane once-sites"
+            aria-hidden="true"
+            variants={lane}
+            initial="hide"
+            animate={fx ? undefined : "show"}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            <span className="once-peak" style={{ left: pct(month(peak.at)), width: pct(1) }} />
+            {pagesSites.started.map((m) => (
+              <motion.span key={m.at} variants={rise} className="once-stack" style={{ left: pct(month(m.at)), width: pct(1) }}>
+                {Array.from({ length: m.n }, (_, i) => (
+                  <span key={i} />
                 ))}
-              </Reveal>
-            </li>
-          );
-        })}
-      </ol>
-      <Reveal className="yr-peak">
-        <p>
-          <span className="font-mono text-sm text-accent">{peak.label}.</span> <RichText text={peak.body} />
+              </motion.span>
+            ))}
+          </motion.div>
+        </div>
+        <p className="once-note">
+          <span className="once-key" aria-hidden="true" />
+          <span>
+            <span className="font-mono text-sm text-accent">{peak.label}.</span> <RichText text={peak.body} />
+          </span>
         </p>
-      </Reveal>
+      </div>
+
+      <dl className="grade-strip">
+        {grades.map((g) => (
+          <div key={g.value}>
+            <dt className="order-2 mt-3 text-sm leading-relaxed text-muted">{g.label}</dt>
+            <dd className="order-1 font-display text-[clamp(2.5rem,4.6vw,4rem)] leading-none tabular">{g.value}</dd>
+          </div>
+        ))}
+      </dl>
     </>
   );
 }

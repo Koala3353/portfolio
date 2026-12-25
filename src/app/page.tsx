@@ -128,7 +128,7 @@ export default function HomePage() {
         <div className="section-head">
           <p className="status-line">2021 to now</p>
           <ScrollTitle slide id="once-title">
-            School, clients and competitions, <span className="em-serif">year by year</span>
+            School, clients and competitions, <span className="em-serif">side by side</span>
           </ScrollTitle>
           <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted">
             I freelanced, competed and ran student teams while studying, and my grades held up.

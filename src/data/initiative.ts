@@ -1,68 +1,60 @@
 /**
- * The year-by-year section on the home page. Facts come from the résumé, src/data/experience.ts,
- * src/data/about.ts and src/data/achievements.ts. Years are enough: `to` is left out for one-year items
- * and null for things still going.
+ * The overlapping timeline on the home page: what ran in parallel, by month.
+ * Facts come from the résumé, src/data/experience.ts, src/data/about.ts and src/data/achievements.ts.
+ * `end: null` means still going; no `end` means a single event, drawn as a marker.
+ * Names sit to the left of their bar, so keep the ones that start before 2025 under about 24 characters.
  */
-export type Entry = {
-  name: string;
-  /** A short result or context, shown after the name. */
-  note?: string;
-  /** A figure worth showing large (grades). */
-  big?: string;
-  from: number;
-  to?: number | null;
-};
-export type Lane = { label: string; entries: Entry[] };
+export type Item = { name: string; start: string; end?: string | null };
+export type Track = { label: string; summary: string; items: Item[] };
 
 export const years = [2021, 2022, 2023, 2024, 2025, 2026];
 
-export const lanes: Lane[] = [
+export const tracks: Track[] = [
   {
     label: "School",
-    entries: [
-      { name: "Honors class", note: "every year of high school", from: 2021, to: 2025 },
-      { big: "96.17%", name: "high school average", note: "top 4 of the batch", from: 2025 },
-      { name: "Director's List", note: "top 150 Ateneo applicants", from: 2025 },
-      { name: "Archer Achiever", note: "top 100 at De La Salle", from: 2025 },
-      { big: "3.61", name: "out of 4.00 at Ateneo", note: "2x Dean's Lister, honors program", from: 2026 },
+    summary: "Honors class, then an honors program at Ateneo",
+    items: [
+      { name: "High school honors class", start: "2021-01", end: "2025-06" },
+      { name: "Ateneo, Management Engineering", start: "2025-07", end: null },
     ],
   },
   {
     label: "Clients and jobs",
-    entries: [
-      { name: "Klick n Code", note: "my own studio, started at 13", from: 2021, to: 2026 },
-      { name: "BetDEX Labs", note: "contract", from: 2022 },
-      { name: "TLB Kitchen", note: "client for over a year", from: 2024, to: 2025 },
-      { name: "Primer Group", note: "internship", from: 2025 },
-      { name: "Amada and Horsepower", note: "payroll automation", from: 2025 },
-      { name: "GoRocky", note: "growth internship", from: 2026 },
-      { name: "Ritual Matcha", note: "intern, then consultant", from: 2026, to: null },
+    summary: "My own studio from age 13, then internships and consulting",
+    items: [
+      { name: "Klick n Code, my own studio", start: "2021-03", end: "2026-04" },
+      { name: "BetDEX Labs", start: "2022-06", end: "2022-07" },
+      { name: "TLB Kitchen", start: "2024-06", end: "2025-08" },
+      { name: "Horsepower Contractors", start: "2025-04", end: "2025-05" },
+      { name: "Primer Group internship", start: "2025-05", end: "2025-06" },
+      { name: "Amada Corporation", start: "2025-06", end: "2025-07" },
+      { name: "GoRocky internship", start: "2026-01", end: "2026-04" },
+      { name: "Ritual Matcha", start: "2026-03", end: null },
     ],
   },
   {
     label: "Competitions",
-    entries: [
-      { name: "1st in the Philippines", note: "FIRST LEGO League robotics", from: 2024 },
-      { name: "7th in Norway", note: "robotics, European open", from: 2024 },
-      { name: "5th in the Philippines", note: "robotics", from: 2025 },
-      { name: "Top 25", note: "Nestlé ACTS", from: 2025 },
-      { name: "2 bounties won", note: "Ship or Be Shipped hackathon", from: 2025 },
-      { name: "Top 5 of 200+", note: "BPI DataWave, with a job offer", from: 2026 },
-      { name: "Top 24 of 5,000+", note: "L'Oréal Brandstorm", from: 2026 },
-      { name: "Top 4% worldwide", note: "Case Consilium", from: 2026 },
-      { name: "1st runner-up", note: "FUSION", from: 2026 },
+    summary: "Robotics, hackathons and case competitions, plus Top 5 of 200+ at BPI DataWave in 2026",
+    items: [
+      { name: "National robotics, 1st", start: "2024-02" },
+      { name: "Robotics in Norway, 7th", start: "2024-05" },
+      { name: "National robotics, 5th", start: "2025-02" },
+      { name: "Nestlé ACTS, Top 25", start: "2025-10" },
+      { name: "Ship or Be Shipped, 2 bounties", start: "2025-12" },
+      { name: "L'Oréal Brandstorm, Top 24", start: "2026-03" },
+      { name: "FUSION, 1st runner-up", start: "2026-08" },
+      { name: "Case Consilium, top 4%", start: "2026-09" },
     ],
   },
   {
-    label: "Teams and organizations",
-    entries: [
-      { name: "Robotics team", from: 2023, to: 2025 },
-      { name: "Student council", note: "plus a club presidency", from: 2024, to: 2025 },
-      { name: "Ateneo Celadon", note: "from committee member to associate vice president", from: 2025, to: null },
-      { name: "Scholars' Week", note: "logistics head", from: 2025, to: 2026 },
-      { name: "Recruitment Week", note: "led 44 people", from: 2026 },
-      { name: "LEADS camp", note: "led recruitment", from: 2026, to: null },
-      { name: "TEDx", note: "web development head", from: 2026, to: null },
+    label: "Student leadership",
+    summary: "Robotics team and student council, then organizations at Ateneo",
+    items: [
+      { name: "Robotics, clubs", start: "2023-06", end: "2025-06" },
+      { name: "Ateneo Celadon", start: "2025-09", end: null },
+      { name: "Ateneo Gabay, Scholars' Week", start: "2025-11", end: "2026-04" },
+      { name: "LEADS leadership camp", start: "2026-09", end: null },
+      { name: "TEDxAteneodeManilaU", start: "2026-11", end: null },
     ],
   },
 ];
@@ -71,10 +63,36 @@ export const lanes: Lane[] = [
  * Sites published with GitHub Pages under Koala3353, each checked as loading on 2026-12-25
  * (24 public repos, 6 private; only the count is shown). Update by hand when it grows.
  */
-export const pagesSites = { count: 30, publicCode: 24 };
+export const pagesSites = {
+  count: 30,
+  publicCode: 24,
+  /** How many were started in each month (when the repo was created). */
+  started: [
+    { at: "2024-02", n: 1 },
+    { at: "2024-07", n: 4 },
+    { at: "2025-11", n: 2 },
+    { at: "2025-12", n: 2 },
+    { at: "2026-02", n: 3 },
+    { at: "2026-06", n: 3 },
+    { at: "2026-07", n: 4 },
+    { at: "2026-08", n: 3 },
+    { at: "2026-09", n: 1 },
+    { at: "2026-10", n: 2 },
+    { at: "2026-11", n: 4 },
+    { at: "2026-12", n: 1 },
+  ],
+};
 
-/** The busiest month. */
+/** The busiest month, marked down the whole chart. */
 export const peak = {
+  at: "2026-03",
   label: "March 2026",
   body: "In one month I had **two internships**, my own studio, a **national semifinal** and **three student event teams**, on top of my *first year at Ateneo*.",
 };
+
+export const grades = [
+  { value: "3.61", label: "grade average out of 4.00 at Ateneo, and 2x Dean's Lister" },
+  { value: "96.17%", label: "high school average, top 4 of the batch" },
+  { value: "Top 150", label: "of Ateneo's entrance exam takers, on the Director's List" },
+  { value: "Top 100", label: "in De La Salle University's entrance exam, as an Archer Achiever" },
+];
