@@ -170,7 +170,7 @@ export default function HomePage() {
       <section aria-labelledby="work-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head md:flex md:items-end md:justify-between md:gap-10">
           <div>
-            <p className="status-line">{projects.length} projects since 2021</p>
+            <p className="status-line">A few of the {projects.length} on this site</p>
             <ScrollTitle slide id="work-title">
               Selected work
             </ScrollTitle>

@@ -176,7 +176,7 @@ function Bars({ items, rows, unit, slide, active, ghost = false }: { items: Item
                 )}
                 <span className="sr-only">
                   , {monthName(from)}
-                  {event ? "" : ` to ${b.end ? monthName(to - 1) : "now"}`}
+                  {event || to - from === 1 ? "" : ` to ${b.end ? monthName(to - 1) : "now"}`}
                   {b.gloss && `. ${b.gloss.head}. ${b.gloss.text}`}
                 </span>
               </>

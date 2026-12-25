@@ -423,12 +423,14 @@ html.lenis, html.lenis body { height: auto; }
 /* Small phones: the headline only, and no GitHub row, so the bars keep enough height for their names */
 @media (width < 700px) and (height < 740px) { .trip-now .gloss { height: 2.4rem; padding-block: 0; } .trip-now :is(.gloss-text, .gloss-name) { display: none; } .trip-now .gloss-head { font-size: 1.25rem; } .trip .trip-lane-sites { display: none; } }
 /* The bar being explained */
-.trip-bars li[data-on] { z-index: 1; & .trip-bar { box-shadow: 0 0 0 2px var(--hue), inset 4px 0 0 var(--hue); } & .trip-dot { scale: 1.5; } & .trip-name { font-weight: 600; } }
+.trip-bars li[data-on] { z-index: 1; & .trip-bar { box-shadow: 0 0 0 2px var(--hue), inset 4px 0 0 var(--hue); } & .trip-dot { scale: 1.5; } & .trip-name { font-weight: 600; color: var(--fg); } }
+.trip-bars li:not([data-on]) .trip-name:not([data-in]) { color: var(--muted); }
 .trip-month { font-family: var(--font-display); font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; transition: color 200ms; }
 .trip-month[data-peak] { color: var(--accent); }
 .trip-count { font-size: 0.875rem; color: var(--muted); }
 .trip-chart { --side: 0rem; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; @media (width >= 900px) { --side: 12rem; } }
-.trip-window { position: relative; flex: 1; min-height: 0; overflow: hidden; margin-left: var(--side); }
+.trip-window { position: relative; flex: 1; min-height: 0; overflow: hidden; margin-left: var(--side); mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+.trip-axis .trip-window { mask-image: none; }
 .trip-canvas { position: relative; height: 100%; will-change: transform; }
 .trip-axis { display: flex; height: 1.7rem; border-bottom: 1px solid var(--fg); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); & span { position: absolute; top: 0; padding-left: 0.5rem; } }
 .trip-lane { position: relative; flex: var(--rows, 2) 1 1.6rem; @media (width >= 900px) { flex-basis: 0; } min-height: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
