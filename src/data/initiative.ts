@@ -171,7 +171,7 @@ export const repoStarts = repoMonths.map((at) => {
 export const peak = {
   at: "2026-03",
   label: "March 2026",
-  body: "In one month I had **two internships**, my own studio, a **national semifinal** and **three student event teams**, on top of my *first year at Ateneo*.",
+  body: "In one month I had **two internships**, my own business, a **national semifinalist** spot at L'Oréal Brandstorm and **three student org projects**, on top of my first year in *Ateneo's most prestigious and hardest course*.",
 };
 
 export const grades = [
