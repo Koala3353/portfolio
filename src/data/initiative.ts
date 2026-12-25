@@ -26,7 +26,7 @@ export const tracks: Track[] = [
     items: [
       { name: "High school honors class", start: "2021-01", end: "2025-06", row: 1 },
       { name: "Ateneo, Management Engineering", start: "2025-07", end: null, row: 1,
-        gloss: { head: "An honors degree program", text: "It combines business with math and operations. I'm a 3x Dean's Lister in it." } },
+        gloss: { head: "An honors degree program", text: "Ateneo calls it its most prestigious undergraduate program, and about half of each batch finishes. I'm a 3x Dean's Lister in it." } },
       { name: "Director's List, top 150", start: "2025-03", row: 2,
         gloss: { head: "Top 150 in the entrance exam", text: "Ateneo is one of the Philippines' top universities. This list goes to 150 of the people who take its exam." } },
       { name: "Archer Achiever, top 100", start: "2025-05", row: 3,
@@ -193,7 +193,7 @@ export const repoStarts = repoMonths.map((at) => {
 export const peak = {
   at: "2026-03",
   label: "March 2026",
-  body: "In one month I had **two internships**, my own business, a **national semifinalist** spot at L'Oréal Brandstorm and **three student org projects**, on top of my first year in *Ateneo's most prestigious and hardest course*.",
+  body: "In one month I had **two internships**, my own business, a **national semifinalist** spot at L'Oréal Brandstorm and **three student org projects**, on top of my first year in the program *Ateneo itself calls its most prestigious*. Only about half of each starting batch graduates from it.",
 };
 
 /**
@@ -229,6 +229,16 @@ export const TOTAL = years.length * 12;
 export const glosses = tracks
   .flatMap((t) => t.items.flatMap((b) => (b.gloss ? [{ ...b.gloss, name: b.name, type: t.type, from: month(b.start) }] : [])))
   .sort((a, b) => a.from - b.from);
+/** The ones phones show first, before the full timeline is opened. */
+export const shortList = [
+  "Klick n Code, my own studio",
+  "FIRST LEGO League Open European Championship, 7th",
+  "GoRocky internship",
+  "L'Oréal Brandstorm, Top 24",
+  "Recruitment Week, project manager",
+  "Ritual Matcha, systems consultant",
+  "BPI DataWave, Top 5",
+];
 /** "March 2026", from a month index. */
 export const monthName = (i: number) =>
   new Date(Date.UTC(years[0], i, 15)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });

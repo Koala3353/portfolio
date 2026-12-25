@@ -152,18 +152,53 @@ export default function HomePage() {
         </ScrollIn>
       </section>
 
-      {/* All at once: the load he carried, and the grades that held */}
-      <section aria-labelledby="once-title" className="container-page pb-24 md:pb-32">
-        <div className="section-head">
-          <p className="status-line">2021 to now</p>
-          <ScrollTitle slide id="once-title">
-            School, clients and competitions, <span className="em-serif">side by side</span>
+      <WordBand words={["systems consulting", "systems operations", "business analysis"]} />
+
+      {/* The three lanes, as doors */}
+      <section aria-labelledby="paths-title" className="container-page pb-24 md:pb-32">
+        <Reveal className="section-head">
+          <p className="status-line">Open to remote work</p>
+          <ScrollTitle slide id="paths-title">
+            Roles I&apos;m <span className="em-serif">looking</span>{" "}for
           </ScrollTitle>
-          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted">
-            My clients, competitions and student teams all happened around school. The grades are at the end.
+          <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
+            Pick one to see the work I&apos;ve already done in it.
           </p>
+        </Reveal>
+        <LaneTabs lanes={lanes} />
+        <Link
+          href="/services"
+          className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
+        >
+          What I can do for your team <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </section>
+
+      {/* Work with me: client projects, second audience */}
+      <section aria-labelledby="clients-title" className="container-page pb-24 md:pb-32">
+        <ScrollIn>
+        <div className="clients">
+          <div>
+            <p className="status-line">For businesses</p>
+            <ScrollTitle slide id="clients-title">
+              {workWithMe.title}
+            </ScrollTitle>
+            <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">{workWithMe.body}</p>
+            <Link href="/contact" className="btn btn-primary mt-8">
+              Start a project
+              <BtnArrow />
+            </Link>
+          </div>
+          <ul className="clients-list">
+            {workWithMe.kinds.map((k, i) => (
+              <li key={k}>
+                <span className="font-mono text-xs text-subtle">0{i + 1}</span>
+                <span>{k}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <AtOnce />
+        </ScrollIn>
       </section>
 
       {/* Selected work: real screenshots, one figure each */}
@@ -253,27 +288,18 @@ export default function HomePage() {
 
       </section>
 
-
-      <WordBand words={["systems consulting", "systems operations", "business analysis"]} />
-
-      {/* The three lanes, as doors */}
-      <section aria-labelledby="paths-title" className="container-page pb-24 md:pb-32">
-        <Reveal className="section-head">
-          <p className="status-line">Open to remote work</p>
-          <ScrollTitle slide id="paths-title">
-            Roles I&apos;m <span className="em-serif">looking</span>{" "}for
+      {/* All at once: the load he carried, and the grades that held */}
+      <section aria-labelledby="once-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">2021 to now</p>
+          <ScrollTitle slide id="once-title">
+            School, clients and competitions, <span className="em-serif">side by side</span>
           </ScrollTitle>
-          <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-            Pick one to see the work I&apos;ve already done in it.
+          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted">
+            My clients, competitions and student teams all happened around school. The grades are at the end.
           </p>
-        </Reveal>
-        <LaneTabs lanes={lanes} />
-        <Link
-          href="/services"
-          className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
-        >
-          What I can do for your team <ArrowRight aria-hidden className="size-4" />
-        </Link>
+        </div>
+        <AtOnce />
       </section>
 
       {/* Competitions: photos from the stage */}
@@ -296,33 +322,6 @@ export default function HomePage() {
         >
           Every competition result <ArrowRight aria-hidden className="size-4" />
         </Link>
-      </section>
-
-      {/* Work with me: client projects, second audience */}
-      <section aria-labelledby="clients-title" className="container-page pb-24 md:pb-32">
-        <ScrollIn>
-        <div className="clients">
-          <div>
-            <p className="status-line">For businesses</p>
-            <ScrollTitle slide id="clients-title">
-              {workWithMe.title}
-            </ScrollTitle>
-            <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">{workWithMe.body}</p>
-            <Link href="/contact" className="btn btn-primary mt-8">
-              Start a project
-              <BtnArrow />
-            </Link>
-          </div>
-          <ul className="clients-list">
-            {workWithMe.kinds.map((k, i) => (
-              <li key={k}>
-                <span className="font-mono text-xs text-subtle">0{i + 1}</span>
-                <span>{k}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        </ScrollIn>
       </section>
 
       {/* Close: a big serif line and the email in a big pill */}

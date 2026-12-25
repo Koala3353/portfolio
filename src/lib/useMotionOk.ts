@@ -29,6 +29,19 @@ export const useMotionOk = () => useMedia(MOTION, true);
 /** Whether a section may pin itself and play as slides. Starts false, so the server sends the plain list. */
 export const usePinOk = () => useMedia(PINNED, false);
 
+const PHONE = "(max-width: 699px)";
+/** Phone width. Starts false, so the server sends the wide version. */
+export const usePhone = () =>
+  useSyncExternalStore(
+    (cb) => {
+      const mq = matchMedia(PHONE);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => matchMedia(PHONE).matches,
+    () => false,
+  );
+
 /** Whether content may tilt, slide or fade with the scroll. On every screen size; false with reduced motion (or ?flat). */
 export const useScrollFx = () => useMedia(MOTION, true);
 

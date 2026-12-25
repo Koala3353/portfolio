@@ -12,7 +12,7 @@ export const availability = {
   short: "Student until 2029, taking remote work now, up to 20 hours a week",
   rows: [
     { label: "Studying", text: "Management Engineering at Ateneo de Manila University, graduating in 2029." },
-    { label: "Taking now", text: "Part-time remote roles, internships and contract projects, up to 20 hours a week. Full-time from 2029." },
+    { label: "Taking now", text: "Part-time remote roles, internships and contract projects. The 20 hours a week are on top of school and everything I'm already doing. Full-time from 2029." },
     { label: "Overlap", text: "I'm in Manila (UTC+8), so I share the whole Singapore and Australian working day, UK mornings, and US Eastern mornings, which are my evenings." },
     { label: "Getting paid", text: "I work as an independent contractor and get paid by international bank transfer or GCash, a Philippine mobile wallet." },
   ],

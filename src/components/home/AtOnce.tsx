@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import RichText from "@/components/RichText";
 import { examResults, glosses, grades, peak } from "@/data/initiative";
-import { usePinOk } from "@/lib/useMotionOk";
+import { usePhone, usePinOk } from "@/lib/useMotionOk";
+import ShortTimeline from "./ShortTimeline";
 import Timeline from "./Timeline";
 import TimelineChart from "./TimelineChart";
 import TimelineKey from "./TimelineKey";
@@ -11,10 +13,21 @@ import TimelineKey from "./TimelineKey";
 /** The timeline, then the busiest month, the entrance exam results and the grades. */
 export default function AtOnce() {
   const pin = usePinOk();
+  const phone = usePhone();
+  const [full, setFull] = useState(false);
+  const short = phone && !full;
   return (
     <>
-      <TimelineKey />
-      {pin ? (
+      <div className={short ? "flex flex-col" : undefined}>
+      {phone && (
+        <button type="button" className={`btn btn-secondary ${short ? "order-1 mt-6 self-start" : "mb-6"}`} aria-expanded={full} onClick={() => setFull(!full)}>
+          {full ? "Show the short version" : "See the full timeline"}
+        </button>
+      )}
+      {!short && <TimelineKey />}
+      {short ? (
+        <ShortTimeline />
+      ) : pin ? (
         <Timeline />
       ) : (
         <>
@@ -30,6 +43,7 @@ export default function AtOnce() {
           </ul>
         </>
       )}
+      </div>
       <Reveal className="once-after">
         <p className="once-note">
           <span className="once-key" aria-hidden="true" />

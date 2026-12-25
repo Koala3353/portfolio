@@ -25,7 +25,7 @@ export const story: { title: string; figure: string; body: string }[] = [
   {
     title: "School",
     figure: "3.61",
-    body: "I study **Management Engineering** at Ateneo de Manila University, an honors program open only to the **top 10%** of entrance exam takers. It mixes business with decision science, and it's why I __learn how a team works before I change anything__. My grade average is **3.61 out of 4.00**.",
+    body: "I study **Management Engineering** at Ateneo de Manila University, an honors program open only to the **top 15%** of entrance exam takers. Only *about half of each batch* graduates from it. It mixes business with decision science, and it's why I __learn how a team works before I change anything__. My grade average is **3.61 out of 4.00**.",
   },
   {
     title: "Outside work",
