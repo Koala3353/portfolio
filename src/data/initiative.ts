@@ -103,7 +103,7 @@ export const tracks: Track[] = [
       { name: "Ateneo Gabay, logistics head", start: "2025-11", end: "2026-04", row: 5 },
       { name: "ME Association, recruitment", start: "2026-06", end: "2026-10", row: 8 },
       { name: "Celadon, Associate VP", start: "2026-06", end: null, row: 1,
-        gloss: { head: "The highest role in the department", text: "An associate vice president runs a whole department of the organization. Mine had 17 people." } },
+        gloss: { head: "Second-highest role in the department", text: "An associate vice president runs a whole department of the organization. Mine had 17 people." } },
       { name: "Recruitment Week, project manager", start: "2026-06", end: "2026-09", row: 7,
         gloss: { head: "The highest role on the project", text: "A project manager here answers for all of it. I directed 44 people in 6 committees, and 832 members joined." } },
       { name: "Jade Business Summit, team head", start: "2026-07", end: null, row: 2 },
