@@ -25,7 +25,7 @@ const tones = ["sage", "slate", "clay"] as const;
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader status="For recruiters, in 30 seconds" title="What I'd bring to your team" intro={recruiterSummary}>
+      <PageHeader status="For recruiters" title="What I'd bring to your team" intro={recruiterSummary}>
         <div className="flex flex-wrap gap-3">
           <a href={site.resume} download className="btn btn-primary">
             <DownloadSimple aria-hidden />
@@ -42,9 +42,9 @@ export default function ServicesPage() {
       {/* What kind of hire: the first thing a recruiter asks */}
       <section id="availability" aria-labelledby="avail-title" className="container-page scroll-mt-28 pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">Availability</p>
+          <p className="status-line">Hours and pay</p>
           <ScrollTitle id="avail-title">
-            What I can take on <span className="em-serif">now</span>
+            When I&apos;m <span className="em-serif">available</span>
           </ScrollTitle>
         </div>
         <Reveal>
@@ -62,9 +62,9 @@ export default function ServicesPage() {
       {/* Proof first: four numbers from the résumé */}
       <section aria-labelledby="facts-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">The short version</p>
+          <p className="status-line">From my résumé</p>
           <ScrollTitle id="facts-title">
-            Four numbers from my <span className="em-serif">résumé</span>
+            Results so <span className="em-serif">far</span>
           </ScrollTitle>
         </div>
         <dl className="fact-strip">
@@ -101,7 +101,7 @@ export default function ServicesPage() {
           <div>
             <p className="status-line">{lookingFor.workMode}</p>
             <ScrollTitle id="bring">
-              Three things I can <span className="em-serif">own</span>
+              What I can <span className="em-serif">do</span>{" "}for you
             </ScrollTitle>
           </div>
           <p className="mt-4 max-w-[40ch] text-muted md:mt-0">{lookingFor.headline}</p>
@@ -129,9 +129,9 @@ export default function ServicesPage() {
       <section aria-labelledby="why" className="container-page pb-24 md:pb-32">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-16">
           <div className="md:sticky md:top-28 md:self-start">
-            <p className="status-line">Why me</p>
+            <p className="status-line">How I work</p>
             <ScrollTitle id="why">
-              Why work <span className="em-serif">with</span>{" "}me
+              What I&apos;m like to <span className="em-serif">work</span>{" "}with
             </ScrollTitle>
             <Link href="/experience" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline">
               See every role <ArrowRight aria-hidden className="size-4" />

@@ -1,5 +1,5 @@
 export const recruiterSummary =
-  "I spot what slows a team down, propose the fix, and lead it until people are using it. I'm looking for a remote role in tech consulting, systems operations or business analysis.";
+  "I find what slows a team down, propose a fix and lead the work until people are using it. I'm looking for a remote role in tech consulting, systems operations or business analysis.";
 
 export const lookingFor = {
   headline: "Open to remote roles in tech consulting, systems operations and business analysis.",
@@ -31,7 +31,7 @@ export const services: Service[] = [
       "I learn how your team works, propose what should change, and lead the change. At Ritual Matcha I proposed and led the move off 10+ Google Sheets, delivered in about 2 months with zero data lost.",
     highlights: [
       "Mapping a process before changing it",
-      "Proposals founders can say yes to",
+      "Taking a proposal to the founders",
       "Migrations checked record by record",
       "Access by role, and handover notes",
     ],
@@ -50,7 +50,7 @@ export const services: Service[] = [
   {
     title: "Business analysis",
     description:
-      "I turn a messy question into numbers a team can decide with. GoRocky's leadership approved a joint venture using the financial model I built, and I've led case teams into national and international semifinals.",
+      "I work out the numbers behind a decision. GoRocky's leadership approved a joint venture using the financial model I built, and I've led case teams into national and international semifinals.",
     highlights: [
       "Financial modeling",
       "Market research and entry strategy",
@@ -62,9 +62,9 @@ export const services: Service[] = [
 
 export const reasons = [
   {
-    title: "I don't wait to be asked",
+    title: "I speak up early",
     description:
-      "If I see a process that needs fixing, I'll tell you, show you a better way and offer to lead it. That's how I went from intern to running Ritual Matcha's systems.",
+      "If I see a process that needs fixing, I'll say so and offer to lead the fix. That's how I went from intern to running Ritual Matcha's systems.",
   },
   {
     title: "I start with the people",
@@ -74,7 +74,7 @@ export const reasons = [
   {
     title: "I see it through",
     description:
-      "I can also build the fix, document it, and hand it over so your team can run it without me. I've done that for 30+ clients in the US, UK and Singapore, the first of them when I was 13.",
+      "I build the fix, document it and hand it over so your team can run it without me. I've done that for 30+ clients in the US, UK and Singapore, the first of them when I was 13.",
   },
 ];
 

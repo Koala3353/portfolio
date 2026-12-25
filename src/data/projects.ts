@@ -51,7 +51,7 @@ export const eras: { year: string; label?: string; subtitle: string }[] = [
   },
   {
     "year": "2021",
-    "label": "Where it all began",
+    "label": "First paid work",
     "subtitle": "Taught myself Java and built my first paid Discord bots."
   }
 ];

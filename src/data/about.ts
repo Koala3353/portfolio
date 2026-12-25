@@ -8,7 +8,7 @@ export type EducationItem = {
 };
 
 export const aboutIntro =
-  "I look for what slows a team down, propose something better, and lead it until it works.";
+  "I study Management Engineering in Manila and work as a business systems consultant. A lot of what I've built started with me noticing something slow and offering to fix it.";
 
 /** The About story in short blocks, each led by one figure. Bodies use RichText markup so they scan. */
 export const story: { title: string; figure: string; body: string }[] = [

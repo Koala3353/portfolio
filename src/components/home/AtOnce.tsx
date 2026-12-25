@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll } from "motion/react";
 import Reveal from "@/components/Reveal";
 import RichText from "@/components/RichText";
-import { lanes, peak, years, type Entry } from "@/data/initiative";
+import { lanes, pagesSites, peak, years, type Entry } from "@/data/initiative";
 import { useScrollFx } from "@/lib/useMotionOk";
 
 const lastYear = (e: Entry) => (e.to === null ? Infinity : (e.to ?? e.from));
@@ -20,6 +20,18 @@ export default function AtOnce() {
 
   return (
     <>
+      <Reveal className="pages-count">
+        <p className="pages-num">{pagesSites.count}</p>
+        <p className="pages-text">
+          <span className="font-medium text-fg">websites live on GitHub Pages</span>, including student organization
+          portals, tools I use myself and this portfolio. The code for {pagesSites.publicCode} of them is public.
+        </p>
+        <p className="pages-dots" aria-hidden="true">
+          {Array.from({ length: pagesSites.count }, (_, i) => (
+            <span key={i} />
+          ))}
+        </p>
+      </Reveal>
       <div className="yr-heads" aria-hidden="true">
         {lanes.map((l) => (
           <span key={l.label}>{l.label}</span>

@@ -1,5 +1,5 @@
 /**
- * "All of it at once" on the home page, year by year. Facts come from the résumé, src/data/experience.ts,
+ * The year-by-year section on the home page. Facts come from the résumé, src/data/experience.ts,
  * src/data/about.ts and src/data/achievements.ts. Years are enough: `to` is left out for one-year items
  * and null for things still going.
  */
@@ -66,6 +66,12 @@ export const lanes: Lane[] = [
     ],
   },
 ];
+
+/**
+ * Sites published with GitHub Pages under Koala3353, each checked as loading on 2026-12-25
+ * (24 public repos, 6 private; only the count is shown). Update by hand when it grows.
+ */
+export const pagesSites = { count: 30, publicCode: 24 };
 
 /** The busiest month. */
 export const peak = {

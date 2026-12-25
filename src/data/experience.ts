@@ -62,7 +62,7 @@ const entries: ExperienceEntry[] = [
     start: "2026-01", end: "2026-04", location: "Remote",
     about: "GoRocky is a men's health startup run by German founders. I worked with them directly and remotely.",
     bullets: [
-      "Built an end-to-end financial model for a joint venture projecting seven-figure (PHP) monthly EBITDA, securing leadership approval to launch",
+      "Built an end-to-end financial model for a joint venture projecting seven-figure (PHP) monthly EBITDA, which leadership used to approve the launch",
       "Built an n8n CRM pipeline automating 1,000+ messages a week over SMS and Viber, a messaging app widely used in the Philippines, removing manual outreach",
       "Tracked funnel numbers across marketing, product and operations, and built dashboards leadership used for reporting",
     ],
@@ -78,7 +78,7 @@ const entries: ExperienceEntry[] = [
     role: "Admin, Facilities Management", org: "Primer Group of Companies", category: "work", type: "Internship",
     start: "2025-05", end: "2025-06",
     bullets: [
-      "Conducted facility operations analysis across generator and cooler rooms",
+      "Analyzed facility operations in the generator and cooler rooms",
       "Automated monthly and annual reports using Google Apps Script (60% reduction in processing time)",
     ],
     tags: ["Google Apps Script", "Process Automation"],

@@ -31,7 +31,7 @@ export default function ProjectsPage() {
       <PageHeader
         status={`${projects.length} projects since 2021`}
         title="Projects"
-        intro="Most of these began with something that wasn't working for me or the people around me. The best six come after the Ritual Matcha case study, and everything else is below them."
+        intro="Most of these began with something that wasn't working for me or the people around me. Start with the Ritual Matcha case study, then the six below it."
       />
 
       <section aria-labelledby="rmc-title" className="container-page pb-20 md:pb-28">
@@ -62,9 +62,9 @@ export default function ProjectsPage() {
 
       <section aria-labelledby="problems-title" className="container-page pb-20 md:pb-28">
         <div className="section-head">
-          <p className="status-line">The {picks.length} I&apos;d show first</p>
+          <p className="status-line">Featured</p>
           <ScrollTitle id="problems-title">
-            Problems I went <span className="em-serif">looking</span>{" "}for
+            What was broken, and what I <span className="em-serif">built</span>
           </ScrollTitle>
         </div>
         <DriftRow className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" label="featured projects">
@@ -92,9 +92,9 @@ export default function ProjectsPage() {
 
       <section aria-labelledby="timeline-title" className="container-page pb-28">
         <div className="section-head">
-          <p className="status-line">Year by year</p>
+          <p className="status-line">2021 to now</p>
           <ScrollTitle id="timeline-title">
-            How the work <span className="em-serif">changed</span>
+            Projects by <span className="em-serif">year</span>
           </ScrollTitle>
         </div>
         <ol className="divide-y divide-line border-t border-fg border-b border-b-line">
@@ -118,8 +118,8 @@ export default function ProjectsPage() {
 
       <PageCloser
         id="projects-cta"
-        words={[{ t: "Got" }, { t: "a" }, { t: "process" }, { t: "that" }, { t: "still" }, { t: "runs" }, { t: "on" }, { t: "spreadsheets?", em: true }]}
-        body="Tell me what it is. Email is the fastest way to reach me, and my experience page has the context behind these projects."
+        words={[{ t: "Still" }, { t: "running" }, { t: "on" }, { t: "spreadsheets?", em: true }]}
+        body="Tell me what they do and where they break. My experience page has the background on these projects."
         links={[
           { href: "/experience", label: "See my experience" },
           { href: "/contact", label: "Start a project" },

@@ -18,7 +18,7 @@ export default function ExperiencePage() {
       <PageHeader
         status={`${experience.length} roles and ${competitionResults.length} competition results · current work first`}
         title="Experience"
-        intro="I started out making Discord bots at home, and 5+ years later I build systems for companies. I've also competed in case competitions and robotics championships, usually as team leader, so those results are on the same timeline."
+        intro="I started out making Discord bots at home, and 5+ years later I build systems for companies. The timeline also has my case competition and robotics results, most of them as team leader."
       />
 
       <section aria-labelledby="roles-heading" className="container-page pb-20">
@@ -30,8 +30,8 @@ export default function ExperiencePage() {
 
       <PageCloser
         id="exp-cta"
-        words={[{ t: "Need" }, { t: "someone" }, { t: "who" }, { t: "fixes" }, { t: "the" }, { t: "system" }, { t: "they" }, { t: "inherit?", em: true }]}
-        body="Email is the fastest way to reach me, and the projects page has the work behind these roles."
+        words={[{ t: "Hiring" }, { t: "for" }, { t: "a" }, { t: "role" }, { t: "like" }, { t: "these?", em: true }]}
+        body="Email me and I'll get back to you. The projects page has the work behind these roles."
         links={[
           { href: "/projects", label: "See the projects" },
           { href: "/about", label: "Education and skills" },

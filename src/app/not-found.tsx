@@ -30,8 +30,7 @@ export default function NotFound() {
             This page doesn&apos;t <span className="em-serif">exist.</span>
           </h1>
           <p className="rise mt-6 max-w-[46ch] text-lg leading-relaxed text-muted" style={{ "--i": 2 } as React.CSSProperties}>
-            Fixing broken references is most of my job, so here&apos;s the repair. The link was probably old or
-            mistyped, and one of these is likely where you meant to go.
+            The link was probably old or mistyped. One of these is likely where you meant to go.
           </p>
           <ol className="rise ruled mt-8" style={{ "--i": 3 } as React.CSSProperties}>
             {routes.map((r, i) => (

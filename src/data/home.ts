@@ -41,11 +41,11 @@ export const ledger: {
     where: "LEADS · a 3-day student leadership camp",
     before: "Google Forms",
     after: "Custom portal",
-    note: "Sign-ups had always been a plain form. I __proposed a proper portal__ that takes people from application to room booking, and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
-    short: "I __proposed a proper portal__ and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
+    note: "Sign-ups had always been a plain form. I __proposed a portal__ that takes people from application to room booking, and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
+    short: "I __proposed a portal__ and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
   },
   {
-    what: "I turned an order form into a real shop",
+    what: "I turned an order form into an online shop",
     where: "Celadon Rose Sale · a student organization's yearly flower sale",
     before: "Google Form",
     after: "Online shop",
@@ -61,27 +61,27 @@ export const ledger: {
     short: "Student events here usually run on *shared sheets and folders*. I built __one app for the whole team__, the **first** our association has had.",
   },
   {
-    what: "I built what the organization was missing",
+    what: "I built Celadon its first professional website",
     where: "Ateneo Celadon · student organization of 800+ members",
-    before: "No real website",
+    before: "No professional site",
     after: "Site and tools",
-    note: "Leading a **17-person department**, I built Celadon's __first professional website__, with an applicant portal and a toolkit for project managers. I also made the **first link shortener** by *any student organization at Ateneo*.",
-    short: "I built Celadon's __first professional website__, with an applicant portal and a project manager toolkit, plus the **first link shortener** by *any Ateneo student organization*.",
+    note: "Leading a **17-person department**, I built __the site, an applicant portal and a toolkit__ for project managers. I also made the **first link shortener** by *any student organization at Ateneo*.",
+    short: "I led a **17-person department** and built __the site, an applicant portal and a project manager toolkit__, plus the **first link shortener** by *any Ateneo student organization*.",
   },
   {
-    what: "I took the manual messaging off the team",
+    what: "I automated the outreach messages",
     where: "GoRocky · men's health startup with German founders",
     before: "Sent by hand",
     after: "1,000+ a week",
-    note: "I __automated the outreach__, so **1,000+ messages a week** go out *without anyone sending them*. I also built the financial model that leadership used to **approve a joint venture**.",
-    short: "I __automated the outreach__, so messages go out *without anyone sending them*. I also built the financial model behind an **approved joint venture**.",
+    note: "I __built a pipeline over SMS and chat__, so **1,000+ messages a week** go out *without anyone sending them*. I also built the financial model that leadership used to **approve a joint venture**.",
+    short: "I __built a pipeline over SMS and chat__, so messages go out *without anyone sending them*. I also built the financial model behind an **approved joint venture**.",
   },
 ];
 
 /** "How I work" on the About page: the habits behind the numbers, each with proof from the résumé. RichText markup. */
 export const traits: { title: string; body: string }[] = [
   {
-    title: "I go looking for what's broken",
+    title: "I look for what's broken",
     body: "As an intern at Ritual Matcha, I noticed the dashboards took **2 minutes to load** and would likely start timing out within a year. *Nobody had assigned me that problem.* I brought it to the founders with a proposal, and __they put me in charge__.",
   },
   {
@@ -100,7 +100,7 @@ export const traits: { title: string; body: string }[] = [
 
 /** "Work with me" on the home page, for client projects. Approved by Keene. */
 export const workWithMe = {
-  title: "Need a system built for your business?",
+  title: "I also build systems for clients",
   body: "For five years I ran my own dev studio, working with 30+ clients in the US, UK and Singapore, many of them repeat. I found, pitched and delivered every job myself before I closed it in 2026. If your team runs on spreadsheets that no longer agree, tell me about it.",
   kinds: [
     "One database and web portal in place of a pile of spreadsheets",
@@ -139,7 +139,7 @@ export const paths = [
   {
     id: "consulting",
     title: "Systems consulting",
-    kicker: "Spotting what holds a team back, and leading the change",
+    kicker: "Finding what slows a team down and fixing it",
     body: "I learn how a team works, propose what should replace the spreadsheets and forms, and stay until people are using it.",
     proof: [
       "Proposed and led Ritual Matcha's move off 10+ spreadsheets, with zero records lost",
@@ -152,7 +152,7 @@ export const paths = [
     id: "operations",
     title: "Systems operations",
     kicker: "Inventory, purchasing, reports and repeat work",
-    body: "I find the steps that eat a team's week, then shorten them or make them run on their own.",
+    body: "I find the steps that take up a team's week, then shorten or automate them.",
     proof: [
       "Cut purchase-order turnaround from a week to same-day",
       "Cut receiving a delivery from 8 minutes to 1",
@@ -164,7 +164,7 @@ export const paths = [
     id: "analysis",
     title: "Business analysis",
     kicker: "Process mapping, financial models and research",
-    body: "I turn a messy question into numbers a team can decide with, and I say what I would do about it.",
+    body: "I work out the numbers behind a decision, then say what I'd do about it.",
     proof: [
       "Built the financial model GoRocky's leadership used to approve a joint venture",
       "Top 5 of 200+ teams at BPI DataWave, with a desk that sorts data and AI requests",

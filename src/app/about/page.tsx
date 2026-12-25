@@ -22,15 +22,15 @@ export const metadata: Metadata = pageMeta(
 export default function AboutPage() {
   return (
     <>
-      <PageHeader status="Manila, Philippines · open to remote roles" title="About" intro={aboutIntro} />
+      <PageHeader status="Manila, Philippines · open to remote roles" title="About me" intro={aboutIntro} />
 
       <section aria-labelledby="story-heading" className="container-page pb-24 md:pb-32">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
           <div>
             <div className="section-head">
-              <p className="status-line">How I got here</p>
+              <p className="status-line">Background</p>
               <ScrollTitle id="story-heading">
-                <span className="em-serif">Background</span>
+                How I got <span className="em-serif">here</span>
               </ScrollTitle>
             </div>
             <ol className="story-chapters">
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="habits-heading" className="container-page pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">The habits behind the work</p>
+          <p className="status-line">Habits</p>
           <ScrollTitle id="habits-heading">
             How I <span className="em-serif">work</span>
           </ScrollTitle>
@@ -92,7 +92,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="skills-heading" className="container-page pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">What I work with</p>
+          <p className="status-line">What I use</p>
           <ScrollTitle id="skills-heading">
             Skills and <span className="em-serif">tools</span>
           </ScrollTitle>
@@ -116,7 +116,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="edu-heading" className="container-page pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">Where I study, and what I&apos;ve earned</p>
+          <p className="status-line">School</p>
           <ScrollTitle id="edu-heading">
             Education and <span className="em-serif">certifications</span>
           </ScrollTitle>

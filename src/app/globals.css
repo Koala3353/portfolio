@@ -343,6 +343,12 @@ html.lenis, html.lenis body { height: auto; }
 .section-title-xl { font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.92; }
 
 /* Year by year: school, work, competitions and teams side by side (AtOnce) */
+.pages-count { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem 1.5rem; margin-bottom: 3.5rem; padding: 1.75rem 0; border-block: 1px solid var(--line); }
+.pages-num { font-family: var(--font-display); font-size: clamp(3.75rem, 8vw, 6rem); line-height: 0.85; font-variant-numeric: tabular-nums; color: var(--accent); }
+.pages-text { max-width: 46ch; line-height: 1.6; color: var(--muted); }
+.pages-dots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(15, 14px); gap: 5px; }
+.pages-dots span { height: 10px; border: 1px solid var(--accent); border-top-width: 3px; border-radius: 2px; }
+@media (width >= 860px) { .pages-count { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 2.5rem; } .pages-dots { grid-column: auto; } }
 .yr-heads { display: none; }
 .yrs { --side: 1.5rem; position: relative; }
 .yr-line { position: absolute; left: 5px; top: 0.9rem; bottom: 0; width: 2px; background: var(--line); }

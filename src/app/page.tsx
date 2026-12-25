@@ -108,13 +108,13 @@ export default function HomePage() {
       {/* The hook: initiative, one place at a time */}
       <section aria-labelledby="moves-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">
-          <p className="status-line">What I do wherever I go</p>
+          <p className="status-line">Before and after</p>
           <ScrollTitle slide id="moves-title" className="section-title section-title-xl">
             I don&apos;t <span className="em-serif">wait</span>{" "}to be asked
           </ScrollTitle>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
-            Each of these places was getting by with something slow or scattered. I can&apos;t leave that alone, so I look
-            for a better way, get people behind it, and stay until they&apos;re using it.
+            At each of these places, something was slow or scattered. I found a better way to do it, got people on board,
+            and stayed until they were using it.
           </p>
         </div>
         <ChangeStory />
@@ -128,8 +128,11 @@ export default function HomePage() {
         <div className="section-head">
           <p className="status-line">2021 to now</p>
           <ScrollTitle slide id="once-title">
-            All of it at once, with the <span className="em-serif">grades</span>{" "}to match
+            School, clients and competitions, <span className="em-serif">year by year</span>
           </ScrollTitle>
+          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted">
+            I freelanced, competed and ran student teams while studying, and my grades held up.
+          </p>
         </div>
         <AtOnce />
       </section>
@@ -222,17 +225,17 @@ export default function HomePage() {
       </section>
 
 
-      <WordBand words={["spot it", "pitch it", "lead it"]} />
+      <WordBand words={["systems consulting", "systems operations", "business analysis"]} />
 
       {/* The three lanes, as doors */}
       <section aria-labelledby="paths-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
-          <p className="status-line">Where I fit</p>
+          <p className="status-line">Open to remote work</p>
           <ScrollTitle slide id="paths-title">
-            Three roles I&apos;m <span className="em-serif">ready</span>{" "}for
+            Roles I&apos;m <span className="em-serif">looking</span>{" "}for
           </ScrollTitle>
           <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-            Pick the one you&apos;re hiring for to see what I&apos;ve already done in it.
+            Pick one to see the work I&apos;ve already done in it.
           </p>
         </Reveal>
         <LaneTabs lanes={lanes} />
@@ -249,8 +252,11 @@ export default function HomePage() {
         <div className="section-head">
           <p className="status-line">Competitions</p>
           <ScrollTitle slide id="stage-title">
-            Team leader in every case <span className="em-serif">competition</span>{" "}I&apos;ve entered
+            Leading case competition <span className="em-serif">teams</span>
           </ScrollTitle>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
+            I&apos;ve been the team leader in every one I&apos;ve entered.
+          </p>
         </div>
         <div className="mt-12">
           <OnStage />
@@ -286,7 +292,7 @@ export default function HomePage() {
         <ScrollIn>
         <div className="clients">
           <div>
-            <p className="status-line">Client projects</p>
+            <p className="status-line">For businesses</p>
             <ScrollTitle slide id="clients-title">
               {workWithMe.title}
             </ScrollTitle>
@@ -315,8 +321,7 @@ export default function HomePage() {
             id="cta-title"
             className="closer-title"
             words={[
-              { t: "Need" }, { t: "someone" }, { t: "who" }, { t: "won't", em: true }, { t: "wait", em: true }, { t: "to" }, { t: "be" },
-              { t: "told?" },
+              { t: "Tell" }, { t: "me" }, { t: "what" }, { t: "needs" }, { t: "fixing.", em: true },
             ]}
           />
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">

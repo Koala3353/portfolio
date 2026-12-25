@@ -42,8 +42,8 @@ export default function TestimonialsPage() {
 
   return (
     <>
-      <PageHeader status="In their words" title="Testimonials"
-        intro="One is from a client and the other is from a supervisor who managed me directly."
+      <PageHeader status="Recommendations" title="Testimonials"
+        intro="From a client I built a website for, and a supervisor who managed me directly."
       />
 
       {/* Treatment 1: large full-width pull-quote */}

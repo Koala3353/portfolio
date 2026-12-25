@@ -124,7 +124,7 @@ export default function LaneTabs({ lanes }: { lanes: Lane[] }) {
             </div>
 
             <div className="min-w-0">
-              <p className="status-line">Shipped in this lane · {lane.work.length}</p>
+              <p className="status-line">{lane.work.length} projects</p>
               <ul className="lane-work">
                 {lane.work.map((w, k) => (
                   <motion.li
