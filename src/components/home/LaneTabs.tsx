@@ -12,6 +12,7 @@ export type Lane = {
   kicker: string;
   body: string;
   proof: string[];
+  contests: { place: string; name: string; note: string }[];
   work: Project[];
 };
 
@@ -142,6 +143,21 @@ export default function LaneTabs({ lanes }: { lanes: Lane[] }) {
                       <ArrowUpRight aria-hidden className="lane-item-arrow" />
                     </ProjectPeek>
                   </motion.li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-span-full min-w-0">
+              <p className="status-line">Competitions, 2025 to 2026</p>
+              <ul className="lane-contests">
+                {lane.contests.map((c) => (
+                  <li key={c.name}>
+                    <span className="lane-place">{c.place}</span>
+                    <span className="min-w-0">
+                      <span className="lane-item-title">{c.name}</span>
+                      <span className="mt-0.5 block text-sm leading-snug text-muted">{c.note}</span>
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>

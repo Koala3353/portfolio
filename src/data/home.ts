@@ -146,6 +146,11 @@ export const paths = [
       "Pitched and led the portal behind a record 142 applicants for the LEADS camp",
       "Found and served 30+ clients in the US, UK and Singapore on my own",
     ],
+    contests: [
+      { place: "Top 24", name: "L'Oréal Brandstorm", note: "of 5,000+ teams in the Philippine round of a global competition" },
+      { place: "Top 4%", name: "Case Consilium", note: "of 5,861+ entrants in an international strategy case" },
+      { place: "Top 25", name: "Nestlé ACTS", note: "nationwide, on sustainability" },
+    ],
     work: ["rmc-platform", "leads-applicant-portal", "celadon-rose-sale-system", "celadon-website", "celadon-pm-toolkit"],
   },
   {
@@ -158,6 +163,10 @@ export const paths = [
       "Cut receiving a delivery from 8 minutes to 1",
       "Automated 1,000+ outreach messages a week at GoRocky",
     ],
+    contests: [
+      { place: "Top 5", name: "BPI DataWave", note: "of 200+ teams, with a desk that sorts incoming data and AI requests" },
+      { place: "2 wins", name: "Ship or Be Shipped", note: "in a 24-hour hackathon, alone against teams of 4" },
+    ],
     work: ["apps-script-automations", "pop-portal", "proof-of-purchase-api", "excel-summarizer", "tlb-kitchen-api"],
   },
   {
@@ -167,8 +176,13 @@ export const paths = [
     body: "Someone has a decision to make. I work out the numbers, then say what I'd do.",
     proof: [
       "Built the financial model GoRocky's leadership used to approve a joint venture",
-      "Top 5 of 200+ teams at BPI DataWave, with a desk that sorts data and AI requests",
-      "Top 4% of 5,861+ entrants at Case Consilium, an international case competition",
+      "Tracked GoRocky's numbers across marketing, product and operations, in dashboards its leadership used",
+      "Ran 10,000 simulations to size what failed deliveries cost Philippine sellers",
+    ],
+    contests: [
+      { place: "Top 24", name: "L'Oréal Brandstorm", note: "of 5,000+ teams in the Philippine round of a global competition" },
+      { place: "Top 5", name: "BPI DataWave", note: "of 200+ teams, run by one of the Philippines' largest banks" },
+      { place: "2nd", name: "FUSION", note: "overall, with the strategy and research behind a marketing plan" },
     ],
     work: ["kandama-market-entry-model", "for-you-delivery-model", "ceda-console", "he-venue-explorer"],
   },

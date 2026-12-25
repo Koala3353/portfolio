@@ -49,6 +49,7 @@ const lanes = paths.map((p) => ({
   kicker: p.kicker,
   body: p.body,
   proof: [...p.proof],
+  contests: [...p.contests],
   work: p.work.map(projectBySlug),
 }));
 
@@ -162,7 +163,7 @@ export default function HomePage() {
             Roles I&apos;m <span className="em-serif">looking</span>{" "}for
           </ScrollTitle>
           <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-            Pick one to see the work I&apos;ve already done in it.
+            Pick one to see the projects and competition results I already have in it.
           </p>
         </Reveal>
         <LaneTabs lanes={lanes} />
