@@ -144,7 +144,7 @@ export const achievementGroups: AchievementGroup[] = [
   {
     id: "academic",
     title: "Academic honors",
-    subtitle: "A grade average of 3.61 out of 4.00 at Ateneo, plus 2x Dean's Lister.",
+    subtitle: "A grade average of 3.61 out of 4.00 at Ateneo, plus 3x Dean's Lister.",
     items: [
       {
         placement: "Director's List",

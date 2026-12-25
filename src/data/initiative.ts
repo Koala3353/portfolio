@@ -171,15 +171,14 @@ export const peak = {
 };
 
 /**
- * Entrance exam results. Neither university publishes a count for the 2025 intake, so the notes give past years:
- * over 17,000 took Ateneo's exam in 2014 (Philstar, 14 Jan 2015) and around 15,000 took De La Salle's for
- * 2018-19 (BusinessMirror, 18 Feb 2018). Keep the wording in the past unless a count for 2025 turns up.
+ * Entrance exam results. Ateneo's 23,000+ is Keene's own figure (25 Dec 2026); the last count found in the news
+ * was over 17,000 in 2014. De La Salle's is around 15,000 for 2018-19 (BusinessMirror, 18 Feb 2018).
  */
 export const examResults = [
   {
     value: "Top 150",
     title: "in Ateneo de Manila University's entrance exam",
-    note: "Named to the **Director's List**. **Over 17,000 people** took the exam in 2014.",
+    note: "Named to the **Director's List**. **23,000+ people** took the exam.",
   },
   {
     value: "Top 100",
@@ -189,7 +188,7 @@ export const examResults = [
 ];
 
 export const grades = [
-  { value: "3.61", label: "grade average out of 4.00 at Ateneo, and 2x Dean's Lister" },
+  { value: "3.61", label: "grade average out of 4.00 at Ateneo, and 3x Dean's Lister" },
   { value: "96.17%", label: "high school average, top 4 of the batch" },
 ];
 

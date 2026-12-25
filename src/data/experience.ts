@@ -253,7 +253,7 @@ export function formatRange(e: Pick<ExperienceEntry, "start" | "end">): string {
 export const latestRole = experience.find((e) => e.category === "work" && e.org === "Ritual Matcha Co." && e.end === null)!;
 
 export const educationEntries = [
-  { institution: "Ateneo de Manila University", degree: "BS Management Engineering (honors program)", period: "Jul 2025 - Present", note: "Director's List, 2x Dean's Lister" },
+  { institution: "Ateneo de Manila University", degree: "BS Management Engineering (honors program)", period: "Jul 2025 - Present", note: "Director's List, 3x Dean's Lister" },
   { institution: "Grace Christian College", degree: "Senior High School (grades 11 to 12), STEM", period: "2023 - 2025", note: "Honors class, 96.17% GPA, graduated top 4" },
 ];
 
