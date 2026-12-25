@@ -12,11 +12,13 @@ export const years = [2021, 2022, 2023, 2024, 2025, 2026];
 
 export const tracks: Track[] = [
   {
-    label: "School",
+    label: "School and awards",
     summary: "Honors class, then an honors program at Ateneo",
     items: [
       { name: "High school honors class", start: "2021-01", end: "2025-06", row: 1 },
       { name: "Ateneo, Management Engineering", start: "2025-07", end: null, row: 1 },
+      { name: "Director's List, top 150", start: "2025-03", row: 2 },
+      { name: "Archer Achiever, top 100", start: "2025-05", row: 3 },
     ],
   },
   {

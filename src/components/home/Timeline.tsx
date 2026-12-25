@@ -6,18 +6,21 @@ import { month, monthName, pagesSites, peak, TOTAL, tracks, years, type Item } f
 
 /** Bars at least this many months long carry their own name; the rest have it to their left. */
 const NAMED_INSIDE = 9;
+/** The month the line starts on, a little way in so the first bars are already there. */
+const START = 4;
 
 const span = (b: Item) => {
   const from = month(b.start);
   return { from, to: b.end === undefined ? from + 1 : b.end ? month(b.end) + 1 : TOTAL };
 };
-const all = tracks.flatMap((t) => t.items.map(span));
+// Awards are results, not something under way, so they stay out of the count.
+const all = tracks.flatMap((t) => t.items.filter((b) => b.end !== undefined || t.label === "Competitions").map(span));
 const runningIn = (m: number) => all.filter((s) => s.from <= m && m < s.to).length;
 const sitesBy = (m: number) => pagesSites.started.reduce((n, s) => n + (month(s.at) <= m ? s.n : 0), 0);
 
 /**
  * The timeline as a full screen that stays put while you scroll: a line travels from 2021 to today, drawing
- * each bar as it passes, and the chart slides along under it. That leaves every month wide enough to read on
+ * each bar as it passes, while the whole chart slides sideways. That leaves every month wide enough to read on
  * a phone. Scrolling is never held: the section is simply tall, and the sticky panel reads its position.
  */
 export default function Timeline() {
@@ -36,18 +39,19 @@ export default function Timeline() {
 
   // One month in pixels: the chart is always wider than its window, so it has somewhere to travel.
   // On phones the last year and a half fits the screen, so the current bars keep their names in view.
-  const unit = Math.max(Math.min(22, (width || 390) / 18.5), (width * 1.5) / TOTAL);
+  const unit = Math.max(Math.min(22, (width || 390) / 18.5), (width * 2.2) / TOTAL);
   const full = unit * TOTAL;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   // The first three years were quieter, so they pass faster; the end holds for a moment.
-  const at = useTransform(scrollYProgress, [0, 0.26, 0.95], [3, 36, TOTAL]);
+  const at = useTransform(scrollYProgress, [0, 0.26, 0.95], [START, 36, TOTAL]);
   const head = useTransform(at, (m) => m * unit);
-  const slide = useTransform(head, (x) => -Math.min(Math.max(0, full - width), Math.max(0, x - width * 0.68)));
+  // The view itself travels the whole way, while the line crosses it from the left edge to the right.
+  const slide = useTransform(at, (m) => (-Math.max(0, full - width) * (m - START)) / (TOTAL - START));
   const line = useTransform(() => head.get() + slide.get());
   const clip = useTransform(head, (x) => `inset(0 ${Math.max(0, full - x)}px 0 0)`);
 
-  const [now, setNow] = useState(3);
+  const [now, setNow] = useState(START);
   useMotionValueEvent(at, "change", (m) => setNow(Math.min(TOTAL - 1, Math.floor(m))));
   const running = runningIn(now);
 
@@ -81,7 +85,7 @@ export default function Timeline() {
                   <motion.div className="trip-canvas trip-grid" style={{ x: slide, width: full, "--year": `${unit * 12}px` } as never}>
                     <Bars items={t.items} rows={rows} unit={unit} ghost />
                     <motion.div className="trip-drawn" style={{ clipPath: clip }}>
-                      <Bars items={t.items} rows={rows} unit={unit} />
+                      <Bars items={t.items} rows={rows} unit={unit} slide={slide} />
                     </motion.div>
                   </motion.div>
                 </div>
@@ -125,7 +129,7 @@ function Head({ x }: { x: MotionValue<number> }) {
 }
 
 /** One group's bars. The ghost copy shows faintly what is still to come, without names. */
-function Bars({ items, rows, unit, ghost = false }: { items: Item[]; rows: number; unit: number; ghost?: boolean }) {
+function Bars({ items, rows, unit, slide, ghost = false }: { items: Item[]; rows: number; unit: number; slide?: MotionValue<number>; ghost?: boolean }) {
   return (
     <ul className="trip-bars" data-ghost={ghost ? "" : undefined} aria-hidden={ghost || undefined}>
       {items.map((b) => {
@@ -137,7 +141,11 @@ function Bars({ items, rows, unit, ghost = false }: { items: Item[]; rows: numbe
             {event ? <span className="trip-dot" /> : <span className="trip-bar" data-now={b.end === null ? "" : undefined} />}
             {!ghost && (
               <>
-                <span className="trip-name" data-in={inside ? "" : undefined}>{b.name}</span>
+                {inside && slide ? (
+                  <HeldName name={b.name} slide={slide} left={from * unit} room={(to - from) * unit} />
+                ) : (
+                  <span className="trip-name">{b.name}</span>
+                )}
                 <span className="sr-only">
                   , {monthName(from)}
                   {event ? "" : ` to ${b.end ? monthName(to - 1) : "now"}`}
@@ -148,5 +156,16 @@ function Bars({ items, rows, unit, ghost = false }: { items: Item[]; rows: numbe
         );
       })}
     </ul>
+  );
+}
+
+/** A name inside a long bar. It holds at the left edge of the view while its bar slides past, so the bar is never anonymous. */
+function HeldName({ name, slide, left, room }: { name: string; slide: MotionValue<number>; left: number; room: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const x = useTransform(slide, (s) => Math.max(0, Math.min(-s - left, room - (ref.current?.offsetWidth ?? 0) - 8)));
+  return (
+    <motion.span ref={ref} className="trip-name" data-in="" style={{ x }}>
+      {name}
+    </motion.span>
   );
 }

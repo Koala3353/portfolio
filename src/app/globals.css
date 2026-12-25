@@ -370,7 +370,7 @@ html.lenis, html.lenis body { height: auto; }
 .once-note { display: flex; gap: 0.9rem; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--muted); }
 .once-key { flex: none; width: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
 /* The same timeline as a full screen that travels left to right with the scroll (Timeline) */
-.trip { position: relative; height: calc(100svh + 1900px); margin-top: 1.5rem; @media (width < 900px) { margin-inline: calc(50% - 50vw); height: calc(100svh + 1700px); } }
+.trip { position: relative; height: calc(100svh + 2200px); margin-top: 1.5rem; @media (width < 900px) { margin-inline: calc(50% - 50vw); height: calc(100svh + 1700px); } }
 .trip-pin {
   position: sticky; top: max(4.5rem, calc((100svh - 58rem) / 2)); height: min(calc(100svh - 5.25rem), 58rem);
   display: flex; flex-direction: column; overflow: hidden; background: var(--bg);
