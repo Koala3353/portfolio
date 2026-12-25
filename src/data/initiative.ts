@@ -198,7 +198,8 @@ export const peak = {
 
 /**
  * Entrance exam results. Ateneo's 23,000+ is Keene's own figure (25 Dec 2026); the last count found in the news
- * was over 17,000 in 2014. De La Salle's is around 15,000 for 2018-19 (BusinessMirror, 18 Feb 2018).
+ * was over 17,000 in 2014. De La Salle's 16,000 is Keene's own figure; the last
+ * published count found was around 15,000 for 2018-19 (BusinessMirror, 18 Feb 2018).
  */
 export const examResults = [
   {
@@ -209,7 +210,7 @@ export const examResults = [
   {
     value: "Top 100",
     title: "in De La Salle University's entrance exam",
-    note: "Named an **Archer Achiever**. **Around 15,000 people** took the exam for the 2018 intake.",
+    note: "Named an **Archer Achiever**. **16,000 people** took the exam that year.",
   },
 ];
 
