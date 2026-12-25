@@ -4,8 +4,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import { month, monthName, pagesSites, peak, TOTAL, tracks, years, type Item } from "@/data/initiative";
 
-/** Bars at least this many months long carry their own name; the rest have it to their left. */
-const NAMED_INSIDE = 9;
+/** Whether a bar of `months` is long enough to carry its own name; the rest have it to their left. */
+const fits = (name: string, months: number) => months >= Math.max(7, name.length * 0.3);
 /** The month the line starts on, a little way in so the first bars are already there. */
 const START = 4;
 
@@ -139,7 +139,7 @@ function Bars({ items, rows, unit, slide, ghost = false }: { items: Item[]; rows
       {items.map((b) => {
         const { from, to } = span(b);
         const event = b.end === undefined;
-        const inside = !event && to - from >= NAMED_INSIDE;
+        const inside = !event && fits(b.name, to - from);
         return (
           <li key={b.name} style={{ top: `${((b.row - 1) / rows) * 100}%`, height: `${100 / rows}%`, left: from * unit, width: (to - from) * unit }}>
             {event ? <span className="trip-dot" /> : <span className="trip-bar" data-now={b.end === null ? "" : undefined} />}

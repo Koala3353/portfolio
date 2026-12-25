@@ -417,6 +417,7 @@ button.site-chip { color: var(--fg); background: var(--surface); transition: bor
 .trip-axis { display: flex; height: 1.7rem; border-bottom: 1px solid var(--fg); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); & span { position: absolute; top: 0; padding-left: 0.5rem; } }
 .trip-lane { position: relative; flex: var(--rows, 2) 1 1.6rem; @media (width >= 900px) { flex-basis: 0; } min-height: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
 .trip-lane-sites { flex: 0 0 6.75rem; @media (width >= 900px) { flex-basis: 6.25rem; } }
+@media (width < 900px) and (height < 700px) { .trip-lane-sites { flex-basis: 5.5rem; & .once-stack span { height: 0.5rem; } } }
 .trip-newest { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; top: 1.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--muted); @media (width >= 900px) { left: calc(var(--side) + 0.65rem); right: 0; top: 0.35rem; font-size: 0.875rem; } }
 .trip-label { flex: none; padding: 0.35rem 1.25rem 0; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; @media (width >= 900px) { position: absolute; left: 0; top: 0; width: var(--side); padding: 0.7rem 1rem 0 0; font-size: 1rem; } }
 .trip-sites { font-family: var(--font-mono); color: var(--accent); }

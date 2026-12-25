@@ -19,11 +19,13 @@ export default function ExperienceEntry({ entry }: { entry: Entry }) {
           {entry.type && <span> · {entry.type}</span>}
           {entry.location && <span> · {entry.location}</span>}
         </p>
-        <ul className="mt-4 max-w-[65ch] list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-subtle">
-          {head.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
+        {head.length > 0 && (
+          <ul className="mt-4 max-w-[65ch] list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-subtle">
+            {head.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        )}
         {rest.length > 0 && (
           <details className="group mt-2">
             <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-accent hover:text-accent-hover">

@@ -142,6 +142,17 @@ const entries: ExperienceEntry[] = [
     tags: ["Google Apps Script", "Team Leadership", "Recruitment"],
   },
   {
+    org: "Ateneo Management Engineering Association", role: "Stage Management, ACSC 2026", category: "leadership",
+    start: "2026-09", end: null,
+    bullets: [],
+  },
+  {
+    org: "Ateneo Management Engineering Association", role: "Recruitment and Secretariat Committee, Recruitment Week and General Assembly", category: "leadership",
+    start: "2026-06", end: "2026-10",
+    bullets: ["Ran registration, member records and documentation for the association's recruitment week, with 800+ prospective members"],
+    tags: ["Recruitment", "Documentation"],
+  },
+  {
     org: "Ateneo Celadon", role: "Recruitment and Strategy Head, Jade Business Summit", category: "leadership",
     start: "2026-07", end: null,
     bullets: ["Led a team of 6 on recruitment and strategy for a one-day business summit for 80+ high-school and college students, with registration and participant tracking built in Google Workspace"],
@@ -164,6 +175,16 @@ const entries: ExperienceEntry[] = [
       "Directed a 44-person, 6-committee team that recruited 832 members (+24% year over year) and returned ~10x on project costs",
     ],
     tags: ["Project Management", "Marketing", "Recruitment Strategy", "Team Leadership"],
+  },
+  {
+    org: "Ateneo Celadon", role: "Junior Analyst, Organization Strategies and Research", category: "leadership",
+    start: "2025-09", end: "2026-06",
+    bullets: [
+      "Led research on how Celadon's members and the organization were doing",
+      "Audited how two key projects were run and what social impact they had",
+      "Wrote reports from survey numbers and member feedback, with recommendations for the next teams, and handed the findings to the next Executive Board",
+    ],
+    tags: ["Data Analytics", "Research"],
   },
   {
     org: "Ateneo Celadon", role: "Recruitment and Secretariat Committee and Research Analyst, Celaball '26", category: "leadership",

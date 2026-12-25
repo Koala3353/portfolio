@@ -36,8 +36,8 @@ export const achievementGroups: AchievementGroup[] = [
         placement: "Top 5",
         title: "Finalist, BPI DataWave 2026",
         org: "Bank of the Philippine Islands",
-        date: "2026",
-        dateTime: "2026",
+        date: "Nov 2026",
+        dateTime: "2026-11",
         description:
           "Top 5 of 200+ teams in a data competition run by one of the largest banks in the Philippines. My team built a working intake and triage desk for data and AI requests. The result came with a job offer.",
         featured: true,

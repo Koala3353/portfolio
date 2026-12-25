@@ -19,6 +19,7 @@ export const tracks: Track[] = [
       { name: "Ateneo, Management Engineering", start: "2025-07", end: null, row: 1 },
       { name: "Director's List, top 150", start: "2025-03", row: 2 },
       { name: "Archer Achiever, top 100", start: "2025-05", row: 3 },
+      { name: "YES science award", start: "2025-10", row: 2 },
     ],
   },
   {
@@ -40,7 +41,7 @@ export const tracks: Track[] = [
   },
   {
     label: "Competitions",
-    summary: "Robotics, hackathons and case competitions, plus Top 5 of 200+ at BPI DataWave in 2026",
+    summary: "Robotics, hackathons and case competitions",
     items: [
       { name: "FIRST LEGO League Philippines, 1st", start: "2024-02", row: 1 },
       { name: "FIRST LEGO League Open European Championship, 7th", start: "2024-05", row: 2 },
@@ -50,6 +51,7 @@ export const tracks: Track[] = [
       { name: "L'Oréal Brandstorm, Top 24", start: "2026-03", row: 3 },
       { name: "FUSION, 1st runner-up", start: "2026-08", row: 1 },
       { name: "Case Consilium, top 4%", start: "2026-09", row: 2 },
+      { name: "BPI DataWave, Top 5", start: "2026-11", row: 3 },
     ],
   },
   {
@@ -65,15 +67,19 @@ export const tracks: Track[] = [
       { name: "Robotics team leader", start: "2024-06", end: "2025-06", row: 1 },
       { name: "Herodotus Club President", start: "2024-06", end: "2025-06", row: 2 },
       { name: "Council Cultural Chairman", start: "2024-06", end: "2025-06", row: 3 },
-      // Ateneo
+      // Ateneo, with the roles listed under Volunteering on LinkedIn
+      // Ran to June, drawn to May so it meets the Associate VP bar instead of sitting under it
+      { name: "Celadon, junior analyst", start: "2025-09", end: "2026-05", row: 1 },
       { name: "Celadon Rose Sale, operations", start: "2025-09", end: "2026-03", row: 4 },
       { name: "Celaball, recruitment committee", start: "2025-09", end: "2026-06", row: 6 },
       { name: "Ateneo Gabay, logistics head", start: "2025-11", end: "2026-04", row: 5 },
-      { name: "Celadon, Associate Vice President", start: "2026-06", end: null, row: 1 },
+      { name: "ME Association, recruitment", start: "2026-06", end: "2026-10", row: 8 },
+      { name: "Celadon, Associate VP", start: "2026-06", end: null, row: 1 },
       { name: "Recruitment Week, project manager", start: "2026-06", end: "2026-09", row: 7 },
       { name: "Jade Business Summit, team head", start: "2026-07", end: null, row: 2 },
       { name: "LEADS camp, recruitment head", start: "2026-09", end: null, row: 3 },
-      { name: "TEDx, web team head", start: "2026-11", end: null, row: 4 },
+      { name: "ACSC, stage", start: "2026-09", end: null, row: 4 },
+      { name: "TEDx, web head", start: "2026-11", end: null, row: 5 },
     ],
   },
 ];
