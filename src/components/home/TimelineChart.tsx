@@ -44,11 +44,16 @@ export default function TimelineChart() {
                 const from = month(b.start);
                 const event = b.end === undefined;
                 const to = event ? from + 1 : b.end ? month(b.end) + 1 : TOTAL;
-                // Long bars carry their name; short ones have it alongside, on the side with room
+                // Long bars carry their name; short ones have it alongside, on the side with room (.once-name)
                 const inside = !event && to - from >= 36;
-                const right = !inside && from < 24;
+                const side = inside ? "in" : from < 42 ? "right" : "left";
                 return (
-                  <motion.li key={b.name} variants={row} className="once-row">
+                  <motion.li
+                    key={b.name}
+                    variants={row}
+                    className="once-row"
+                    style={{ "--from": pct(from), "--to": pct(to), "--w": `${(b.name.length * 0.56 + 1.4).toFixed(1)}em` } as never}
+                  >
                     {event ? (
                       <motion.span variants={pop} className="once-dot" style={{ left: pct(from + 0.5) }} />
                     ) : (
@@ -62,8 +67,7 @@ export default function TimelineChart() {
                     <motion.span
                       variants={fade}
                       className="once-name"
-                      data-in={inside ? "" : undefined}
-                      style={inside ? { left: pct(from) } : right ? { left: pct(to) } : { right: pct(TOTAL - from) }}
+                      data-side={side}
                     >
                       {b.name}
                     </motion.span>

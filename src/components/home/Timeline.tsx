@@ -16,6 +16,8 @@ const span = (b: Item) => {
 // Awards are results, not something under way, so they stay out of the count.
 const all = tracks.flatMap((t) => t.items.filter((b) => b.end !== undefined || t.label === "Competitions").map(span));
 const runningIn = (m: number) => all.filter((s) => s.from <= m && m < s.to).length;
+/** The public sites from the latest month that had any, up to month `m`. */
+const newestSites = (m: number) => pagesSites.started.filter((s) => month(s.at) <= m && s.names.length).at(-1)?.names ?? [];
 const sitesBy = (m: number) => pagesSites.started.reduce((n, s) => n + (month(s.at) <= m ? s.n : 0), 0);
 
 /**
@@ -54,6 +56,7 @@ export default function Timeline() {
   const [now, setNow] = useState(START);
   useMotionValueEvent(at, "change", (m) => setNow(Math.min(TOTAL - 1, Math.floor(m))));
   const running = runningIn(now);
+  const newest = newestSites(now);
 
   return (
     <div ref={ref} className="trip">
@@ -97,6 +100,7 @@ export default function Timeline() {
             <h3 className="trip-label">
               Websites on GitHub Pages <span className="trip-sites">{sitesBy(now)}</span>
             </h3>
+            <p className="trip-newest" aria-hidden="true">{newest.join(", ")}</p>
             <div className="trip-window" aria-hidden="true">
               <motion.div className="trip-canvas trip-grid" style={{ x: slide, width: full, "--year": `${unit * 12}px` } as never}>
                 <motion.div className="trip-drawn" style={{ clipPath: clip }}>

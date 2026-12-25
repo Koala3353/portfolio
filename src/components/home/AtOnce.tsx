@@ -2,13 +2,17 @@
 
 import Reveal from "@/components/Reveal";
 import RichText from "@/components/RichText";
-import { grades, peak, siteStats } from "@/data/initiative";
+import ProjectPeek from "@/components/projects/ProjectPeek";
+import type { Project } from "@/data/projects";
+import { grades, peak, publicSites, siteStats } from "@/data/initiative";
 import { usePinOk } from "@/lib/useMotionOk";
 import Timeline from "./Timeline";
 import TimelineChart from "./TimelineChart";
 
-/** The timeline, then the busiest month, the website count and the grades. */
-export default function AtOnce() {
+const siteYears = [...new Set(publicSites.map((s) => s.at.slice(0, 4)))].reverse();
+
+/** The timeline, then the busiest month, every public website by name, and the grades. */
+export default function AtOnce({ projects }: { projects: Project[] }) {
   const pin = usePinOk();
   return (
     <>
@@ -20,9 +24,11 @@ export default function AtOnce() {
             <span className="font-mono text-sm text-accent">{peak.label}.</span> <RichText text={peak.body} />
           </span>
         </p>
-        {pin && (
-          <div>
-            <h3 className="font-medium">Websites on GitHub Pages</h3>
+      </Reveal>
+      <Reveal className="sites">
+        <div>
+          <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">Websites on GitHub Pages</h3>
+          {pin && (
             <dl className="once-stats">
               {siteStats.map((x) => (
                 <div key={x.label}>
@@ -31,8 +37,34 @@ export default function AtOnce() {
                 </div>
               ))}
             </dl>
-          </div>
-        )}
+          )}
+        </div>
+        <div>
+          {siteYears.map((y) => (
+            <div key={y} className="sites-year">
+              <h4 className="font-mono text-sm text-subtle">{y}</h4>
+              <ul>
+                {publicSites
+                  .filter((s) => s.at.startsWith(y))
+                  .reverse()
+                  .map((s) => {
+                    const project = projects.find((p) => p.slug === s.slug);
+                    return (
+                      <li key={s.name}>
+                        {project ? (
+                          <ProjectPeek project={project} className="site-chip">
+                            {s.name}
+                          </ProjectPeek>
+                        ) : (
+                          <span className="site-chip">{s.name}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </Reveal>
       <dl className="grade-strip">
         {grades.map((g) => (

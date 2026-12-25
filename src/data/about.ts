@@ -73,7 +73,9 @@ export const education: EducationItem[] = [
     details: [
       "Honors class, graduated top 4 of the batch (Excellent Star, Highest Honors)",
       "Honors class from Grade 5 to 12",
-      "Activities: Grace Robotics Team (2023-2025), Herodotus Club President (2024-25), Student Council Cultural Chairman (2024-25), Student Council Recreational Vice Chairman (2024-25), Computer Club Vice President (2023-24), Grace Journal Layout Editor (2023-24)",
+      "Grade 12 (2024-25): Robotics Team member and leader, Herodotus Club President, Student Council Cultural Chairman",
+      "Grade 11 (2023-24): Robotics Team member, Herodotus Club Vice President, Computer Club Vice President, Student Council Recreational Vice Chairman, Grace Journal Layout Editor",
+      "Robotics: FIRST LEGO League Philippines in 2024 (1st) and 2025 (5th), and the FIRST LEGO League Open European Championship in Norway (7th)",
     ],
   },
 ];
