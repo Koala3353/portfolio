@@ -12,7 +12,7 @@ import { availability } from "@/data/services";
 
 export const metadata: Metadata = pageMeta(
   "Contact",
-  "Email Keene Brigado or send a message about a remote role or a client project in business systems, operations or automation. Based in Manila, UTC+8.",
+  "Email Keene Brigado or send a message about a remote role or a client project in tech consulting, systems operations or business analysis. Based in Manila, UTC+8.",
   "/contact",
 );
 

@@ -6,9 +6,9 @@ export const site = {
   name: "Keene Xander Brigado",
   shortName: "Keene Brigado",
   url: "https://koala3353.github.io/portfolio",
-  title: "Keene Xander Brigado | Business systems, operations and automation",
+  title: "Keene Xander Brigado | Business systems consultant",
   description:
-    "I fix the systems businesses run on, usually the ones held together by spreadsheets. Open to remote roles in business systems, operations and automation.",
+    "I spot what slows a business down, propose the fix and lead it through. Open to remote roles in tech consulting, systems operations and business analysis.",
   email: "brigadokeene@gmail.com",
   github: "https://github.com/Koala3353",
   linkedin: "https://linkedin.com/in/keene-brigado",
@@ -38,7 +38,7 @@ export const secondaryNav = [
 
 /** The image shown when a link to the site is shared (src/app/og.png). */
 export const shareImages = [
-  { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.shortName}, business systems, operations and automation` },
+  { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.shortName}, business systems consultant` },
 ];
 
 /** The one address of a page. GitHub Pages redirects the version without the last slash. */

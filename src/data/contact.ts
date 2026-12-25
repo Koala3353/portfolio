@@ -9,7 +9,7 @@ export type ContactChannel = {
 };
 
 export const contactIntro =
-  "I'm open to remote roles in business systems, operations and automation, and I'm based in Manila, Philippines (UTC+8). If you'd like to talk, email is the fastest way to reach me.";
+  "I'm open to remote roles in tech consulting, systems operations and business analysis, and I'm based in Manila, Philippines (UTC+8). If you'd like to talk, email is the fastest way to reach me.";
 
 export const contactChannels: ContactChannel[] = [
   { id: "email", label: "Email", href: `mailto:${site.email}`, display: site.email, external: false },

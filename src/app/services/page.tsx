@@ -13,7 +13,7 @@ import { availability, lookingFor, quickFacts, reasons, recruiterSummary, servic
 
 export const metadata: Metadata = pageMeta(
   "For recruiters hiring in systems and operations",
-  "A 30-second overview of Keene Brigado for recruiters, with availability, hours, results in business systems, operations and automation, and a résumé.",
+  "A 30-second overview of Keene Brigado for recruiters, with availability, hours, results in systems consulting, operations and business analysis, and a résumé.",
   "/services",
 );
 

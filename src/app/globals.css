@@ -292,29 +292,31 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Phones: the two buttons share one row, and the sheets sit closer to the text. */
 @media (width < 640px) {
-  .hero { padding-block: 1rem 5.5rem; }
+  .hero { padding-block: 1rem 7rem; }
   .hero-actions { gap: 0.5rem; .btn { flex: 1 1 auto; justify-content: center; padding-inline: 0.9rem; font-size: 0.875rem; white-space: nowrap; } }
   .hero-stage .hero-toggle { bottom: -3.5rem; }
 }
 
-/* Hero stage: the sheets as SVG first, the WebGL scene on top once it has loaded (large screens). */
-.hero-stage { position: relative; width: 100%; max-width: 34rem; margin-inline: auto; aspect-ratio: 4 / 3.3; }
+/* Hero stage: messy sheets that rebuild themselves into one linked database (HeroStage, SheetsFlat, Schema). */
+.hero-stage { position: relative; width: 100%; max-width: 36rem; margin-inline: auto; aspect-ratio: 440 / 392; }
 .hero-still { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-.hero-flat { position: absolute; inset: 0; perspective: 1100px; transition: opacity 500ms var(--ease-out-expo); }
-.hero-stage[data-live] .hero-flat { opacity: 0; }
-.sheet-layer { position: absolute; inset: 0; display: grid; place-items: center; }
+.hero-flat { position: absolute; inset: 0; perspective: 1100px; }
+.schema { position: absolute; inset: 0; width: 100%; height: 100%; }
+.schema-t { font-family: var(--font-mono); font-size: 12px; }
+.schema-pulse { stroke-dasharray: 6 94; stroke-dashoffset: 6; }
+.hero-stage[data-done] .schema-pulse { animation: schema-pulse 2.6s linear infinite; }
+@keyframes schema-pulse { to { stroke-dashoffset: -94; } }
+.sheet-layer { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .sheet-svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgb(var(--shadow) / 0.18)); }
 .hero-stage[data-still] { .hero-still { display: block; } .hero-flat, .hero-toggle { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-stage { .hero-still { display: block; } .hero-flat, .hero-toggle { display: none; } } }
-.hero-canvas { position: absolute; inset: -8% -6%; opacity: 0; transition: opacity 600ms var(--ease-out-expo); }
-.hero-stage[data-live] .hero-canvas { opacity: 1; }
-.hero-canvas canvas { touch-action: pan-y; }
 .hero-toggle {
-  position: absolute; z-index: 2; right: 0; bottom: -0.5rem; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem;
+  position: absolute; z-index: 2; right: 0; bottom: -3.5rem; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem;
   padding: 0 0.9rem; border-radius: 9999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(8px); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
-  transition: color 200ms, border-color 200ms;
+  transition: color 200ms, border-color 200ms, opacity 400ms;
 }
+.hero-toggle:disabled { opacity: 0; pointer-events: none; }
 .hero-toggle:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
 
 .section-head { margin-bottom: 2.25rem; }
@@ -337,6 +339,43 @@ html.lenis, html.lenis body { height: auto; }
 .ledger-strike { position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; background: currentColor; transform-origin: left; }
 .ledger-arrow { color: var(--subtle); }
 .ledger-after { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.3rem; background: var(--mark); color: var(--mark-fg); }
+
+/* "I don't wait to be asked": one row per place (Initiative) */
+.section-title-xl { font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.92; }
+.moves { border-top: 1px solid var(--fg); }
+.move {
+  display: grid; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line);
+  @media (width >= 900px) { grid-template-columns: 12rem minmax(0, 1fr) 11rem; gap: 2.5rem; padding: 2.5rem 0; }
+}
+.move-before { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--subtle); }
+.move-strike { position: absolute; left: -0.15em; right: -0.15em; top: 52%; height: 2px; background: var(--bad); transform-origin: left; }
+.move-after { margin-top: 0.4rem; font-family: var(--font-display); font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1; }
+.move-note { margin-top: 0.9rem; max-width: 56ch; line-height: 1.65; color: var(--muted); }
+.move-result { display: flex; align-items: baseline; gap: 0.75rem; @media (width >= 900px) { flex-direction: column; gap: 0.6rem; } }
+.move-result .mark { font-family: var(--font-mono); font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.04em; white-space: nowrap; }
+.move-label { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+
+/* School, work, competitions and leadership on one time axis (AtOnce) */
+.once { --label: 0rem; @media (width >= 900px) { --label: 17rem; } }
+.once-years { display: grid; grid-template-columns: repeat(6, 1fr); margin-left: var(--label); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); padding-bottom: 0.6rem; border-bottom: 1px solid var(--fg); }
+.once-track { display: grid; gap: 0.9rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); @media (width >= 900px) { grid-template-columns: calc(var(--label) - 2rem) minmax(0, 1fr); gap: 2rem; padding: 0; & > div { padding: 1.5rem 0; } } }
+.once-lane {
+  position: relative; display: grid; align-content: center; gap: 0.45rem; min-height: 3rem; padding: 0.75rem 0;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 6));
+}
+.once-row { position: relative; height: 0.7rem; }
+.once-bar { position: absolute; inset-block: 0; border-radius: 9999px; background: color-mix(in srgb, var(--fg) 32%, var(--bg)); transition: background-color 200ms; }
+.once-bar[data-now] { border-radius: 9999px 0 0 9999px; background: linear-gradient(to right, color-mix(in srgb, var(--fg) 32%, var(--bg)), var(--accent)); }
+.once-row-dots { height: 1rem; }
+.once-dot { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 3px; rotate: 45deg; background: var(--accent); border: 2px solid var(--bg); }
+.once-peak { position: absolute; inset-block: 0; min-width: 5px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.once-note { display: flex; gap: 0.9rem; margin-top: 1.5rem; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--muted); }
+.once-key { flex: none; width: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
+.grade-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--fg);
+  @media (width >= 900px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  & > div { display: flex; flex-direction: column; }
+}
 
 /* "What I changed" as a pinned scroll story (ChangeStory) */
 .story { position: relative; height: calc(var(--n) * 65vh + 40vh); @media (width < 640px) { height: calc(var(--n) * 44vh + 100vh); } }
@@ -830,8 +869,8 @@ li:last-child > .proj-row .proj-rail::before { bottom: auto; height: calc(1.1rem
 
 /* About: numbered story chapters and skill columns */
 .story-chapters { border-top: 1px solid var(--fg); }
-.story-chapter { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { grid-template-columns: 4rem minmax(0, 1fr); } }
-.story-chapter-num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); padding-top: 0.6rem; }
+.story-chapter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 2rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; } }
+.story-figure { font-family: var(--font-mono); font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.2; letter-spacing: -0.04em; color: var(--accent); }
 .skill-col { padding: 1.75rem 0; border-bottom: 1px solid var(--line); @media (width >= 768px) { padding: 2rem 2rem 2rem 0; border-bottom: 0; & + .skill-col { padding-left: 2rem; border-left: 1px solid var(--line); } } }
 
 /* Recruiter page: the fact strip and the three offers */
@@ -939,7 +978,6 @@ html[data-static] [style*="opacity:0"] { opacity: 1 !important; transform: none 
   .fact dd { font-size: clamp(2.25rem, 11.5vw, 3rem); }
   .fact dt { font-size: 0.875rem; }
   .story-chapter { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 1.5rem 0; }
-  .story-chapter-num { padding-top: 0; }
   /* A whole crossed-out paragraph is hard to read at this width, so the red dot marks it instead. */
   .strike-text { background-image: none; }
 }

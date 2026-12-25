@@ -1,10 +1,10 @@
 export const recruiterSummary =
-  "I fix the systems businesses run on, usually the ones held together by spreadsheets. I'm looking for a remote role in business systems, operations or automation.";
+  "I spot what slows a team down, propose the fix, and lead it until people are using it. I'm looking for a remote role in tech consulting, systems operations or business analysis.";
 
 export const lookingFor = {
-  headline: "Open to remote roles in business systems, operations and automation.",
+  headline: "Open to remote roles in tech consulting, systems operations and business analysis.",
   workMode: "Based in Manila, Philippines (UTC+8).",
-  areas: ["Business systems", "Operations", "Automation"],
+  areas: ["Tech consulting", "Systems operations", "Business analysis"],
 };
 
 /** What kind of hire Keene is, in plain terms. Graduation year and payment confirmed by Keene (Dec 2026). */
@@ -26,55 +26,55 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    title: "Business systems",
+    title: "Systems consulting",
     description:
-      "One database and web portal in place of scattered spreadsheets. At Ritual Matcha I proposed and led the move off 10+ Google Sheets, delivered in about 2 months with zero data lost.",
+      "I learn how your team works, propose what should change, and lead the change. At Ritual Matcha I proposed and led the move off 10+ Google Sheets, delivered in about 2 months with zero data lost.",
     highlights: [
-      "SQL (Postgres) and Supabase",
-      "Google sign-in and role-based access",
-      "Shopify integration",
+      "Mapping a process before changing it",
+      "Proposals founders can say yes to",
       "Migrations checked record by record",
+      "Access by role, and handover notes",
     ],
   },
   {
-    title: "Operations",
+    title: "Systems operations",
     description:
-      "Inventory, purchasing and sales operations for a supplier serving 500+ cafés. I cut purchase-order turnaround from a week to same-day and receiving a delivery from 8 minutes to 1.",
+      "Inventory, purchasing, reporting and outreach. I cut purchase-order turnaround from a week to same-day and receiving a delivery from 8 minutes to 1, and automated 1,000+ messages a week at GoRocky.",
     highlights: [
       "Inventory across 40+ SKUs and 3 locations",
       "Purchase orders and receiving",
       "Sales and restocking dashboards",
-      "Mapping a process before changing it",
+      "Repeat work automated with Apps Script, Python and n8n",
     ],
   },
   {
-    title: "Automation",
+    title: "Business analysis",
     description:
-      "I automate the reports and outreach people do by hand. At GoRocky I built an n8n pipeline sending 1,000+ messages a week, and for another client I cut a payroll report from one business day to under 20 minutes.",
+      "I turn a messy question into numbers a team can decide with. GoRocky's leadership approved a joint venture using the financial model I built, and I've led case teams into national and international semifinals.",
     highlights: [
-      "Google Apps Script and Python",
-      "n8n workflows",
-      "Reporting and dashboards",
-      "AI coding agents, with everything reviewed and tested",
+      "Financial modeling",
+      "Market research and entry strategy",
+      "SQL, Excel and Power BI",
+      "Presenting to founders and judges",
     ],
   },
 ];
 
 export const reasons = [
   {
-    title: "I build what I recommend",
+    title: "I don't wait to be asked",
     description:
-      "If I tell you a process needs fixing, I can also build the fix, document it, and hand it over so your team can run it without me.",
+      "If I see a process that needs fixing, I'll tell you, show you a better way and offer to lead it. That's how I went from intern to running Ritual Matcha's systems.",
   },
   {
-    title: "I speak business and code",
+    title: "I start with the people",
     description:
-      "I study Management Engineering, so I map a process and talk to the people in it before I build. I've also been shipping software for clients for five years.",
+      "I study Management Engineering, so I map a process and talk to the people in it before I change anything. I can explain the technical side in plain words, too.",
   },
   {
-    title: "People use what I build",
+    title: "I see it through",
     description:
-      "Ritual Matcha runs on a system I built. Before that came 30+ clients in the US, UK and Singapore, the first of them when I was 13.",
+      "I can also build the fix, document it, and hand it over so your team can run it without me. I've done that for 30+ clients in the US, UK and Singapore, the first of them when I was 13.",
   },
 ];
 

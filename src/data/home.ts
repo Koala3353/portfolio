@@ -38,20 +38,12 @@ export const ledger: {
     short: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. The studio made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*.",
   },
   {
-    what: "Moved Ritual Matcha off spreadsheets and onto one database",
-    where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
-    before: "10+ sheets",
-    after: "1 database",
-    note: "Orders, stock and sales used to live in **more than ten Google Sheets** that *disagreed with each other*. Now __each record is entered once__, in a system that carries **9-figure peso sales (millions in US dollars)** and hundreds of transactions a day.",
-    short: "Orders, stock and sales used to live in Google Sheets that *disagreed with each other*. Now __each record is entered once__, in a system that carries **9-figure peso sales (millions in US dollars)**.",
-  },
-  {
-    what: "Built Ritual Matcha's operations platform, database and web app",
+    what: "Led Ritual Matcha's move from spreadsheets to one database",
     where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
     side: "0 records lost · 0 new hires",
     after: "2 months",
-    note: "It went from proposal to live in **two months** and has run the business __since September 2026__, built on Supabase Postgres and Cloudflare with *no new hires and no new software spend*. I __directed AI coding agents and reviewed their work closely__, managed one intern, and moved every record across **without losing any**.",
-    short: "It went from proposal to live in **two months** and has run the business __since September 2026__, with *no new hires and no new software spend*.",
+    note: "It went from __my proposal__ to live in **two months** and has run the business since September 2026, with *no new hires and no new software spend*. I mapped every process first, managed one intern, and moved every record across **without losing any**. It now carries **9-figure peso sales (millions in US dollars)**.",
+    short: "It went from __my proposal__ to live in **two months**, with *no new hires and no new software spend*. It now carries **9-figure peso sales (millions in US dollars)**.",
   },
   {
     what: "Built the financial model that got a joint venture approved",
@@ -79,23 +71,23 @@ export const ledger: {
   },
 ];
 
-/** "How I work" on the home page: the habits behind the numbers, each with proof from the résumé. */
+/** "How I work" on the About page: the habits behind the numbers, each with proof from the résumé. RichText markup. */
 export const traits: { title: string; body: string }[] = [
   {
-    title: "I learn fast",
-    body: "I learned to pitch, negotiate and deliver by running my own studio for five years, with clients in three countries. At GoRocky I worked with the German founders and built them a financial model and an automation pipeline.",
-  },
-  {
     title: "I go looking for what's broken",
-    body: "As an intern at Ritual Matcha, I noticed the dashboards took 2 minutes to load and would likely start timing out within a year. I brought that to the founders along with a proposal for one database, and they put me in charge of building it. It took about two months.",
+    body: "As an intern at Ritual Matcha, I noticed the dashboards took **2 minutes to load** and would likely start timing out within a year. *Nobody had assigned me that problem.* I brought it to the founders with a proposal, and __they put me in charge__.",
   },
   {
-    title: "I propose it, then build it end to end",
-    body: "The Management Engineering Association's leadership camp took applications through Google Forms until I pitched a custom portal and led the team that built it. I also built Ateneo Celadon's first professional website, with an applicant portal and a project manager toolkit inside.",
+    title: "I propose it, then see it through",
+    body: "The LEADS camp took applications through Google Forms until I __pitched a custom portal__ and led the team behind it. It drew **142 applicants, a record**. I did the same for the Rose Sale's online shop.",
   },
   {
-    title: "I lead teams",
-    body: "The biggest was a recruitment team of 44 people across 6 committees, and I've also led a 17-person department. I've been team leader in every case competition I've entered, and at Case Consilium we reached the international semifinals, in the top 4%.",
+    title: "I bring people with me",
+    body: "I directed **44 people across 6 committees** for Recruitment Week and led a **17-person department**. I've also been __team leader in every case competition__ I've entered.",
+  },
+  {
+    title: "I learn fast",
+    body: "I learned to pitch, negotiate and deliver by __running my own studio for five years__, with clients in **three countries**. At GoRocky I worked *directly with the German founders*.",
   },
 ];
 
@@ -132,48 +124,45 @@ export const caseStudies: { slug: string; blurb?: string; impact?: string; impac
   { slug: "splurge", impact: "57%", impactLabel: "of receipt lines read, up from 12.5%" },
 ];
 
-/** Smaller builds listed under the case studies, by slug. */
-export const alsoBuilt = ["setstamp", "budge", "tuft", "pop-portal", "kandama-market-entry-model", "celadon-website"];
-
 /**
- * The three paths Keene is open to, each with proof from the résumé.
+ * The three roles Keene is aiming for, each with proof from the résumé.
  * `work` holds project slugs from src/data/projects.ts.
  */
 export const paths = [
   {
-    id: "tech",
-    title: "Business systems",
-    kicker: "Databases, portals and internal tools",
-    body: "I replace spreadsheets that disagree with one database, where each record only has to be entered once.",
+    id: "consulting",
+    title: "Systems consulting",
+    kicker: "Spotting what holds a team back, and leading the change",
+    body: "I learn how a team works, propose what should replace the spreadsheets and forms, and stay until people are using it.",
     proof: [
-      "Moved Ritual Matcha off 10+ spreadsheets onto one database, with zero data lost",
-      "5 years of client builds for 30+ clients in the US, UK and Singapore",
+      "Proposed and led Ritual Matcha's move off 10+ spreadsheets, with zero records lost",
+      "Pitched and led the portal behind a record 142 applicants for the LEADS camp",
+      "Won and served 30+ clients in the US, UK and Singapore on my own",
     ],
-    skillGroup: "Development",
-    work: ["rmc-platform", "he-venue-explorer", "leads-applicant-portal", "celadon-website", "celadon-pm-toolkit", "mahjong-leaderboard", "ceda-console", "kolmi"],
+    work: ["rmc-platform", "leads-applicant-portal", "celadon-rose-sale-system", "celadon-website", "celadon-pm-toolkit"],
   },
   {
-    id: "consulting",
-    title: "Operations",
-    kicker: "Inventory, purchasing and sales operations",
-    body: "I mapped the daily operations of a B2B matcha supplier serving 500+ cafés in the Philippines, then rebuilt them step by step.",
+    id: "operations",
+    title: "Systems operations",
+    kicker: "Inventory, purchasing, reports and repeat work",
+    body: "I find the steps that eat a team's week, then shorten them or make them run on their own.",
     proof: [
       "Cut purchase-order turnaround from a week to same-day",
       "Cut receiving a delivery from 8 minutes to 1",
+      "Automated 1,000+ outreach messages a week at GoRocky",
     ],
-    skillGroup: "Operations and logic",
-    work: ["celadon-rose-sale-system", "kandama-market-entry-model", "for-you-delivery-model", "bakery-website", "tlb-kitchen-api", "ateneo-eats"],
+    work: ["apps-script-automations", "pop-portal", "proof-of-purchase-api", "excel-summarizer", "tlb-kitchen-api"],
   },
   {
-    id: "fmcg",
-    title: "Automation",
-    kicker: "Reports, outreach and repeat work",
-    body: "I take the reports and messages people send by hand and turn them into scripts and workflows that run on their own.",
+    id: "analysis",
+    title: "Business analysis",
+    kicker: "Process mapping, financial models and research",
+    body: "I turn a messy question into numbers a team can decide with, and I say what I would do about it.",
     proof: [
-      "Automated 1,000+ outreach messages a week with n8n at GoRocky",
-      "Cut a payroll report from one business day to under 20 minutes",
+      "Built the financial model GoRocky's leadership used to approve a joint venture",
+      "Top 5 of 200+ teams at BPI DataWave, with a desk that sorts data and AI requests",
+      "Top 4% of 5,861+ entrants at Case Consilium, an international case competition",
     ],
-    skillGroup: "Development",
-    work: ["apps-script-automations", "pop-portal", "proof-of-purchase-api", "excel-summarizer", "google-sheet-credentials-maker"],
+    work: ["kandama-market-entry-model", "for-you-delivery-model", "ceda-console", "he-venue-explorer"],
   },
 ] as const;

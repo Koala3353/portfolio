@@ -12,13 +12,14 @@ import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
 import LaneTabs from "@/components/home/LaneTabs";
+import AtOnce from "@/components/home/AtOnce";
+import Initiative from "@/components/home/Initiative";
 import OnStage from "@/components/home/OnStage";
 import ProblemFix from "@/components/projects/ProblemFix";
-import ProjectPeek from "@/components/projects/ProjectPeek";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
 import BtnArrow from "@/components/ui/BtnArrow";
 import { basePath, pageUrl, site } from "@/lib/site";
-import { caseStudies, alsoBuilt, paths, workWithMe } from "@/data/home";
+import { caseStudies, paths, workWithMe } from "@/data/home";
 import { projects, type Project } from "@/data/projects";
 import { testimonials } from "@/data/testimonials";
 
@@ -40,10 +41,7 @@ const projectBySlug = (slug: string) => {
   return p;
 };
 
-/** The five case competitions, each with the first sentence of its description as context. */
 const quote = testimonials.find((t) => t.name === "Melvin Martinez") ?? testimonials[0];
-
-const also = alsoBuilt.map(projectBySlug);
 
 const lanes = paths.map((p) => ({
   id: p.id,
@@ -108,18 +106,44 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      {/* Results: the pitch opens with what I have done, the studio first */}
+      {/* The hook: initiative, shown the same way for every place */}
+      <section aria-labelledby="moves-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">What I do wherever I go</p>
+          <ScrollTitle slide id="moves-title" className="section-title section-title-xl">
+            I don&apos;t <span className="em-serif">wait</span>{" "}to be asked
+          </ScrollTitle>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
+            Each of these places was getting by with something slow or scattered. I can&apos;t leave that alone, so I look
+            for a better way, get people behind it, and stay until they&apos;re using it.
+          </p>
+        </div>
+        <Initiative />
+      </section>
+
+      {/* Results: figures, the studio first */}
       <section aria-labelledby="changed-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
           <p className="status-line">Results</p>
           <ScrollTitle slide id="changed-title">
-            Six things I&apos;ve <span className="em-serif">built</span>{" "}or fixed
+            Five results with a <span className="em-serif">number</span>{" "}on them
           </ScrollTitle>
         </Reveal>
         <ChangeStory />
         <Link href="/experience" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted link-underline">
           How each one happened <ArrowRight aria-hidden className="size-4" />
         </Link>
+      </section>
+
+      {/* All at once: the load he carried, and the grades that held */}
+      <section aria-labelledby="once-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <p className="status-line">2021 to now</p>
+          <ScrollTitle slide id="once-title">
+            All of it at once, with the <span className="em-serif">grades</span>{" "}to match
+          </ScrollTitle>
+        </div>
+        <AtOnce />
       </section>
 
       {/* Selected work: real screenshots, one figure each */}
@@ -207,36 +231,20 @@ export default function HomePage() {
         </DriftRow>
         </div>
 
-        <Reveal className="mt-10">
-          <p className="status-line">Also built</p>
-          <ul className="ruled-list mt-3 grid md:grid-cols-2 md:gap-x-10">
-            {also.map((w) => (
-              <li key={w.slug}>
-                <ProjectPeek project={w} className="group flex min-h-12 w-full items-center justify-between gap-4 py-2 text-left">
-                  <span className="font-medium transition-colors group-hover:text-accent">{w.title}</span>
-                  <span className="flex items-center gap-2 font-mono text-xs text-subtle">
-                    {w.year} · {w.category}
-                    <ArrowUpRight aria-hidden className="size-4" />
-                  </span>
-                </ProjectPeek>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </section>
 
 
-      <WordBand words={["business systems", "operations", "automation"]} />
+      <WordBand words={["spot it", "pitch it", "lead it"]} />
 
       {/* The three lanes, as doors */}
       <section aria-labelledby="paths-title" className="container-page pb-24 md:pb-32">
         <Reveal className="section-head">
-          <p className="status-line">Three lanes</p>
+          <p className="status-line">Where I fit</p>
           <ScrollTitle slide id="paths-title">
-            What I&apos;ve done in each lane
+            Three roles I&apos;m <span className="em-serif">ready</span>{" "}for
           </ScrollTitle>
           <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-            Find the one you&apos;re hiring for. Each lists what I did and what I shipped.
+            Pick the one you&apos;re hiring for to see what I&apos;ve already done in it.
           </p>
         </Reveal>
         <LaneTabs lanes={lanes} />
@@ -319,8 +327,8 @@ export default function HomePage() {
             id="cta-title"
             className="closer-title"
             words={[
-              { t: "Hiring" }, { t: "for" }, { t: "business" }, { t: "systems," }, { t: "operations" }, { t: "or" },
-              { t: "automation?", em: true },
+              { t: "Need" }, { t: "someone" }, { t: "who" }, { t: "won't", em: true }, { t: "wait", em: true }, { t: "to" }, { t: "be" },
+              { t: "told?" },
             ]}
           />
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">

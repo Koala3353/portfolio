@@ -1,118 +1,73 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { useMotionValue, useReducedMotion } from "motion/react";
-import { Rows, Shuffle } from "@phosphor-icons/react/dist/ssr";
+import { animate, useMotionValue } from "motion/react";
+import { ArrowCounterClockwise } from "@phosphor-icons/react/dist/ssr";
 import { useMotionOk } from "@/lib/useMotionOk";
-import { useRich3D } from "@/lib/useRich3D";
+import Schema from "./Schema";
 import SheetsFlat from "./SheetsFlat";
-import SheetsStill from "./SheetsStill";
 
-// three.js lives only in this chunk, fetched after the page has loaded and gone idle.
-const SheetsScene = dynamic(() => import("./SheetsScene"), { ssr: false });
+/** How long the mess stays up before it sorts itself, and how long the sorting takes (seconds). */
+const HOLD = 1.1;
+const BUILD = 3;
 
 /**
- * The hero's signature piece: messy sheets that sort themselves as you scroll, or when you press the button.
- * It starts as SheetsFlat (SVG and CSS, messy from the first paint), which is all that phones get.
- * On larger screens with WebGL, the three.js scene loads once the browser is idle and takes over.
- * With reduced motion the finished table shows as a still. Scroll is only read, never held.
+ * The hero's signature piece: messy sheets that rebuild themselves into one linked database.
+ * It plays by itself once it is on screen and the loading screen has gone, so nobody can scroll past
+ * the ending. The button plays it again. With reduced motion the finished database shows as a still.
  */
 export default function HeroStage() {
-  const rich = useRich3D();
   const moves = useMotionOk();
-  const reduce = useReducedMotion() ?? false;
   const stage = useRef<HTMLDivElement>(null);
-  const progress = useRef(0);
-  const flat = useMotionValue(0);
-  const [load, setLoad] = useState(false);
-  const [live, setLive] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const [manual, setManual] = useState<null | 0 | 1>(null);
-  const [sorted, setSorted] = useState(false);
-  const manualRef = useRef(manual);
-  useEffect(() => {
-    manualRef.current = manual;
-  }, [manual]);
+  const progress = useMotionValue(0);
+  const run = useRef<ReturnType<typeof animate> | null>(null);
+  const [finished, setFinished] = useState(false);
 
-  // Wait for the load event and an idle moment, so text and images always come first.
-  useEffect(() => {
-    if (!rich) return;
-    let cancelled = false;
-    const go = () => {
-      const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
-      idle(() => !cancelled && setLoad(true));
-    };
-    if (document.readyState === "complete") go();
-    else window.addEventListener("load", go, { once: true });
-    return () => {
-      cancelled = true;
-      window.removeEventListener("load", go);
-    };
-  }, [rich]);
-
-  // Scroll drives progress. On tablets and up the sheets sort over the first 45% of a screen.
-  // On phones, where they sit below the text, they stay messy until they are properly in view, and finish near the middle.
-  useEffect(() => {
-    if (!moves) return;
-    let start = 0;
-    let length = 1;
-    const measure = () => {
-      const vh = window.innerHeight;
-      let top = 0;
-      for (let el: HTMLElement | null = stage.current; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
-      const middle = top + (stage.current?.offsetHeight ?? 0) / 2;
-      const phone = window.innerWidth < 640;
-      start = phone ? Math.max(0, middle - vh * 0.7) : 0;
-      length = vh * (start > 0 ? 0.36 : 0.45);
-    };
-    const onScroll = () => {
-      if (manualRef.current !== null) return;
-      const p = Math.min(1, Math.max(0, (window.scrollY - start) / length));
-      progress.current = p;
-      flat.set(p);
-      setSorted((s) => (s === p > 0.5 ? s : p > 0.5));
-    };
-    const onResize = () => {
-      measure();
-      onScroll();
-    };
-    onResize();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [moves, flat]);
-
-  // Stop drawing while the hero is off screen.
-  useEffect(() => {
-    const el = stage.current;
-    if (!el || !load) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [load]);
-
-  const toggle = () => {
-    const next = sorted ? 0 : 1;
-    setManual(next);
-    setSorted(next === 1);
-    progress.current = next;
-    flat.set(next);
+  const play = (delay: number) => {
+    run.current?.stop();
+    run.current = animate(progress, 1, { duration: BUILD, delay, ease: "linear", onComplete: () => setFinished(true) });
   };
 
-  const showScene = rich && load;
+  useEffect(() => {
+    const el = stage.current;
+    if (!moves || !el) return;
+    const root = document.documentElement;
+    let seen = false;
+    let started = false;
+    const tryStart = () => {
+      if (started || !seen || root.hasAttribute("data-boot")) return;
+      started = true;
+      play(HOLD);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      // Most of it showing, or it fills most of a short screen (a phone held sideways).
+      seen = e.intersectionRatio >= 0.85 || e.intersectionRect.height >= innerHeight * 0.6;
+      tryStart();
+    }, { threshold: [0.25, 0.4, 0.55, 0.7, 0.85, 1] });
+    io.observe(el);
+    const mo = new MutationObserver(tryStart);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-boot"] });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      run.current?.stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moves]);
+
+  const replay = () => {
+    setFinished(false);
+    run.current?.stop();
+    run.current = animate(progress, 0, { duration: 0.7, ease: "easeInOut", onComplete: () => play(0.5) });
+  };
 
   return (
-    <div ref={stage} className="hero-stage" data-live={showScene && live ? "" : undefined} data-still={moves ? undefined : ""}>
-      <SheetsStill className="hero-still" />
-      <SheetsFlat progress={flat} />
-      {showScene && <SheetsScene progress={progress} reduce={reduce} active={visible} onReady={() => setLive(true)} />}
-      <button type="button" className="hero-toggle" onClick={toggle} aria-pressed={sorted}>
-        {sorted ? <Shuffle aria-hidden className="size-4" /> : <Rows aria-hidden className="size-4" />}
-        {sorted ? "Mess them up again" : "Sort the sheets"}
+    <div ref={stage} className="hero-stage" data-still={moves ? undefined : ""} data-done={finished ? "" : undefined}>
+      <Schema className="hero-still" />
+      <SheetsFlat progress={progress} />
+      <button type="button" className="hero-toggle" onClick={replay} disabled={!finished}>
+        <ArrowCounterClockwise aria-hidden className="size-4" />
+        Play it again
       </button>
     </div>
   );

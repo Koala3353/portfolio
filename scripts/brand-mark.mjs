@@ -1,6 +1,5 @@
 /**
- * The site's mark ("Sheets to System"): a cream "K" on a warm near-black tile ruled like a
- * spreadsheet, with one amber highlighted cell. One source for the favicon, the app icons,
+ * The site's mark ("Sheets to System"): a cream "K" on a warm near-black tile. The K reads as a schema link, its leg landing on one amber record. One source for the favicon, the app icons,
  * and the inline mark (src/components/brand/markSvg.ts).
  *
  *   node scripts/brand-mark.mjs        # writes the SVG sources and every icon size
@@ -12,30 +11,27 @@ const TILE = "#161616";
 const INK = "#EDEAE3";
 const AMBER = "#F2C46B";
 /** The K's three strokes, centred in the 512 tile. */
-const K = ["M182 140v232", "M200 270L332 140", "M248 224l90 148"];
+const K = ["M182 140v232", "M200 270L332 140", "M248 224l82 134"];
 
 /**
- * Build the mark. `small` drops the grid rules, which turn to mush at 16-32px, and thickens the K.
+ * Build the mark. `small` thickens the K for 16-32px.
  * Parts carry classes (b-tile, b-k1..3, b-spark) so the loading screen can animate them,
  * and the K strokes use pathLength="1" so they can be drawn on.
  */
 export function markSvg({ small = false, tile = true, rx = 116 } = {}) {
   const sw = small ? 78 : 60;
   const strokes = `<g stroke="${INK}" stroke-width="${sw}">${K.map((d, i) => `<path class="b-k${i + 1}" pathLength="1" d="${d}"/>`).join("")}</g>`;
-  const rules = [171, 341]
-    .map((v) => `<path d="M${v} 0v512M0 ${v}h512"/>`)
-    .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 ${
   tile
     ? `<g class="b-tile"><rect width="512" height="512" rx="${rx}" fill="${TILE}"/>${
-        small ? "" : `<g stroke="${INK}" stroke-opacity="0.1" stroke-width="4">${rules}</g>`
+        ""
       }<rect x="6" y="6" width="500" height="500" rx="${Math.max(0, rx - 6)}" fill="none" stroke="${INK}" stroke-opacity="0.1" stroke-width="10"/></g>`
     : ""
 }
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">${strokes}</g>
-<rect class="b-spark" style="transform-origin:404px 404px" x="${small ? 370 : 376}" y="${small ? 370 : 376}" width="${small ? 72 : 58}" height="${small ? 72 : 58}" rx="10" fill="${AMBER}"/>
+<rect class="b-spark" style="transform-origin:352px 380px" x="${small ? 296 : 304}" y="${small ? 324 : 332}" width="${small ? 112 : 96}" height="${small ? 112 : 96}" rx="${small ? 24 : 22}" fill="${AMBER}"/>
 </svg>`;
 }
 

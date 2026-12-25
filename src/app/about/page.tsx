@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageCloser from "@/components/PageCloser";
 import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
+import RichText from "@/components/RichText";
 import Reveal from "@/components/Reveal";
 import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
@@ -33,12 +34,12 @@ export default function AboutPage() {
               </ScrollTitle>
             </div>
             <ol className="story-chapters">
-              {story.map((s, i) => (
+              {story.map((s) => (
                 <Reveal as="li" key={s.title} className="story-chapter">
-                  <span className="story-chapter-num">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="story-figure">{s.figure}</p>
                   <div>
                     <h3 className="font-display text-[clamp(1.75rem,3vw,2.375rem)] leading-[1.05]">{s.title}</h3>
-                    <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-muted">{s.body}</p>
+                    <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-muted"><RichText text={s.body} /></p>
                   </div>
                 </Reveal>
               ))}
@@ -83,7 +84,7 @@ export default function AboutPage() {
             <Reveal as="li" key={t.title} delay={(i % 2) * 0.06} className="habit">
               <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">{t.title}</h3>
-              <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{t.body}</p>
+              <p className="mt-3 max-w-[52ch] leading-relaxed text-muted"><RichText text={t.body} /></p>
             </Reveal>
           ))}
         </ol>

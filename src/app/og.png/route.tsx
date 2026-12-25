@@ -34,7 +34,7 @@ export function GET() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 29, lineHeight: 1.35, color: "#A9A59C" }}>
             <span>Diagnoses how a business runs, then builds the fix.</span>
-            <span>Open to remote roles in business systems, operations and automation.</span>
+            <span>I spot what slows a team down, pitch the fix and lead it through.</span>
           </div>
         </div>
       </div>

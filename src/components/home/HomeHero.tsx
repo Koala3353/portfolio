@@ -7,15 +7,15 @@ import { useScrollFx } from "@/lib/useMotionOk";
 import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import BtnArrow from "@/components/ui/BtnArrow";
 import CyclingWord from "./CyclingWord";
-import SheetsStill from "./SheetsStill";
+import Schema from "./Schema";
 import MessySheets from "./MessySheets";
 import HoverPreview from "./HoverPreview";
 import HeroStage from "./HeroStage";
 import { site } from "@/lib/site";
 import { availability } from "@/data/services";
 
-/** Each phrase carries its own verb, so none reads oddly ("I fix automation"). */
-const lanes = ["fix business systems", "run operations", "build automation"] as const;
+/** What Keene does, in the order it happens. Each phrase carries its own verb. */
+const steps = ["spot what's broken", "pitch the fix", "lead the change"] as const;
 
 /**
  * The first screen: who Keene is and what he does, readable before any 3D code loads.
@@ -40,19 +40,19 @@ export default function HomeHero() {
             </h1>
             <p className="hero-role rise" style={{ "--i": 1 } as React.CSSProperties}>
               <span>I </span>
-              <CyclingWord words={lanes} />
+              <CyclingWord words={steps} />
             </p>
             <p className="hero-intro rise" style={{ "--i": 2 } as React.CSSProperties}>
-              I fix the{" "}
-              <HoverPreview visual={<SheetsStill className="peek-visual" />} caption="After: one table everyone works from">
-                systems
-              </HoverPreview>{" "}
-              businesses run on, usually the ones held together by{" "}
+              I joined <span className="mark whitespace-nowrap">Ritual Matcha</span> as an intern and saw that the{" "}
               <HoverPreview visual={<MessySheets className="peek-visual" />} caption="Before: copies of the same sheet that disagree">
                 <span className="em-serif hero-em">spreadsheets</span>
+              </HoverPreview>{" "}
+              it ran on wouldn&apos;t last another year. So I proposed{" "}
+              <HoverPreview visual={<Schema className="peek-visual" />} caption="After: one database everyone works from">
+                one database
               </HoverPreview>
-              . Business Systems Consultant at <span className="mark whitespace-nowrap">Ritual Matcha</span>, which supplies matcha to{" "}
-              <span className="mark whitespace-nowrap">500+ cafés</span> in the Philippines.
+              , and the founders put me in charge of it. Now I&apos;m their Business Systems Consultant, and that system runs a
+              supplier to <span className="mark whitespace-nowrap">500+ cafés</span> in the Philippines.
             </p>
             <div className="hero-actions rise" style={{ "--i": 3 } as React.CSSProperties}>
               <Link href="/contact" className="btn btn-primary">

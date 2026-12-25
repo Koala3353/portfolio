@@ -1,17 +1,17 @@
 "use client";
 
-import { motion, useSpring, useTransform, type MotionValue } from "motion/react";
-import SheetsStill from "./SheetsStill";
+import { motion, useTransform, type MotionValue } from "motion/react";
+import Schema, { TABLES, TABLE_W, VIEW, tableHeight } from "./Schema";
 
 /*
-  The hero piece without three.js: five messy sheets that slide, straighten and merge into the clean table.
-  It is plain SVG and CSS transforms, so it is there from the first paint and light enough for phones.
-  Larger screens swap in the WebGL scene on top once that has loaded. `progress`: 0 messy, 1 sorted.
+  The hero piece: five messy sheets that each become a table in one linked database.
+  Plain SVG and CSS transforms, so it is there from the first paint and sharp at any size.
+  `progress`: 0 messy, 1 a working database.
 */
 
 type Pose = { x: number; y: number; rx: number; ry: number; rz: number };
 
-/** Same arrangement as the WebGL scene (percent of the stage, degrees). */
+/** Where each messy sheet starts (percent of the stage, degrees). */
 const POSES: Pose[] = [
   { x: -15, y: -17, rx: 8, ry: 22, rz: -9 },
   { x: 15, y: -13, rx: -10, ry: -18, rz: 7 },
@@ -74,15 +74,29 @@ function Sheet({ n }: { n: number }) {
   );
 }
 
-function Layer({ n, t }: { n: number; t: MotionValue<number> }) {
-  const p = POSES[n];
-  const x = useTransform(t, [0, 1], [`${p.x}%`, "0%"]);
-  const y = useTransform(t, [0, 1], [`${p.y}%`, "0%"]);
-  const rotateX = useTransform(t, [0, 1], [p.rx, 0]);
-  const rotateY = useTransform(t, [0, 1], [p.ry, 0]);
-  const rotateZ = useTransform(t, [0, 1], [p.rz, 0]);
-  const scale = useTransform(t, [0, 1], [0.7, 0.94]);
-  const opacity = useTransform(t, [0.7, 0.95], [1, 0]);
+/** Where a sheet flies to: the table it turns into. The last sheet has none and folds into the middle. */
+function landing(n: number) {
+  const t = TABLES[n];
+  if (!t) return { x: 0, y: 0, scale: 0.3 };
+  return {
+    x: ((t.x + TABLE_W / 2) / VIEW.w - 0.5) * 100,
+    y: ((t.y + tableHeight(t) / 2) / VIEW.h - 0.5) * 100,
+    scale: TABLE_W / VIEW.w,
+  };
+}
+
+function Layer({ n, p }: { n: number; p: MotionValue<number> }) {
+  const from = POSES[n];
+  const to = landing(n);
+  const span = [n * 0.03, 0.5 + n * 0.03];
+  const ease = { ease: (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2) };
+  const x = useTransform(p, span, [`${from.x}%`, `${to.x}%`], ease);
+  const y = useTransform(p, span, [`${from.y}%`, `${to.y}%`], ease);
+  const rotateX = useTransform(p, span, [from.rx, 0], ease);
+  const rotateY = useTransform(p, span, [from.ry, 0], ease);
+  const rotateZ = useTransform(p, span, [from.rz, 0], ease);
+  const scale = useTransform(p, span, [0.7, to.scale], ease);
+  const opacity = useTransform(p, [0.5 + n * 0.03, 0.62 + n * 0.03], [1, 0]);
   return (
     <motion.div className="sheet-layer" style={{ x, y, rotateX, rotateY, rotateZ, scale, opacity }}>
       <Sheet n={n} />
@@ -91,17 +105,12 @@ function Layer({ n, t }: { n: number; t: MotionValue<number> }) {
 }
 
 export default function SheetsFlat({ progress }: { progress: MotionValue<number> }) {
-  const t = useSpring(progress, { stiffness: 130, damping: 24, mass: 0.5 });
-  const cleanOpacity = useTransform(t, [0.6, 0.9], [0, 1]);
-  const cleanScale = useTransform(t, [0.6, 1], [0.86, 1]);
   return (
     <div className="hero-flat">
+      <Schema p={progress} className="schema" />
       {POSES.map((_, n) => (
-        <Layer key={n} n={n} t={t} />
+        <Layer key={n} n={n} p={progress} />
       ))}
-      <motion.div className="sheet-layer" style={{ opacity: cleanOpacity, scale: cleanScale }}>
-        <SheetsStill className="sheet-svg" />
-      </motion.div>
     </div>
   );
 }

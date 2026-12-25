@@ -62,7 +62,7 @@ const personJsonLd = {
   description: site.description,
   jobTitle: "Business Systems Consultant",
   worksFor: { "@type": "Organization", name: "Ritual Matcha Co.", url: "https://ritualmatcha.ph" },
-  knowsAbout: ["Business systems", "Operations", "Workflow automation", "Spreadsheets", "Database migration", "Web development"],
+  knowsAbout: ["Business systems", "Systems consulting", "Business analysis", "Operations", "Workflow automation", "Spreadsheets", "Database migration", "Web development"],
   address: { "@type": "PostalAddress", addressLocality: "Manila", addressCountry: "PH" },
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.linkedin],
