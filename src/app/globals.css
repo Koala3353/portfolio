@@ -421,7 +421,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes gloss-in { from { opacity: 0; translate: 0 0.6rem; } }
 .gloss-list { display: grid; gap: 1rem; margin-top: 2.5rem; @media (width >= 700px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (width >= 1100px) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Small phones: the headline only, and no GitHub row, so the bars keep enough height for their names */
-@media (width < 700px) and (height < 740px) { .trip-now .gloss { height: 2.4rem; padding-block: 0; } .trip-now :is(.gloss-text, .gloss-name) { display: none; } .trip-now .gloss-head { font-size: 1.25rem; } .trip .trip-lane-sites { display: none; } }
+@media (width < 700px) and (height < 740px) { .trip-now .gloss { height: 2.4rem; padding-block: 0; } .trip-now :is(.gloss-text, .gloss-name) { display: none; } .trip-now .gloss-head { font-size: min(1.25rem, 5vw); } .trip .trip-lane-sites { display: none; } }
 /* The bar being explained */
 .trip-bars li[data-on] { z-index: 1; & .trip-bar { box-shadow: 0 0 0 2px var(--hue), inset 4px 0 0 var(--hue); } & .trip-dot { scale: 1.5; } & .trip-name { font-weight: 600; color: var(--fg); } }
 .trip-bars li:not([data-on]) .trip-name:not([data-in]) { color: var(--muted); }
