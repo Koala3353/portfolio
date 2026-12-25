@@ -14,10 +14,9 @@ export const stack = [
 export const heroStack = ["React", "Next.js", "TypeScript", "Python", "SQL", "Supabase", "Apps Script", "n8n"] as const;
 
 /**
- * "What I changed" on the home page: the results that matter most, one at a time.
- * Every row restates a figure from the résumé (BRIGADO-Resume.pdf). Money is shown as a rough scale
- * in pesos with a rough US dollar figure (about PHP 58 to US$1), never exact amounts, except the
- * studio profit, which Keene cleared for exact use. `before` is optional; without it only `after` shows.
+ * "I don't wait to be asked" on the home page: places Keene improved, one at a time (ChangeStory).
+ * `before` is how it worked when Keene arrived, `after` is what replaced it. Facts come from the résumé
+ * (BRIGADO-Resume.pdf), src/data/experience.ts and Keene (Dec 2026). RichText markup in the notes.
  */
 export const ledger: {
   what: string;
@@ -30,44 +29,52 @@ export const ledger: {
   short: string;
 }[] = [
   {
-    what: "Started freelancing at 13 and grew it into a studio",
-    where: "Klick n Code · my own studio, 2021 to 2026",
-    side: "US · UK · Singapore",
-    after: "30+ clients",
-    note: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. I found, pitched, negotiated and delivered __every job myself__. Many of them came back for more, and by the time I closed the studio in 2026 it had made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*, fitted around classes and robotics competitions.",
-    short: "Clients in the **US, UK and Singapore** hired me *on my pitch and portfolio alone*. The studio made **PHP 390K+ (about US$6.7K) in profit** from *about 60 hours of actual work*.",
+    what: "I warned the founders before their sheets broke",
+    where: "Ritual Matcha · matcha supplier to 500+ cafés",
+    before: "10+ spreadsheets",
+    after: "One database",
+    note: "The dashboards took **2 minutes to load** and were on track to time out within a year. I was an intern, and *nobody had asked me to look into it*. I __proposed a replacement__, the founders put me in charge, and two months later the company ran on it, with **zero records lost**.",
+    short: "The dashboards were on track to time out within a year. As an intern, I __proposed a replacement__, the founders *put me in charge*, and we moved with **zero records lost**.",
   },
   {
-    what: "Led Ritual Matcha's move from spreadsheets to one database",
-    where: "Ritual Matcha Co. · matcha supplier to 500+ cafés",
-    side: "0 records lost · 0 new hires",
-    after: "2 months",
-    note: "It went from __my proposal__ to live in **two months** and has run the business since September 2026, with *no new hires and no new software spend*. I mapped every process first, managed one intern, and moved every record across **without losing any**. It now carries **9-figure peso sales (millions in US dollars)**.",
-    short: "It went from __my proposal__ to live in **two months**, with *no new hires and no new software spend*. It now carries **9-figure peso sales (millions in US dollars)**.",
+    what: "I pitched a portal, then led the team that built it",
+    where: "LEADS · a 3-day student leadership camp",
+    before: "Google Forms",
+    after: "Custom portal",
+    note: "Sign-ups had always been a plain form. I __proposed a proper portal__ that takes people from application to room booking, and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
+    short: "I __proposed a proper portal__ and *led the 5-person team* behind it. The camp drew **142 applicants**, a record and **67% more** than the year before.",
   },
   {
-    what: "Built the financial model that got a joint venture approved",
-    where: "GoRocky · men's health startup",
-    side: "Approved to launch",
-    after: "7-figure EBITDA",
-    note: "I built an __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos**, or tens of thousands of US dollars a month, and leadership used it to *approve the launch*.",
-    short: "I built an __end-to-end financial model__ projecting **7-figure monthly EBITDA in pesos** (tens of thousands of US dollars), and leadership used it to *approve the launch*.",
+    what: "I turned an order form into a real shop",
+    where: "Celadon Rose Sale · a student organization's yearly flower sale",
+    before: "Google Form",
+    after: "Online shop",
+    note: "I __pitched a store of its own__ for the sale and built it so every order still landed *in the sheet the team already used*. **About 850 people** used it, and a delivery portal for the runners helped deliveries **go up 35%**.",
+    short: "I __pitched a store of its own__ and built it so every order still landed *in the sheet the team already used*. **About 850 people** used it.",
   },
   {
-    what: "Took Ritual Matcha's purchase orders off paper",
-    where: "Ritual Matcha Co. · as a sales operations intern",
-    before: "1 week",
-    after: "Same day",
-    note: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. After I __digitized the whole flow__, they clear the same day. I also rebuilt the receiving tool, which took logging a delivery **from 8 minutes to 1**.",
-    short: "About **20 internal purchase orders a week** used to take *up to a week* to turn around. After I __digitized the whole flow__, they clear the same day.",
+    what: "I gave the event team one place to work from",
+    where: "TEDxAteneodeManilaU · an independently organized TEDx event",
+    before: "Scattered files",
+    after: "One team app",
+    note: "Student events here usually run on *shared sheets and folders*. I built __a dashboard app for the whole team__, with tasks, requests and contacts together. It's the **first one** our association has had, and I'm now leading **3 people** on the event's website.",
+    short: "Student events here usually run on *shared sheets and folders*. I built __one app for the whole team__, the **first** our association has had.",
   },
   {
-    what: "Automated a client's payroll report",
-    where: "Amada Corporation · freelance data processing",
-    before: "1 business day",
-    after: "Under 20 min",
-    note: "Payroll reporting and audit checks took **a full business day** every time, until I __automated both in Python__. The report now takes *under 20 minutes* and is still **fully compliant**.",
-    short: "Payroll reporting and audit checks took **a full business day** every time, until I __automated both in Python__. The report is still **fully compliant**.",
+    what: "I built what the organization was missing",
+    where: "Ateneo Celadon · student organization of 800+ members",
+    before: "No real website",
+    after: "Site and tools",
+    note: "Leading a **17-person department**, I built Celadon's __first professional website__, with an applicant portal and a toolkit for project managers. I also made the **first link shortener** by *any student organization at Ateneo*.",
+    short: "I built Celadon's __first professional website__, with an applicant portal and a project manager toolkit, plus the **first link shortener** by *any Ateneo student organization*.",
+  },
+  {
+    what: "I took the manual messaging off the team",
+    where: "GoRocky · men's health startup with German founders",
+    before: "Sent by hand",
+    after: "1,000+ a week",
+    note: "I __automated the outreach__, so **1,000+ messages a week** go out *without anyone sending them*. I also built the financial model that leadership used to **approve a joint venture**.",
+    short: "I __automated the outreach__, so messages go out *without anyone sending them*. I also built the financial model behind an **approved joint venture**.",
   },
 ];
 

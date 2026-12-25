@@ -13,7 +13,6 @@ import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
 import LaneTabs from "@/components/home/LaneTabs";
 import AtOnce from "@/components/home/AtOnce";
-import Initiative from "@/components/home/Initiative";
 import OnStage from "@/components/home/OnStage";
 import ProblemFix from "@/components/projects/ProblemFix";
 import CopyEmailButton from "@/components/contact/CopyEmailButton";
@@ -106,7 +105,7 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      {/* The hook: initiative, shown the same way for every place */}
+      {/* The hook: initiative, one place at a time */}
       <section aria-labelledby="moves-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">
           <p className="status-line">What I do wherever I go</p>
@@ -118,17 +117,6 @@ export default function HomePage() {
             for a better way, get people behind it, and stay until they&apos;re using it.
           </p>
         </div>
-        <Initiative />
-      </section>
-
-      {/* Results: figures, the studio first */}
-      <section aria-labelledby="changed-title" className="container-page pb-24 md:pb-32">
-        <Reveal className="section-head">
-          <p className="status-line">Results</p>
-          <ScrollTitle slide id="changed-title">
-            Five results with a <span className="em-serif">number</span>{" "}on them
-          </ScrollTitle>
-        </Reveal>
         <ChangeStory />
         <Link href="/experience" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted link-underline">
           How each one happened <ArrowRight aria-hidden className="size-4" />

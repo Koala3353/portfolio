@@ -1,78 +1,86 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll } from "motion/react";
 import Reveal from "@/components/Reveal";
 import RichText from "@/components/RichText";
-import { grades, peak, tracks } from "@/data/initiative";
+import { lanes, peak, years, type Entry } from "@/data/initiative";
+import { useScrollFx } from "@/lib/useMotionOk";
 
-const FIRST = 2021;
-const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
-const TOTAL = YEARS.length * 12;
-const month = (ym: string) => {
-  const [y, m] = ym.split("-").map(Number);
-  return (y - FIRST) * 12 + m - 1;
-};
-const pct = (n: number) => `${((n / TOTAL) * 100).toFixed(2)}%`;
+const lastYear = (e: Entry) => (e.to === null ? Infinity : (e.to ?? e.from));
 
-/** School, work, competitions and leadership on one time axis, then the grades that came out of it. */
+/**
+ * Year by year, everything that ran side by side: what was new, and what was still going from before.
+ * The line on the left fills as you scroll, and each year's squares count what was on at the time.
+ */
 export default function AtOnce() {
+  const ref = useRef<HTMLOListElement>(null);
+  const fx = useScrollFx();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 65%", "end 65%"] });
+
   return (
     <>
-      <Reveal className="once">
-        <div className="once-years" aria-hidden="true">
-          {YEARS.map((y) => (
-            <span key={y}>
-              <span className="max-sm:hidden">{y}</span>
-              <span className="sm:hidden">&rsquo;{String(y).slice(2)}</span>
-            </span>
-          ))}
-        </div>
-        {tracks.map((t) => (
-          <div key={t.label} className="once-track">
-            <div>
-              <h3 className="font-medium">{t.label}</h3>
-              <p className="mt-1 text-sm leading-snug text-muted">{t.summary}</p>
-            </div>
-            <ul className="once-lane">
-              <li aria-hidden="true" className="once-peak" style={{ left: pct(month(peak.at)), width: pct(1) }} />
-              {t.bars.map((b) => {
-                const from = month(b.start);
-                const to = b.end ? month(b.end) + 1 : TOTAL;
-                return (
-                  <li key={b.name} className="once-row">
-                    <span className="once-bar" data-now={b.end ? undefined : ""} title={b.name} style={{ left: pct(from), width: pct(to - from) }} />
-                    <span className="sr-only">
-                      {b.name}, {b.start} to {b.end ?? "now"}
-                    </span>
-                  </li>
-                );
-              })}
-              {t.dots && (
-                <li className="once-row once-row-dots">
-                  {t.dots.map((d) => (
-                    <span key={d.name} className="once-dot" title={d.name} style={{ left: pct(month(d.at) + 0.5) }}>
-                      <span className="sr-only">
-                        {d.name}, {d.at}.{" "}
-                      </span>
-                    </span>
-                  ))}
-                </li>
-              )}
-            </ul>
-          </div>
+      <div className="yr-heads" aria-hidden="true">
+        {lanes.map((l) => (
+          <span key={l.label}>{l.label}</span>
         ))}
-        <p className="once-note">
-          <span className="once-key" aria-hidden="true" />
-          <span>
-            <span className="font-mono text-sm text-accent">{peak.label}.</span> <RichText text={peak.body} />
-          </span>
+      </div>
+      <ol ref={ref} className="yrs">
+        <li aria-hidden="true" className="yr-line">
+          <motion.span style={fx ? { scaleY: scrollYProgress } : undefined} />
+        </li>
+        {years.map((y) => {
+          const cells = lanes.map((l) => ({
+            label: l.label,
+            fresh: l.entries.filter((e) => e.from === y),
+            still: l.entries.filter((e) => e.from < y && lastYear(e) >= y),
+          }));
+          const fresh = cells.reduce((n, c) => n + c.fresh.length, 0);
+          const still = cells.reduce((n, c) => n + c.still.length, 0);
+          return (
+            <li key={y} className="yr">
+              <div className="yr-side">
+                <h3 className="yr-num">{y}</h3>
+                <p className="yr-dots" aria-hidden="true">
+                  {Array.from({ length: fresh + still }, (_, i) => (
+                    <span key={i} data-new={i >= still ? "" : undefined} />
+                  ))}
+                </p>
+              </div>
+              <Reveal className="yr-cells">
+                {cells.map((c) => (
+                  <div key={c.label} className="yr-cell" data-empty={c.fresh.length + c.still.length ? undefined : ""}>
+                    <h4 className="yr-label">{c.label}</h4>
+                    {c.fresh.length > 0 && (
+                      <ul className="grid gap-2.5">
+                        {c.fresh.map((e) => (
+                          <li key={e.name}>
+                            {e.big && <span className="yr-big">{e.big}</span>}
+                            <span className="yr-name">{e.name}</span>
+                            {e.note && <span className="yr-note">{e.note}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {c.still.length > 0 && (
+                      <p className="yr-still">
+                        <span className="sr-only">Still going: </span>
+                        <span aria-hidden="true">+ </span>
+                        {c.still.map((e) => e.name).join(", ")}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
+      <Reveal className="yr-peak">
+        <p>
+          <span className="font-mono text-sm text-accent">{peak.label}.</span> <RichText text={peak.body} />
         </p>
       </Reveal>
-      <dl className="grade-strip">
-        {grades.map((g) => (
-          <div key={g.value}>
-            <dt className="order-2 mt-3 text-sm leading-relaxed text-muted">{g.label}</dt>
-            <dd className="order-1 font-display text-[clamp(2.5rem,4.6vw,4rem)] leading-none tabular">{g.value}</dd>
-          </div>
-        ))}
-      </dl>
     </>
   );
 }

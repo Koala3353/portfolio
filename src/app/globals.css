@@ -340,42 +340,44 @@ html.lenis, html.lenis body { height: auto; }
 .ledger-arrow { color: var(--subtle); }
 .ledger-after { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.3rem; background: var(--mark); color: var(--mark-fg); }
 
-/* "I don't wait to be asked": one row per place (Initiative) */
 .section-title-xl { font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.92; }
-.moves { border-top: 1px solid var(--fg); }
-.move {
-  display: grid; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line);
-  @media (width >= 900px) { grid-template-columns: 12rem minmax(0, 1fr) 11rem; gap: 2.5rem; padding: 2.5rem 0; }
-}
-.move-before { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--subtle); }
-.move-strike { position: absolute; left: -0.15em; right: -0.15em; top: 52%; height: 2px; background: var(--bad); transform-origin: left; }
-.move-after { margin-top: 0.4rem; font-family: var(--font-display); font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1; }
-.move-note { margin-top: 0.9rem; max-width: 56ch; line-height: 1.65; color: var(--muted); }
-.move-result { display: flex; align-items: baseline; gap: 0.75rem; @media (width >= 900px) { flex-direction: column; gap: 0.6rem; } }
-.move-result .mark { font-family: var(--font-mono); font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.04em; white-space: nowrap; }
-.move-label { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
 
-/* School, work, competitions and leadership on one time axis (AtOnce) */
-.once { --label: 0rem; @media (width >= 900px) { --label: 17rem; } }
-.once-years { display: grid; grid-template-columns: repeat(6, 1fr); margin-left: var(--label); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); padding-bottom: 0.6rem; border-bottom: 1px solid var(--fg); }
-.once-track { display: grid; gap: 0.9rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); @media (width >= 900px) { grid-template-columns: calc(var(--label) - 2rem) minmax(0, 1fr); gap: 2rem; padding: 0; & > div { padding: 1.5rem 0; } } }
-.once-lane {
-  position: relative; display: grid; align-content: center; gap: 0.45rem; min-height: 3rem; padding: 0.75rem 0;
-  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 6));
+/* Year by year: school, work, competitions and teams side by side (AtOnce) */
+.yr-heads { display: none; }
+.yrs { --side: 1.5rem; position: relative; }
+.yr-line { position: absolute; left: 5px; top: 0.9rem; bottom: 0; width: 2px; background: var(--line); }
+.yr-line span { display: block; width: 100%; height: 100%; background: var(--accent); transform-origin: top; }
+.yr { position: relative; padding: 0 0 2.75rem var(--side); }
+.yr::before { content: ""; position: absolute; left: 0; top: 0.65rem; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.yr-side { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+.yr-num { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 0.9; }
+.yr-dots { display: flex; flex-wrap: wrap; gap: 3px; max-width: 8.5rem; }
+.yr-dots span { width: 8px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 30%, var(--bg)); }
+.yr-dots span[data-new] { background: var(--accent); }
+.yr-cells { display: grid; gap: 1.4rem; }
+.yr-cell[data-empty] { display: none; }
+.yr-label { margin-bottom: 0.45rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--subtle); }
+.yr-name { display: block; font-weight: 500; line-height: 1.35; }
+.yr-note { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.yr-big { display: block; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: clamp(2.5rem, 3.6vw, 3.25rem); line-height: 1; color: var(--accent); }
+.yr-still { font-size: 0.875rem; line-height: 1.45; color: var(--subtle); }
+ul + .yr-still { margin-top: 0.7rem; }
+@media (width >= 350px) { .yr-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.1rem; } }
+@media (width >= 560px) { .yr-cells { gap: 1.5rem 2rem; } }
+@media (width >= 1024px) {
+  .yr-heads, .yr-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+  .yr-heads { margin-left: 13rem; padding-bottom: 0.9rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); }
+  .yrs { --side: 2.25rem; }
+  .yr { display: grid; grid-template-columns: 10.75rem minmax(0, 1fr); padding-top: 1.75rem; padding-bottom: 2rem; }
+  .yr::before { top: 2.35rem; }
+  .yr::after { content: ""; position: absolute; left: 13rem; right: 0; top: 0; border-top: 1px solid var(--line); }
+  .yr-line { top: 2.4rem; }
+  .yr-side { display: block; margin: 0; }
+  .yr-dots { margin-top: 0.9rem; }
+  .yr-cell[data-empty] { display: block; }
+  .yr-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 }
-.once-row { position: relative; height: 0.7rem; }
-.once-bar { position: absolute; inset-block: 0; border-radius: 9999px; background: color-mix(in srgb, var(--fg) 32%, var(--bg)); transition: background-color 200ms; }
-.once-bar[data-now] { border-radius: 9999px 0 0 9999px; background: linear-gradient(to right, color-mix(in srgb, var(--fg) 32%, var(--bg)), var(--accent)); }
-.once-row-dots { height: 1rem; }
-.once-dot { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 3px; rotate: 45deg; background: var(--accent); border: 2px solid var(--bg); }
-.once-peak { position: absolute; inset-block: 0; min-width: 5px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
-.once-note { display: flex; gap: 0.9rem; margin-top: 1.5rem; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--muted); }
-.once-key { flex: none; width: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
-.grade-strip {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--fg);
-  @media (width >= 900px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  & > div { display: flex; flex-direction: column; }
-}
+.yr-peak { margin-top: 0.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.1rem; background: var(--surface); font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.6; color: var(--muted); p { max-width: 62ch; } }
 
 /* "What I changed" as a pinned scroll story (ChangeStory) */
 .story { position: relative; height: calc(var(--n) * 65vh + 40vh); @media (width < 640px) { height: calc(var(--n) * 44vh + 100vh); } }
