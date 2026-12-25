@@ -170,11 +170,27 @@ export const peak = {
   body: "In one month I had **two internships**, my own business, a **national semifinalist** spot at L'Oréal Brandstorm and **three student org projects**, on top of my first year in *Ateneo's most prestigious and hardest course*.",
 };
 
+/**
+ * Entrance exam results. Neither university publishes a count for the 2025 intake, so the notes give past years:
+ * over 17,000 took Ateneo's exam in 2014 (Philstar, 14 Jan 2015) and around 15,000 took De La Salle's for
+ * 2018-19 (BusinessMirror, 18 Feb 2018). Keep the wording in the past unless a count for 2025 turns up.
+ */
+export const examResults = [
+  {
+    value: "Top 150",
+    title: "in Ateneo de Manila University's entrance exam",
+    note: "Named to the **Director's List**. **Over 17,000 people** took the exam in 2014.",
+  },
+  {
+    value: "Top 100",
+    title: "in De La Salle University's entrance exam",
+    note: "Named an **Archer Achiever**. **Around 15,000 people** took the exam for the 2018 intake.",
+  },
+];
+
 export const grades = [
   { value: "3.61", label: "grade average out of 4.00 at Ateneo, and 2x Dean's Lister" },
   { value: "96.17%", label: "high school average, top 4 of the batch" },
-  { value: "Top 150", label: "of Ateneo's entrance exam takers, on the Director's List" },
-  { value: "Top 100", label: "in De La Salle University's entrance exam, as an Archer Achiever" },
 ];
 
 /** Months since the start of the timeline. */

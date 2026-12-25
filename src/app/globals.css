@@ -441,9 +441,11 @@ html.lenis, html.lenis body { height: auto; }
 .trip-head-track { position: absolute; inset: 0 0 0 var(--side); overflow: hidden; pointer-events: none; }
 .trip-head { position: absolute; left: -1px; top: 1.2rem; bottom: 0; width: 2px; background: var(--fg); &::before { content: ""; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 3px; background: var(--fg); } }
 
+.exam-pair { display: grid; gap: 1rem; margin-top: 3.5rem; @media (width >= 700px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+.exam-card { container-type: inline-size; padding: clamp(1.5rem, 3vw, 2.75rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); }
+.exam-value { font-family: var(--font-display); font-size: clamp(4rem, 25cqi, 9rem); line-height: 0.9; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: lining-nums; color: var(--accent); }
 .grade-strip {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--fg);
-  @media (width >= 900px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; margin-top: 2.5rem;
   & > div { display: flex; flex-direction: column; }
 }
 
