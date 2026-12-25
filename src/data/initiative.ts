@@ -89,8 +89,7 @@ export const tracks: Track[] = [
   },
 ];
 
-/** `slug` opens that project's window (src/data/projects.ts). Without one the name shows as plain text. */
-export type Repo = { at: string; name: string; slug?: string };
+export type Repo = { at: string; name: string };
 
 /**
  * Every project on GitHub under Koala3353, by the month its repo was created, as of 2026-12-25. Forks and the
@@ -98,67 +97,64 @@ export type Repo = { at: string; name: string; slug?: string };
  * shows that project; the rest are just counted, in `unnamed`.
  */
 export const repos: Repo[] = [
-  { at: "2021-06", name: "Fighting Discord Bot", slug: "fighting-discord-bot" },
-  { at: "2021-07", name: "ELO Discord Bot", slug: "elo-discord-bot" },
-  { at: "2021-08", name: "Userphone Discord Bot", slug: "userphone-discord-bot" },
-  { at: "2022-03", name: "Invite Tracker Discord Bot", slug: "invite-tracker-discord-bot" },
-  { at: "2022-03", name: "Kaijuto Era Discord Bot", slug: "kaijuto-era-discord-bot" },
-  { at: "2022-03", name: "F1X Discord Bot", slug: "f1x-discord-bot" },
-  { at: "2022-05", name: "Google Sheet Credentials Maker", slug: "google-sheet-credentials-maker" },
-  { at: "2022-07", name: "BetDUX Discord Bot", slug: "betdux-discord-bot" },
-  { at: "2023-03", name: "TRF Discord Bot", slug: "trf-discord-bot" },
-  { at: "2023-03", name: "3v3 Rank Discord Bot", slug: "3v3-rank-discord-bot" },
-  { at: "2024-02", name: "FLL Website", slug: "fll-website" },
-  { at: "2024-05", name: "SPARK Music App", slug: "spark-music-app" },
-  { at: "2024-07", name: "The Little Baker Kitchen", slug: "bakery-website" },
-  { at: "2024-07", name: "Resource Tracker Discord Bot", slug: "resource-tracker-discord-bot" },
-  { at: "2024-07", name: "Portfolio Website", slug: "portfolio-website" },
-  { at: "2024-07", name: "Klick N Code", slug: "klick-n-code" },
-  { at: "2024-07", name: "Dashboard Template", slug: "dashboard-template" },
-  { at: "2024-07", name: "Multipurpose Discord Bot", slug: "multipurpose-discord-bot" },
-  { at: "2024-08", name: "RPG Discord Bot", slug: "rpg-discord-bot" },
-  { at: "2025-02", name: "BlueHaven App", slug: "bluehaven-app" },
-  { at: "2025-03", name: "Chess Game", slug: "chess-game" },
-  { at: "2025-04", name: "Excel Summarizer", slug: "excel-summarizer" },
-  { at: "2025-10", name: "TLB Kitchen API", slug: "tlb-kitchen-api" },
-  { at: "2025-11", name: "EJK Heatmap PH", slug: "ejk-heatmap-ph" },
-  { at: "2025-11", name: "Ateneo Eats", slug: "ateneo-eats" },
-  { at: "2025-11", name: "CodeHonesty", slug: "codehonesty" },
-  { at: "2025-12", name: "MediGuard AI", slug: "mediguard-ai" },
-  { at: "2025-12", name: "Ripe FX", slug: "ripe-fx" },
-  { at: "2025-12", name: "Celadon Rose Sale System", slug: "celadon-rose-sale-system" },
+  { at: "2021-06", name: "Fighting Discord Bot" },
+  { at: "2021-07", name: "ELO Discord Bot" },
+  { at: "2021-08", name: "Userphone Discord Bot" },
+  { at: "2022-03", name: "Invite Tracker Discord Bot" },
+  { at: "2022-03", name: "Kaijuto Era Discord Bot" },
+  { at: "2022-03", name: "F1X Discord Bot" },
+  { at: "2022-05", name: "Google Sheet Credentials Maker" },
+  { at: "2022-07", name: "BetDUX Discord Bot" },
+  { at: "2023-03", name: "TRF Discord Bot" },
+  { at: "2023-03", name: "3v3 Rank Discord Bot" },
+  { at: "2024-02", name: "FLL Website" },
+  { at: "2024-05", name: "SPARK Music App" },
+  { at: "2024-07", name: "The Little Baker Kitchen" },
+  { at: "2024-07", name: "Resource Tracker Discord Bot" },
+  { at: "2024-07", name: "Portfolio Website" },
+  { at: "2024-07", name: "Klick N Code" },
+  { at: "2024-07", name: "Dashboard Template" },
+  { at: "2024-07", name: "Multipurpose Discord Bot" },
+  { at: "2024-08", name: "RPG Discord Bot" },
+  { at: "2025-02", name: "BlueHaven App" },
+  { at: "2025-03", name: "Chess Game" },
+  { at: "2025-04", name: "Excel Summarizer" },
+  { at: "2025-10", name: "TLB Kitchen API" },
+  { at: "2025-11", name: "EJK Heatmap PH" },
+  { at: "2025-11", name: "Ateneo Eats" },
+  { at: "2025-11", name: "CodeHonesty" },
+  { at: "2025-12", name: "MediGuard AI" },
+  { at: "2025-12", name: "Ripe FX" },
+  { at: "2025-12", name: "Celadon Rose Sale System" },
   { at: "2025-12", name: "Celadon Rose Sale API" },
-  { at: "2025-12", name: "kbrigado.links", slug: "kbrigado-links" },
-  { at: "2026-02", name: "Proof of Purchase API", slug: "proof-of-purchase-api" },
+  { at: "2025-12", name: "kbrigado.links" },
+  { at: "2026-02", name: "Proof of Purchase API" },
   { at: "2026-02", name: "Poker Chips Tracker" },
-  { at: "2026-02", name: "POP Portal", slug: "pop-portal" },
-  { at: "2026-02", name: "Kolmi", slug: "kolmi" },
-  { at: "2026-06", name: "Budge", slug: "budge" },
-  { at: "2026-06", name: "Splurge", slug: "splurge" },
-  { at: "2026-07", name: "Vaultie", slug: "vaultie" },
+  { at: "2026-02", name: "POP Portal" },
+  { at: "2026-02", name: "Kolmi" },
+  { at: "2026-06", name: "Budge" },
+  { at: "2026-06", name: "Splurge" },
+  { at: "2026-07", name: "Vaultie" },
   { at: "2026-07", name: "AISIS Enlistment Planner" },
-  { at: "2026-07", name: "Bulok", slug: "bulok" },
-  { at: "2026-07", name: "TabiFlow Japan", slug: "tabiflow-japan" },
-  { at: "2026-07", name: "Scht", slug: "scht" },
-  { at: "2026-07", name: "Kandama Market Entry Model", slug: "kandama-market-entry-model" },
-  { at: "2026-08", name: "Celadon Website", slug: "celadon-website" },
+  { at: "2026-07", name: "Bulok" },
+  { at: "2026-07", name: "TabiFlow Japan" },
+  { at: "2026-07", name: "Scht" },
+  { at: "2026-07", name: "Kandama Market Entry Model" },
+  { at: "2026-08", name: "Celadon Website" },
   { at: "2026-08", name: "Celaville Wrapped" },
-  { at: "2026-08", name: "Celaville CTW", slug: "celaville-ctw" },
+  { at: "2026-08", name: "Celaville CTW" },
   { at: "2026-10", name: "Celadon PM Toolkit" },
-  { at: "2026-10", name: "HE Venue Explorer", slug: "he-venue-explorer" },
-  { at: "2026-10", name: "RMC Platform", slug: "rmc-platform" },
-  { at: "2026-10", name: "LEADS Applicant Portal", slug: "leads-applicant-portal" },
-  { at: "2026-10", name: "For You Delivery Model", slug: "for-you-delivery-model" },
-  { at: "2026-11", name: "Lutong Bahay Share", slug: "lutong-bahay-share" },
-  { at: "2026-11", name: "CEDA Request Desk", slug: "ceda-console" },
-  { at: "2026-11", name: "Tuft", slug: "tuft" },
-  { at: "2026-11", name: "Setstamp", slug: "setstamp" },
+  { at: "2026-10", name: "HE Venue Explorer" },
+  { at: "2026-10", name: "RMC Platform" },
+  { at: "2026-10", name: "LEADS Applicant Portal" },
+  { at: "2026-10", name: "For You Delivery Model" },
+  { at: "2026-11", name: "Lutong Bahay Share" },
+  { at: "2026-11", name: "CEDA Request Desk" },
+  { at: "2026-11", name: "Tuft" },
+  { at: "2026-11", name: "Setstamp" },
   { at: "2026-11", name: "TEDx Core Team Workspace" },
 ];
 const unnamed = ["2026-02", "2026-06", "2026-07", "2026-09", "2026-12"];
-const publicCode = 53;
-/** Repos also published as websites with GitHub Pages, each checked as loading on 2026-12-25. */
-const websites = 30;
 
 const repoMonths = [...new Set([...repos.map((r) => r.at), ...unnamed])].sort();
 /** How many were started in each month, and the names that can be shown. */
@@ -179,14 +175,6 @@ export const grades = [
   { value: "96.17%", label: "high school average, top 4 of the batch" },
   { value: "Top 150", label: "of Ateneo's entrance exam takers, on the Director's List" },
   { value: "Top 100", label: "in De La Salle University's entrance exam, as an Archer Achiever" },
-];
-
-const thisYear = String(years[years.length - 1]);
-export const repoStats = [
-  { value: repos.length + unnamed.length, label: "projects" },
-  { value: repoStarts.filter((m) => m.at.startsWith(thisYear)).reduce((n, m) => n + m.n, 0), label: `started in ${thisYear}` },
-  { value: publicCode, label: "with public code" },
-  { value: websites, label: "live as websites" },
 ];
 
 /** Months since the start of the timeline. */

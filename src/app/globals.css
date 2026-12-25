@@ -386,19 +386,10 @@ html.lenis, html.lenis body { height: auto; }
   .once-name[data-side="left"] { right: calc(100% - var(--from)); }
 }
 .once-peak { position: absolute; inset-block: 0; min-width: 5px; background: color-mix(in srgb, var(--accent) 17%, transparent); }
-.once-stats { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; @media (width >= 900px) { gap: 1.1rem; }
-  & > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-  & dt { font-size: 0.75rem; line-height: 1.35; color: var(--muted); }
-  & dd { margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 2.5rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
-}
 .once-sites { display: block; min-height: 9rem; }
 .once-stack { position: absolute; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 0 1px; }
 .once-stack span { display: block; width: 100%; max-width: 0.9rem; height: 0.8rem; margin-inline: auto; border-radius: 2px; background: var(--hue); }
 .once-after { margin-top: 2.5rem; }
-.sites { display: grid; gap: 1.75rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); @media (width >= 900px) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; } }
-.sites-year { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.75rem; & + & { margin-top: 1rem; } & h4 { line-height: 2.75rem; } & ul { display: flex; flex-wrap: wrap; gap: 0.5rem; } }
-.site-chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.95rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.875rem; text-align: left; color: var(--muted); background: var(--bg); }
-button.site-chip { color: var(--fg); background: var(--surface); transition: border-color 200ms, background-color 200ms; &:hover { border-color: var(--accent); background: var(--accent-soft); } }
 .once-note { display: flex; gap: 0.9rem; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--muted); }
 .once-key { flex: none; width: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
 /* One colour for each group: strong while it is still going, faded once finished. Groups are always named too. */

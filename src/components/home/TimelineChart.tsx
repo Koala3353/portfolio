@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { month, monthName, repoStarts, peak, repoStats, TOTAL, tracks, years } from "@/data/initiative";
+import { month, monthName, repoStarts, peak, TOTAL, tracks, years } from "@/data/initiative";
 import { useScrollFx } from "@/lib/useMotionOk";
 
 const pct = (n: number) => `${((n / TOTAL) * 100).toFixed(2)}%`;
@@ -84,15 +84,7 @@ export default function TimelineChart() {
         <div className="once-track" data-type="code">
           <div className="once-head">
             <h3 className="font-medium">GitHub projects</h3>
-            <p className="mt-1 text-sm leading-snug text-muted">One square for each project, in the month I started it</p>
-            <dl className="once-stats">
-              {repoStats.map((x) => (
-                <div key={x.label}>
-                  <dt>{x.label}</dt>
-                  <dd>{x.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="mt-1 text-sm leading-snug text-muted">{repoStarts.reduce((n, m) => n + m.n, 0)} so far, one square for each in the month I started it</p>
           </div>
           <motion.div
             className="once-lane once-sites"
