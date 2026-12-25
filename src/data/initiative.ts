@@ -6,13 +6,15 @@
  */
 /** `row` is the line within its group on the scrolling timeline, where items that don't collide share one. */
 export type Item = { name: string; start: string; end?: string | null; row: number };
-export type Track = { label: string; summary: string; items: Item[] };
+/** `type` picks the group's colour ([data-type] in globals.css). */
+export type Track = { label: string; type: "school" | "work" | "contest" | "lead"; summary: string; items: Item[] };
 
 export const years = [2021, 2022, 2023, 2024, 2025, 2026];
 
 export const tracks: Track[] = [
   {
     label: "School and awards",
+    type: "school",
     summary: "Honors class, then an honors program at Ateneo",
     items: [
       { name: "High school honors class", start: "2021-01", end: "2025-06", row: 1 },
@@ -24,6 +26,7 @@ export const tracks: Track[] = [
   },
   {
     label: "Clients and jobs",
+    type: "work",
     summary: "My own studio from age 13, then internships and consulting",
     items: [
       { name: "Klick n Code, my own studio", start: "2021-03", end: "2026-04", row: 1 },
@@ -41,6 +44,7 @@ export const tracks: Track[] = [
   },
   {
     label: "Competitions",
+    type: "contest",
     summary: "Robotics, hackathons and case competitions",
     items: [
       { name: "FIRST LEGO League Philippines, 1st", start: "2024-02", row: 1 },
@@ -56,6 +60,7 @@ export const tracks: Track[] = [
   },
   {
     label: "Student leadership",
+    type: "lead",
     summary: "Robotics, clubs and student council in high school, then organizations at Ateneo",
     items: [
       // Grade 11 (2023-24), then grade 12 (2024-25)
@@ -85,50 +90,82 @@ export const tracks: Track[] = [
 ];
 
 /** `slug` opens that project's window (src/data/projects.ts). Without one the name shows as plain text. */
-export type Site = { at: string; name: string; slug?: string };
+export type Repo = { at: string; name: string; slug?: string };
 
 /**
- * Sites published with GitHub Pages under Koala3353, by the month the repo was created, each checked as
- * loading on 2026-12-25. Update by hand when it grows. Private ones are only counted, never named.
+ * Every project on GitHub under Koala3353, by the month its repo was created, as of 2026-12-25. Forks and the
+ * profile README are left out. Update by hand when it grows. A private repo is named only if the site already
+ * shows that project; the rest are just counted, in `unnamed`.
  */
-export const publicSites: Site[] = [
+export const repos: Repo[] = [
+  { at: "2021-06", name: "Fighting Discord Bot", slug: "fighting-discord-bot" },
+  { at: "2021-07", name: "ELO Discord Bot", slug: "elo-discord-bot" },
+  { at: "2021-08", name: "Userphone Discord Bot", slug: "userphone-discord-bot" },
+  { at: "2022-03", name: "Invite Tracker Discord Bot", slug: "invite-tracker-discord-bot" },
+  { at: "2022-03", name: "Kaijuto Era Discord Bot", slug: "kaijuto-era-discord-bot" },
+  { at: "2022-03", name: "F1X Discord Bot", slug: "f1x-discord-bot" },
+  { at: "2022-05", name: "Google Sheet Credentials Maker", slug: "google-sheet-credentials-maker" },
+  { at: "2022-07", name: "BetDUX Discord Bot", slug: "betdux-discord-bot" },
+  { at: "2023-03", name: "TRF Discord Bot", slug: "trf-discord-bot" },
+  { at: "2023-03", name: "3v3 Rank Discord Bot", slug: "3v3-rank-discord-bot" },
   { at: "2024-02", name: "FLL Website", slug: "fll-website" },
-  { at: "2024-07", name: "Bakery Website", slug: "bakery-website" },
+  { at: "2024-05", name: "SPARK Music App", slug: "spark-music-app" },
+  { at: "2024-07", name: "The Little Baker Kitchen", slug: "bakery-website" },
+  { at: "2024-07", name: "Resource Tracker Discord Bot", slug: "resource-tracker-discord-bot" },
   { at: "2024-07", name: "Portfolio Website", slug: "portfolio-website" },
-  { at: "2024-07", name: "Klick n Code", slug: "klick-n-code" },
+  { at: "2024-07", name: "Klick N Code", slug: "klick-n-code" },
   { at: "2024-07", name: "Dashboard Template", slug: "dashboard-template" },
+  { at: "2024-07", name: "Multipurpose Discord Bot", slug: "multipurpose-discord-bot" },
+  { at: "2024-08", name: "RPG Discord Bot", slug: "rpg-discord-bot" },
+  { at: "2025-02", name: "BlueHaven App", slug: "bluehaven-app" },
+  { at: "2025-03", name: "Chess Game", slug: "chess-game" },
+  { at: "2025-04", name: "Excel Summarizer", slug: "excel-summarizer" },
+  { at: "2025-10", name: "TLB Kitchen API", slug: "tlb-kitchen-api" },
   { at: "2025-11", name: "EJK Heatmap PH", slug: "ejk-heatmap-ph" },
   { at: "2025-11", name: "Ateneo Eats", slug: "ateneo-eats" },
-  { at: "2025-12", name: "Celadon Rose Sale", slug: "celadon-rose-sale-system" },
+  { at: "2025-11", name: "CodeHonesty", slug: "codehonesty" },
+  { at: "2025-12", name: "MediGuard AI", slug: "mediguard-ai" },
+  { at: "2025-12", name: "Ripe FX", slug: "ripe-fx" },
+  { at: "2025-12", name: "Celadon Rose Sale System", slug: "celadon-rose-sale-system" },
+  { at: "2025-12", name: "Celadon Rose Sale API" },
   { at: "2025-12", name: "kbrigado.links", slug: "kbrigado-links" },
+  { at: "2026-02", name: "Proof of Purchase API", slug: "proof-of-purchase-api" },
   { at: "2026-02", name: "Poker Chips Tracker" },
   { at: "2026-02", name: "POP Portal", slug: "pop-portal" },
+  { at: "2026-02", name: "Kolmi", slug: "kolmi" },
   { at: "2026-06", name: "Budge", slug: "budge" },
   { at: "2026-06", name: "Splurge", slug: "splurge" },
   { at: "2026-07", name: "Vaultie", slug: "vaultie" },
-  { at: "2026-07", name: "Enlistment Planner" },
+  { at: "2026-07", name: "AISIS Enlistment Planner" },
+  { at: "2026-07", name: "Bulok", slug: "bulok" },
+  { at: "2026-07", name: "TabiFlow Japan", slug: "tabiflow-japan" },
+  { at: "2026-07", name: "Scht", slug: "scht" },
   { at: "2026-07", name: "Kandama Market Entry Model", slug: "kandama-market-entry-model" },
   { at: "2026-08", name: "Celadon Website", slug: "celadon-website" },
   { at: "2026-08", name: "Celaville Wrapped" },
   { at: "2026-08", name: "Celaville CTW", slug: "celaville-ctw" },
   { at: "2026-10", name: "Celadon PM Toolkit" },
+  { at: "2026-10", name: "HE Venue Explorer", slug: "he-venue-explorer" },
+  { at: "2026-10", name: "RMC Platform", slug: "rmc-platform" },
   { at: "2026-10", name: "LEADS Applicant Portal", slug: "leads-applicant-portal" },
+  { at: "2026-10", name: "For You Delivery Model", slug: "for-you-delivery-model" },
   { at: "2026-11", name: "Lutong Bahay Share", slug: "lutong-bahay-share" },
+  { at: "2026-11", name: "CEDA Request Desk", slug: "ceda-console" },
+  { at: "2026-11", name: "Tuft", slug: "tuft" },
   { at: "2026-11", name: "Setstamp", slug: "setstamp" },
   { at: "2026-11", name: "TEDx Core Team Workspace" },
 ];
-const privateSites = ["2026-02", "2026-06", "2026-07", "2026-09", "2026-11", "2026-12"];
+const unnamed = ["2026-02", "2026-06", "2026-07", "2026-09", "2026-12"];
+const publicCode = 53;
+/** Repos also published as websites with GitHub Pages, each checked as loading on 2026-12-25. */
+const websites = 30;
 
-const siteMonths = [...new Set([...publicSites.map((s) => s.at), ...privateSites])].sort();
-export const pagesSites = {
-  count: publicSites.length + privateSites.length,
-  publicCode: publicSites.length,
-  /** How many were started in each month, and the names of the public ones. */
-  started: siteMonths.map((at) => {
-    const names = publicSites.filter((s) => s.at === at).map((s) => s.name);
-    return { at, names, n: names.length + privateSites.filter((m) => m === at).length };
-  }),
-};
+const repoMonths = [...new Set([...repos.map((r) => r.at), ...unnamed])].sort();
+/** How many were started in each month, and the names that can be shown. */
+export const repoStarts = repoMonths.map((at) => {
+  const names = repos.filter((r) => r.at === at).map((r) => r.name);
+  return { at, names, n: names.length + unnamed.filter((m) => m === at).length };
+});
 
 /** The busiest month, marked down the whole chart. */
 export const peak = {
@@ -145,10 +182,11 @@ export const grades = [
 ];
 
 const thisYear = String(years[years.length - 1]);
-export const siteStats = [
-  { value: pagesSites.count, label: "live now" },
-  { value: pagesSites.started.filter((m) => m.at.startsWith(thisYear)).reduce((n, m) => n + m.n, 0), label: `started in ${thisYear}` },
-  { value: pagesSites.publicCode, label: "with public code" },
+export const repoStats = [
+  { value: repos.length + unnamed.length, label: "projects" },
+  { value: repoStarts.filter((m) => m.at.startsWith(thisYear)).reduce((n, m) => n + m.n, 0), label: `started in ${thisYear}` },
+  { value: publicCode, label: "with public code" },
+  { value: websites, label: "live as websites" },
 ];
 
 /** Months since the start of the timeline. */

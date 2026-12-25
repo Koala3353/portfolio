@@ -374,9 +374,9 @@ html.lenis, html.lenis body { height: auto; }
   background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%;
 }
 .once-row { position: relative; height: 2.75rem; @media (width >= 900px) { height: 1.6rem; } }
-.once-bar { position: absolute; inset-block: 1.35rem 0.2rem; @media (width >= 900px) { inset-block: 0; } border-radius: 6px; background: color-mix(in srgb, var(--fg) 26%, var(--bg)); }
-.once-bar[data-now] { background: linear-gradient(to right, color-mix(in srgb, var(--accent) 45%, var(--bg)), var(--accent)); }
-.once-dot { position: absolute; top: 1.95rem; @media (width >= 900px) { top: 50%; } width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 3px; background: var(--accent); }
+.once-bar { position: absolute; inset-block: 1.35rem 0.2rem; @media (width >= 900px) { inset-block: 0; } border-radius: 6px; background: color-mix(in srgb, var(--hue) var(--done), var(--bg)); }
+.once-bar[data-now] { background: color-mix(in srgb, var(--hue) var(--going), var(--bg)); box-shadow: inset 4px 0 0 var(--hue); }
+.once-dot { position: absolute; top: 1.95rem; @media (width >= 900px) { top: 50%; } width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 3px; background: var(--hue); }
 /* Phones: the name sits on its own line above the bar, pulled in from the right edge when it is long. Wider: beside or inside the bar. */
 .once-name { position: absolute; top: 0; left: max(0px, min(var(--from), calc(100% - var(--w)))); font-size: 0.75rem; line-height: 1.35rem; white-space: nowrap; color: var(--muted); }
 @media (width >= 900px) {
@@ -386,14 +386,14 @@ html.lenis, html.lenis body { height: auto; }
   .once-name[data-side="left"] { right: calc(100% - var(--from)); }
 }
 .once-peak { position: absolute; inset-block: 0; min-width: 5px; background: color-mix(in srgb, var(--accent) 17%, transparent); }
-.once-stats { display: flex; gap: 1.5rem; margin-top: 1rem; @media (width >= 900px) { gap: 1.1rem; }
+.once-stats { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; @media (width >= 900px) { gap: 1.1rem; }
   & > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   & dt { font-size: 0.75rem; line-height: 1.35; color: var(--muted); }
   & dd { margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 2.5rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
 }
 .once-sites { display: block; min-height: 9rem; }
 .once-stack { position: absolute; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 0 1px; }
-.once-stack span { display: block; width: 100%; max-width: 0.9rem; height: 0.8rem; margin-inline: auto; border-radius: 2px; background: var(--accent); }
+.once-stack span { display: block; width: 100%; max-width: 0.9rem; height: 0.8rem; margin-inline: auto; border-radius: 2px; background: var(--hue); }
 .once-after { margin-top: 2.5rem; }
 .sites { display: grid; gap: 1.75rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); @media (width >= 900px) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; } }
 .sites-year { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.75rem; & + & { margin-top: 1rem; } & h4 { line-height: 2.75rem; } & ul { display: flex; flex-wrap: wrap; gap: 0.5rem; } }
@@ -401,6 +401,19 @@ html.lenis, html.lenis body { height: auto; }
 button.site-chip { color: var(--fg); background: var(--surface); transition: border-color 200ms, background-color 200ms; &:hover { border-color: var(--accent); background: var(--accent-soft); } }
 .once-note { display: flex; gap: 0.9rem; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--muted); }
 .once-key { flex: none; width: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
+/* One colour for each group: strong while it is still going, faded once finished. Groups are always named too. */
+:root { --done: 22%; --going: 50%; }
+[data-theme="dark"] { --done: 24%; --going: 46%; }
+[data-type="school"] { --hue: #2F6DB5; } [data-theme="dark"] [data-type="school"] { --hue: #6FA3E0; }
+[data-type="work"] { --hue: #B07A00; } [data-theme="dark"] [data-type="work"] { --hue: #E9B949; }
+[data-type="contest"] { --hue: #C2402A; } [data-theme="dark"] [data-type="contest"] { --hue: #E8704F; }
+[data-type="lead"] { --hue: #2E8A5B; } [data-theme="dark"] [data-type="lead"] { --hue: #57B383; }
+[data-type="code"] { --hue: var(--muted); }
+.trip-key { --hue: var(--fg); display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.25rem; font-size: 0.8125rem; color: var(--muted); & li { display: flex; align-items: center; gap: 0.5rem; } }
+.trip-key-bar { width: 1.6rem; height: 0.8rem; border-radius: 3px; background: color-mix(in srgb, var(--hue) var(--done), var(--bg)); &[data-now] { background: color-mix(in srgb, var(--hue) var(--going), var(--bg)); box-shadow: inset 3px 0 0 var(--hue); } }
+.trip-key-dot { width: 0.65rem; height: 0.65rem; margin-inline: 0.2rem; rotate: 45deg; border-radius: 2px; background: var(--hue); }
+.trip-key-in { display: none; margin: 0 auto 0 1rem; @media (width >= 900px) { display: flex; } }
+.trip-key-out { @media (width >= 900px) { display: none; } }
 /* The same timeline as a full screen that travels left to right with the scroll (Timeline) */
 .trip { position: relative; height: calc(100svh + 2200px); margin-top: 1.5rem; @media (width < 900px) { margin-inline: calc(50% - 50vw); height: calc(100svh + 1700px); } }
 .trip-pin {
@@ -417,22 +430,25 @@ button.site-chip { color: var(--fg); background: var(--surface); transition: bor
 .trip-axis { display: flex; height: 1.7rem; border-bottom: 1px solid var(--fg); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--subtle); & span { position: absolute; top: 0; padding-left: 0.5rem; } }
 .trip-lane { position: relative; flex: var(--rows, 2) 1 1.6rem; @media (width >= 900px) { flex-basis: 0; } min-height: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
 .trip-lane-sites { flex: 0 0 6.75rem; @media (width >= 900px) { flex-basis: 6.25rem; } }
-@media (width < 900px) and (height < 700px) { .trip-lane-sites { flex-basis: 5.5rem; & .once-stack span { height: 0.5rem; } } }
+.trip-lane-sites .once-stack span { height: 0.4rem; border-radius: 1px; }
+@media (width < 900px) and (height < 700px) { .trip-lane-sites { flex-basis: 5.5rem; & .once-stack { gap: 1px; } & .once-stack span { height: 0.3rem; } } }
 .trip-newest { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; top: 1.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--muted); @media (width >= 900px) { left: calc(var(--side) + 0.65rem); right: 0; top: 0.35rem; font-size: 0.875rem; } }
 .trip-label { flex: none; padding: 0.35rem 1.25rem 0; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; @media (width >= 900px) { position: absolute; left: 0; top: 0; width: var(--side); padding: 0.7rem 1rem 0 0; font-size: 1rem; } }
-.trip-sites { font-family: var(--font-mono); color: var(--accent); }
+.trip-sites { font-family: var(--font-mono); }
+/* A swatch beside each group's name, matching its bars */
+.trip-label::before, .once-head h3::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.5rem; border-radius: 3px; background: var(--hue); }
 .trip-grid { background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / var(--year) 100%; }
 .trip-drawn { position: absolute; inset: 0; }
 .trip-bars { position: absolute; inset: 0.25rem 0; & li { position: absolute; display: flex; align-items: center; } }
 .trip-bars[data-ghost] { opacity: 0.16; }
-.trip-bar { position: absolute; inset-inline: 0 2px; top: 50%; height: min(82%, 2.25rem); translate: 0 -50%; border-radius: 6px; background: color-mix(in srgb, var(--fg) 26%, var(--bg)); }
-.trip-bar[data-now] { background: color-mix(in srgb, var(--accent) 34%, var(--bg)); box-shadow: inset 3px 0 0 var(--accent); }
-.trip-dot { position: absolute; left: 50%; width: 0.75rem; height: 0.75rem; margin-left: -0.375rem; rotate: 45deg; border-radius: 3px; background: var(--accent); }
+.trip-bar { position: absolute; inset-inline: 0 2px; top: 50%; height: min(82%, 2.25rem); translate: 0 -50%; border-radius: 6px; background: color-mix(in srgb, var(--hue) var(--done), var(--bg)); }
+.trip-bar[data-now] { background: color-mix(in srgb, var(--hue) var(--going), var(--bg)); box-shadow: inset 4px 0 0 var(--hue); }
+.trip-dot { position: absolute; left: 50%; width: 0.75rem; height: 0.75rem; margin-left: -0.375rem; rotate: 45deg; border-radius: 3px; background: var(--hue); }
 .trip-name { position: absolute; right: 100%; padding-right: 0.45rem; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; color: var(--fg); @media (width >= 900px) { font-size: 0.875rem; } }
 @media (width < 360px) { .trip-name, .once-name { font-size: 0.6875rem; letter-spacing: -0.01em; } }
 .trip-name[data-in] { right: auto; left: 0; padding: 0 0 0 0.65rem; }
 .trip-head-track { position: absolute; inset: 0 0 0 var(--side); overflow: hidden; pointer-events: none; }
-.trip-head { position: absolute; left: -1px; top: 1.2rem; bottom: 0; width: 2px; background: var(--accent); &::before { content: ""; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); } }
+.trip-head { position: absolute; left: -1px; top: 1.2rem; bottom: 0; width: 2px; background: var(--fg); &::before { content: ""; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 3px; background: var(--fg); } }
 
 .grade-strip {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--fg);

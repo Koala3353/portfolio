@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { month, monthName, pagesSites, peak, siteStats, TOTAL, tracks, years } from "@/data/initiative";
+import { month, monthName, repoStarts, peak, repoStats, TOTAL, tracks, years } from "@/data/initiative";
 import { useScrollFx } from "@/lib/useMotionOk";
 
 const pct = (n: number) => `${((n / TOTAL) * 100).toFixed(2)}%`;
@@ -26,7 +26,7 @@ export default function TimelineChart() {
           ))}
         </div>
         {tracks.map((t) => (
-          <div key={t.label} className="once-track">
+          <div key={t.label} data-type={t.type} className="once-track">
             <div className="once-head">
               <h3 className="font-medium">{t.label}</h3>
               <p className="mt-1 text-sm leading-snug text-muted">{t.summary}</p>
@@ -81,12 +81,12 @@ export default function TimelineChart() {
             </motion.ul>
           </div>
         ))}
-        <div className="once-track">
+        <div className="once-track" data-type="code">
           <div className="once-head">
-            <h3 className="font-medium">Websites on GitHub Pages</h3>
-            <p className="mt-1 text-sm leading-snug text-muted">One square for each site, in the month I started it</p>
+            <h3 className="font-medium">GitHub projects</h3>
+            <p className="mt-1 text-sm leading-snug text-muted">One square for each project, in the month I started it</p>
             <dl className="once-stats">
-              {siteStats.map((x) => (
+              {repoStats.map((x) => (
                 <div key={x.label}>
                   <dt>{x.label}</dt>
                   <dd>{x.value}</dd>
@@ -104,7 +104,7 @@ export default function TimelineChart() {
             viewport={{ once: true, amount: 0.3 }}
           >
             <span className="once-peak" style={{ left: pct(month(peak.at)), width: pct(1) }} />
-            {pagesSites.started.map((m) => (
+            {repoStarts.map((m) => (
               <motion.span key={m.at} variants={rise} className="once-stack" style={{ left: pct(month(m.at)), width: pct(1) }}>
                 {Array.from({ length: m.n }, (_, i) => (
                   <span key={i} />

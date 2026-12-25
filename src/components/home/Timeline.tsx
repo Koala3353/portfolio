@@ -2,7 +2,8 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { month, monthName, pagesSites, peak, TOTAL, tracks, years, type Item } from "@/data/initiative";
+import TimelineKey from "./TimelineKey";
+import { month, monthName, repoStarts, peak, TOTAL, tracks, years, type Item } from "@/data/initiative";
 
 /** Whether a bar of `months` is long enough to carry its own name; the rest have it to their left. */
 const fits = (name: string, months: number) => months >= Math.max(7, name.length * 0.3);
@@ -16,9 +17,9 @@ const span = (b: Item) => {
 // Awards are results, not something under way, so they stay out of the count.
 const all = tracks.flatMap((t) => t.items.filter((b) => b.end !== undefined || t.label === "Competitions").map(span));
 const runningIn = (m: number) => all.filter((s) => s.from <= m && m < s.to).length;
-/** The public sites from the latest month that had any, up to month `m`. */
-const newestSites = (m: number) => pagesSites.started.filter((s) => month(s.at) <= m && s.names.length).at(-1)?.names ?? [];
-const sitesBy = (m: number) => pagesSites.started.reduce((n, s) => n + (month(s.at) <= m ? s.n : 0), 0);
+/** The projects from the latest month that has names to show, up to month `m`. */
+const newestRepos = (m: number) => repoStarts.filter((s) => month(s.at) <= m && s.names.length).at(-1)?.names ?? [];
+const reposBy = (m: number) => repoStarts.reduce((n, s) => n + (month(s.at) <= m ? s.n : 0), 0);
 
 /**
  * The timeline as a full screen that stays put while you scroll: a line travels from 2021 to today, drawing
@@ -56,13 +57,14 @@ export default function Timeline() {
   const [now, setNow] = useState(START);
   useMotionValueEvent(at, "change", (m) => setNow(Math.min(TOTAL - 1, Math.floor(m))));
   const running = runningIn(now);
-  const newest = newestSites(now);
+  const newest = newestRepos(now);
 
   return (
     <div ref={ref} className="trip">
       <div className="trip-pin">
         <div className="trip-now" aria-hidden="true">
           <p className="trip-month" data-peak={now === month(peak.at) ? "" : undefined}>{monthName(now)}</p>
+          <TimelineKey className="trip-key-in" />
           <p className="trip-count">
             <span className="font-mono text-fg">{running}</span> {running === 1 ? "thing" : "things"} going on
           </p>
@@ -82,7 +84,7 @@ export default function Timeline() {
           {tracks.map((t) => {
             const rows = Math.max(...t.items.map((b) => b.row));
             return (
-              <div key={t.label} className="trip-lane" style={{ "--rows": rows } as React.CSSProperties}>
+              <div key={t.label} data-type={t.type} className="trip-lane" style={{ "--rows": rows } as React.CSSProperties}>
                 <h3 className="trip-label">{t.label}</h3>
                 <div className="trip-window">
                   <motion.div className="trip-canvas trip-grid" style={{ x: slide, width: full, "--year": `${unit * 12}px` } as never}>
@@ -96,15 +98,15 @@ export default function Timeline() {
             );
           })}
 
-          <div className="trip-lane trip-lane-sites">
+          <div className="trip-lane trip-lane-sites" data-type="code">
             <h3 className="trip-label">
-              Websites on GitHub Pages <span className="trip-sites">{sitesBy(now)}</span>
+              GitHub projects <span className="trip-sites">{reposBy(now)}</span>
             </h3>
             <p className="trip-newest" aria-hidden="true">{newest.join(", ")}</p>
             <div className="trip-window" aria-hidden="true">
               <motion.div className="trip-canvas trip-grid" style={{ x: slide, width: full, "--year": `${unit * 12}px` } as never}>
                 <motion.div className="trip-drawn" style={{ clipPath: clip }}>
-                  {pagesSites.started.map((m) => (
+                  {repoStarts.map((m) => (
                     <span key={m.at} className="once-stack" style={{ left: month(m.at) * unit, width: unit }}>
                       {Array.from({ length: m.n }, (_, i) => (
                         <span key={i} />

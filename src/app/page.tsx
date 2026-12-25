@@ -20,7 +20,7 @@ import BtnArrow from "@/components/ui/BtnArrow";
 import { basePath, pageUrl, site } from "@/lib/site";
 import { caseStudies, paths, workWithMe } from "@/data/home";
 import { projects, type Project } from "@/data/projects";
-import { publicSites } from "@/data/initiative";
+import { repos } from "@/data/initiative";
 import { testimonials } from "@/data/testimonials";
 
 export const metadata: Metadata = {
@@ -135,7 +135,7 @@ export default function HomePage() {
             I freelanced, competed and ran student teams while studying, and my grades held up.
           </p>
         </div>
-        <AtOnce projects={projects.filter((p) => publicSites.some((s) => s.slug === p.slug))} />
+        <AtOnce projects={projects.filter((p) => repos.some((r) => r.slug === p.slug))} />
       </section>
 
       {/* Selected work: real screenshots, one figure each */}
