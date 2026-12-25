@@ -5,7 +5,14 @@
  * Short bars have their name to the left, so on the scrolling timeline leave room for it after the previous item in the row.
  */
 /** `row` is the line within its group on the scrolling timeline, where items that don't collide share one. */
-export type Item = { name: string; start: string; end?: string | null; row: number };
+export type Item = {
+  name: string;
+  start: string;
+  end?: string | null;
+  row: number;
+  /** What it means to someone who doesn't know the organization, title or competition. Shown as the timeline reaches it. */
+  gloss?: { head: string; text: string };
+};
 /** `type` picks the group's colour ([data-type] in globals.css). */
 export type Track = { label: string; type: "school" | "work" | "contest" | "lead"; summary: string; items: Item[] };
 
@@ -18,9 +25,12 @@ export const tracks: Track[] = [
     summary: "Honors class, then an honors program at Ateneo",
     items: [
       { name: "High school honors class", start: "2021-01", end: "2025-06", row: 1 },
-      { name: "Ateneo, Management Engineering", start: "2025-07", end: null, row: 1 },
-      { name: "Director's List, top 150", start: "2025-03", row: 2 },
-      { name: "Archer Achiever, top 100", start: "2025-05", row: 3 },
+      { name: "Ateneo, Management Engineering", start: "2025-07", end: null, row: 1,
+        gloss: { head: "An honors degree program", text: "It combines business with math and operations. I'm a 3x Dean's Lister in it." } },
+      { name: "Director's List, top 150", start: "2025-03", row: 2,
+        gloss: { head: "Top 150 in the entrance exam", text: "Ateneo is one of the Philippines' top universities. This list goes to 150 of the people who take its exam." } },
+      { name: "Archer Achiever, top 100", start: "2025-05", row: 3,
+        gloss: { head: "Top 100 in the entrance exam", text: "The same kind of honor from De La Salle, another of the country's top universities." } },
       { name: "YES science award", start: "2025-10", row: 2 },
     ],
   },
@@ -29,16 +39,20 @@ export const tracks: Track[] = [
     type: "work",
     summary: "My own studio from age 13, then internships and consulting",
     items: [
-      { name: "Klick n Code, my own studio", start: "2021-03", end: "2026-04", row: 1 },
-      { name: "BetDEX Labs", start: "2022-06", end: "2022-07", row: 2 },
+      { name: "Klick n Code, my own studio", start: "2021-03", end: "2026-04", row: 1,
+        gloss: { head: "30+ paying clients", text: "A software studio I started at 13. The clients were in the US, UK and Singapore." } },
+      { name: "BetDEX Labs", start: "2022-06", end: "2022-07", row: 2,
+        gloss: { head: "Hired in high school", text: "A paid contract to build a bot for the company's community. It cut manual data work by 70%." } },
       { name: "SOBO, co-founder", start: "2024-04", end: "2024-04", row: 3 },
       { name: "TLB Kitchen", start: "2024-06", end: "2025-08", row: 2 },
       { name: "Horsepower Contractors", start: "2025-04", end: "2025-05", row: 3 },
       { name: "Primer Group internship", start: "2025-05", end: "2025-06", row: 4 },
       { name: "Amada Corporation", start: "2025-06", end: "2025-07", row: 5 },
-      { name: "GoRocky internship", start: "2026-01", end: "2026-04", row: 3 },
+      { name: "GoRocky internship", start: "2026-01", end: "2026-04", row: 3,
+        gloss: { head: "Leadership approved a new venture", text: "They used the financial model I built as an intern at this startup with German founders." } },
       { name: "Ritual Matcha, intern", start: "2026-03", end: "2026-07", row: 4 },
-      { name: "Ritual Matcha, systems consultant", start: "2026-07", end: null, row: 5 },
+      { name: "Ritual Matcha, systems consultant", start: "2026-07", end: null, row: 5,
+        gloss: { head: "From intern to in charge", text: "The founders had me lead the move off 10+ spreadsheets, at a supplier to 500+ cafés." } },
       { name: "E-Jeep Tracker, app developer", start: "2026-12", end: null, row: 2 },
     ],
   },
@@ -47,15 +61,23 @@ export const tracks: Track[] = [
     type: "contest",
     summary: "Robotics, hackathons and case competitions",
     items: [
-      { name: "FIRST LEGO League Philippines, 1st", start: "2024-02", row: 1 },
-      { name: "FIRST LEGO League Open European Championship, 7th", start: "2024-05", row: 2 },
+      { name: "FIRST LEGO League Philippines, 1st", start: "2024-02", row: 1,
+        gloss: { head: "1st place", text: "FIRST LEGO League is a robotics competition held around the world. This was the Philippine round." } },
+      { name: "FIRST LEGO League Open European Championship, 7th", start: "2024-05", row: 2,
+        gloss: { head: "7th place, in Norway", text: "An international robotics championship, against school teams from other countries." } },
       { name: "FIRST LEGO League Philippines, 5th", start: "2025-02", row: 3 },
-      { name: "Nestlé ACTS, Top 25", start: "2025-10", row: 1 },
-      { name: "Ship or Be Shipped, 2 bounties", start: "2025-12", row: 2 },
-      { name: "L'Oréal Brandstorm, Top 24", start: "2026-03", row: 3 },
-      { name: "FUSION, 1st runner-up", start: "2026-08", row: 1 },
-      { name: "Case Consilium, top 4%", start: "2026-09", row: 2 },
-      { name: "BPI DataWave, Top 5", start: "2026-11", row: 3 },
+      { name: "Nestlé ACTS, Top 25", start: "2025-10", row: 1,
+        gloss: { head: "Top 25 in the country", text: "A sustainability case competition run with Nestlé Philippines. I was the team leader." } },
+      { name: "Ship or Be Shipped, 2 bounties", start: "2025-12", row: 2,
+        gloss: { head: "Two wins, competing alone", text: "A 24-hour hackathon. The other teams had four people." } },
+      { name: "L'Oréal Brandstorm, Top 24", start: "2026-03", row: 3,
+        gloss: { head: "Top 24 of 5,000+ teams", text: "L'Oréal's student innovation competition runs worldwide. In the Philippine round, we were one of the youngest teams left." } },
+      { name: "FUSION, 1st runner-up", start: "2026-08", row: 1,
+        gloss: { head: "2nd place overall", text: "A marketing case competition. I led a team of first-timers against older university students." } },
+      { name: "Case Consilium, top 4%", start: "2026-09", row: 2,
+        gloss: { head: "Top 4% worldwide", text: "A strategy case competition with 5,861+ entrants. I led the team to the international semifinals." } },
+      { name: "BPI DataWave, Top 5", start: "2026-11", row: 3,
+        gloss: { head: "Top 5 of 200+ teams", text: "Run by one of the largest banks in the Philippines, which offered me a job for after graduation." } },
     ],
   },
   {
@@ -66,7 +88,8 @@ export const tracks: Track[] = [
       // Grade 11 (2023-24), then grade 12 (2024-25)
       { name: "Robotics team member", start: "2023-06", end: "2024-05", row: 1 },
       { name: "Herodotus Club Vice President", start: "2023-06", end: "2024-05", row: 2 },
-      { name: "Council Recreational Vice Chairman", start: "2023-06", end: "2024-05", row: 3 },
+      { name: "Council Recreational Vice Chairman", start: "2023-06", end: "2024-05", row: 3,
+        gloss: { head: "Student council and two clubs", text: "In my second-to-last year of high school I was on the council and vice president of two clubs, all at once." } },
       { name: "Computer Club Vice President", start: "2023-06", end: "2024-05", row: 4 },
       { name: "Grace Journal Layout Editor", start: "2023-06", end: "2024-05", row: 5 },
       { name: "Robotics team leader", start: "2024-06", end: "2025-06", row: 1 },
@@ -79,10 +102,13 @@ export const tracks: Track[] = [
       { name: "Celaball, recruitment committee", start: "2025-09", end: "2026-06", row: 6 },
       { name: "Ateneo Gabay, logistics head", start: "2025-11", end: "2026-04", row: 5 },
       { name: "ME Association, recruitment", start: "2026-06", end: "2026-10", row: 8 },
-      { name: "Celadon, Associate VP", start: "2026-06", end: null, row: 1 },
-      { name: "Recruitment Week, project manager", start: "2026-06", end: "2026-09", row: 7 },
+      { name: "Celadon, Associate VP", start: "2026-06", end: null, row: 1,
+        gloss: { head: "The highest role in the department", text: "An associate vice president runs a whole department of the organization. Mine had 17 people." } },
+      { name: "Recruitment Week, project manager", start: "2026-06", end: "2026-09", row: 7,
+        gloss: { head: "The highest role on the project", text: "A project manager here answers for all of it. I directed 44 people in 6 committees, and 832 members joined." } },
       { name: "Jade Business Summit, team head", start: "2026-07", end: null, row: 2 },
-      { name: "LEADS camp, recruitment head", start: "2026-09", end: null, row: 3 },
+      { name: "LEADS camp, recruitment head", start: "2026-09", end: null, row: 3,
+        gloss: { head: "A record 142 applicants", text: "I head one of the camp's teams, the one that brings people in. The year before, about 85 applied." } },
       { name: "ACSC, stage", start: "2026-09", end: null, row: 4 },
       { name: "TEDx, web head", start: "2026-11", end: null, row: 5 },
     ],
@@ -198,6 +224,10 @@ export const month = (ym: string) => {
   return (y - years[0]) * 12 + m - 1;
 };
 export const TOTAL = years.length * 12;
+/** Every item with an explanation, in the order the timeline reaches them. */
+export const glosses = tracks
+  .flatMap((t) => t.items.flatMap((b) => (b.gloss ? [{ ...b.gloss, name: b.name, type: t.type, from: month(b.start) }] : [])))
+  .sort((a, b) => a.from - b.from);
 /** "March 2026", from a month index. */
 export const monthName = (i: number) =>
   new Date(Date.UTC(years[0], i, 15)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });

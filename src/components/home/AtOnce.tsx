@@ -2,7 +2,7 @@
 
 import Reveal from "@/components/Reveal";
 import RichText from "@/components/RichText";
-import { examResults, grades, peak } from "@/data/initiative";
+import { examResults, glosses, grades, peak } from "@/data/initiative";
 import { usePinOk } from "@/lib/useMotionOk";
 import Timeline from "./Timeline";
 import TimelineChart from "./TimelineChart";
@@ -13,8 +13,23 @@ export default function AtOnce() {
   const pin = usePinOk();
   return (
     <>
-      <TimelineKey className={pin ? "trip-key-out" : ""} />
-      {pin ? <Timeline /> : <TimelineChart />}
+      <TimelineKey />
+      {pin ? (
+        <Timeline />
+      ) : (
+        <>
+          <TimelineChart />
+          <ul className="gloss-list" aria-label="What each one means">
+            {glosses.map((g) => (
+              <li key={g.name} className="gloss" data-type={g.type}>
+                <p className="gloss-name">{g.name}</p>
+                <p className="gloss-head">{g.head}</p>
+                <p className="gloss-text">{g.text}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <Reveal className="once-after">
         <p className="once-note">
           <span className="once-key" aria-hidden="true" />

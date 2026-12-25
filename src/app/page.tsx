@@ -12,6 +12,7 @@ import ScrollTitle from "@/components/motion/ScrollTitle";
 import ShotParallax from "@/components/motion/ShotParallax";
 import WordBand from "@/components/motion/WordBand";
 import LaneTabs from "@/components/home/LaneTabs";
+import Answers from "@/components/home/Answers";
 import AtOnce from "@/components/home/AtOnce";
 import OnStage from "@/components/home/OnStage";
 import ProblemFix from "@/components/projects/ProblemFix";
@@ -105,6 +106,16 @@ export default function HomePage() {
     <>
       <HomeHero />
 
+      {/* The answers a visitor came for, before anything they have to scroll through */}
+      <section aria-labelledby="answers-title" className="container-page pb-24 md:pb-32">
+        <div className="section-head">
+          <ScrollTitle slide id="answers-title">
+            What you&apos;d <span className="em-serif">ask</span>{" "}me first
+          </ScrollTitle>
+        </div>
+        <Answers />
+      </section>
+
       {/* The hook: initiative, one place at a time */}
       <section aria-labelledby="moves-title" className="container-page pb-24 md:pb-32">
         <div className="section-head">
@@ -121,6 +132,24 @@ export default function HomePage() {
         <Link href="/experience" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted link-underline">
           How each one happened <ArrowRight aria-hidden className="size-4" />
         </Link>
+      </section>
+
+      {/* A manager says the same thing */}
+      <section aria-label="What others say" className="container-page pb-24 md:pb-32">
+        <ScrollIn>
+            <figure className="quote-block">
+              <blockquote>&ldquo;{quote.excerpt}&rdquo;</blockquote>
+              <figcaption className="mt-5 text-sm text-muted">
+                <span className="font-medium text-fg">{quote.name}</span>, {quote.title}. {quote.relationship}.
+              </figcaption>
+              <Link
+                href="/testimonials"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
+              >
+                Read recommendations <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </figure>
+        </ScrollIn>
       </section>
 
       {/* All at once: the load he carried, and the grades that held */}
@@ -267,24 +296,6 @@ export default function HomePage() {
         >
           Every competition result <ArrowRight aria-hidden className="size-4" />
         </Link>
-      </section>
-
-      {/* One recommendation, set large */}
-      <section aria-label="What others say" className="container-page pb-24 md:pb-32">
-        <ScrollIn>
-            <figure className="quote-block">
-              <blockquote>&ldquo;{quote.excerpt}&rdquo;</blockquote>
-              <figcaption className="mt-5 text-sm text-muted">
-                <span className="font-medium text-fg">{quote.name}</span>, {quote.title}. {quote.relationship}.
-              </figcaption>
-              <Link
-                href="/testimonials"
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent link-underline"
-              >
-                Read recommendations <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </figure>
-        </ScrollIn>
       </section>
 
       {/* Work with me: client projects, second audience */}

@@ -173,3 +173,46 @@ export const paths = [
     work: ["kandama-market-entry-model", "for-you-delivery-model", "ceda-console", "he-venue-explorer"],
   },
 ] as const;
+
+/**
+ * What an employer, recruiter, student or stranger wants to know first, answered right under the hero. The short
+ * answer always shows; `more` opens on click. Facts restate src/data/experience.ts, services.ts and initiative.ts.
+ * RichText markup in `more`.
+ */
+export const answers: { ask: string; answer: string; more: string; see: string; href: string }[] = [
+  {
+    ask: "Do you take initiative?",
+    answer: "I bring it up first",
+    more: "I was an intern at Ritual Matcha when I told the founders __their spreadsheets were about to give out__. They *put me in charge* of the replacement. The LEADS camp portal and the Rose Sale's online shop also **started as my proposals**.",
+    see: "Six places I did this",
+    href: "#moves-title",
+  },
+  {
+    ask: "Can you solve problems?",
+    answer: "8 minutes, cut to 1",
+    more: "That's how long it takes Ritual Matcha to receive a delivery now. Purchase orders went from **a week to the same day**, and a payroll report at Amada from **a full day to under 20 minutes**. I __learn how the work is done first__, *then change it*.",
+    see: "Problems and what I built",
+    href: "#work-title",
+  },
+  {
+    ask: "Can you handle a lot at once?",
+    answer: "3.61 average, through all of it",
+    more: "In March 2026 I had **two internships, my own business, a national semifinal and three student projects** in the same month. I'm still a __3x Dean's Lister__ in *Management Engineering, an honors program*.",
+    see: "Everything on one timeline",
+    href: "#once-title",
+  },
+  {
+    ask: "Can you lead people?",
+    answer: "44 people, 6 committees",
+    more: "That was Recruitment Week, which brought in **832 members, up 24%**. I've also led a **17-person department**, and I've been __team leader in every case competition__ *I've entered*.",
+    see: "The teams on stage",
+    href: "#stage-title",
+  },
+  {
+    ask: "What are you looking for?",
+    answer: "Consulting, operations, analysis",
+    more: "Systems consulting, systems operations or business analysis, **remote and part-time, up to 20 hours a week** while I study. I graduate in 2029 and can go *full-time* then.",
+    see: "The roles, with proof for each",
+    href: "#paths-title",
+  },
+];
