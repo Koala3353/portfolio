@@ -189,7 +189,7 @@ export default function HomePage() {
         )}
 
         <div className="mt-5">
-        <DriftRow tablets className="grid gap-5 lg:grid-cols-4" label="selected work">
+        <DriftRow tablets toLeft className="grid gap-5 lg:grid-cols-4" label="selected work">
           {others.map((c) => (
             <li key={c.slug}>
               <ScrollIn className="h-full">

@@ -10,7 +10,7 @@ const SPEED = 28;
 const REST = 1500;
 
 /**
- * A list of cards. On phones it is one row that drifts left to right in an endless loop and stops while it is
+ * A list of cards. On phones it is one row that drifts in an endless loop (left to right, or right to left with `toLeft`) and stops while it is
  * hovered, pressed, swiped or focused. Larger screens get `className` (a grid); with reduced motion phones
  * keep the plain swipe row. Children are the <li> items.
  *
@@ -22,6 +22,7 @@ export default function DriftRow({
   className = "",
   label,
   tablets = false,
+  toLeft = false,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -29,6 +30,8 @@ export default function DriftRow({
   label: string;
   /** Keep drifting on tablets too, up to 1024px. */
   tablets?: boolean;
+  /** Drift right to left, so the next card comes in from the right. */
+  toLeft?: boolean;
 }) {
   const phone = useDriftOk();
   const upToLaptop = useWideDriftOk();
@@ -83,7 +86,7 @@ export default function DriftRow({
 
       const width = setWidth();
       if (!width) return;
-      pos -= SPEED * dt;
+      pos += (toLeft ? SPEED : -SPEED) * dt;
       while (pos < width) pos += width;
       while (pos >= width * 2) pos -= width;
       el.scrollLeft = pos;
@@ -131,7 +134,7 @@ export default function DriftRow({
       el.removeEventListener("touchend", lift);
       el.removeEventListener("touchcancel", lift);
     };
-  }, [drift]);
+  }, [drift, toLeft]);
 
   if (!drift) return <ul className={`swipe-row ${tablets ? "swipe-row-tablets " : ""}${className}`}>{children}</ul>;
 
