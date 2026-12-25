@@ -35,3 +35,6 @@ export const useScrollFx = () => useMedia(MOTION, true);
 const DRIFTS = [REDUCE, "(min-width: 640px)"];
 /** Whether a phone row may drift by itself. False from tablets up, where the same cards sit in a grid. */
 export const useDriftOk = () => useMedia(DRIFTS, false);
+const DRIFTS_WIDE = [REDUCE, "(min-width: 1024px)"];
+/** The same, for rows that keep drifting on tablets and only settle on laptops. */
+export const useWideDriftOk = () => useMedia(DRIFTS_WIDE, false);

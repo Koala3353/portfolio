@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Pause, Play } from "@phosphor-icons/react";
-import { useDriftOk } from "@/lib/useMotionOk";
+import { useDriftOk, useWideDriftOk } from "@/lib/useMotionOk";
 
 /** Pixels per second. Slow enough to read a caption as it passes. */
 const SPEED = 28;
@@ -21,13 +21,18 @@ export default function DriftRow({
   children,
   className = "",
   label,
+  tablets = false,
 }: {
   children: React.ReactNode;
   className?: string;
   /** What the row holds, for the pause button: "Pause the {label}". */
   label: string;
+  /** Keep drifting on tablets too, up to 1024px. */
+  tablets?: boolean;
 }) {
-  const drift = useDriftOk();
+  const phone = useDriftOk();
+  const upToLaptop = useWideDriftOk();
+  const drift = tablets ? upToLaptop : phone;
   const scroller = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [stopped, setStopped] = useState(false);
@@ -128,7 +133,7 @@ export default function DriftRow({
     };
   }, [drift]);
 
-  if (!drift) return <ul className={`swipe-row ${className}`}>{children}</ul>;
+  if (!drift) return <ul className={`swipe-row ${tablets ? "swipe-row-tablets " : ""}${className}`}>{children}</ul>;
 
   return (
     <div>
