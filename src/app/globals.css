@@ -246,7 +246,7 @@ html.lenis, html.lenis body { height: auto; }
 .reel [data-cascade] > *, .swipe-row [data-cascade] > * { animation: none !important; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
-.hero { padding-block: 1.5rem 4rem; @media (width >= 1024px) { padding-block: 2rem 6rem; } }
+.hero { padding-block: 1.5rem 8.5rem; @media (width >= 1024px) { padding-block: 2rem 6rem; } }
 .hero-grid {
   display: grid; gap: 2.5rem; padding-top: 1.5rem;
   @media (width >= 1024px) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 3rem; padding-top: 2.5rem; }
