@@ -22,6 +22,18 @@ export type ExperienceEntry = {
 
 const entries: ExperienceEntry[] = [
   {
+    role: "Digital Systems Architect", org: "adeli Academy", category: "work", type: "Part-time",
+    start: "2026-12", end: null,
+    about: "adeli Academy is a small consultancy that helps students in the Philippines get into universities in Canada and abroad. Its three co-founders take only a few students at a time.",
+    bullets: [
+      "Designed and built its new website, and I work with the founders on how it should work as well as how it looks",
+      "Run everything behind it: the booking and message forms, automatic emails, enquiry inbox and visitor dashboard",
+      "Organized the data families use to compare their options, including 539 programs at 31 Canadian universities, living costs, paid work terms and graduate salaries, with cost and salary figures taken from official sources",
+      "Handle how families find it, through Google, AI search and the rest of its online presence",
+    ],
+    tags: ["Systems design", "Google Apps Script", "Data", "SEO"],
+  },
+  {
     role: "Mobile Application Developer", org: "Ateneo E-Jeep Tracker", category: "work",
     start: "2026-12", end: null,
     about: "A student-built app that 300+ riders use every school day to see live positions and arrival times for Ateneo de Manila University's campus shuttles, so they can decide whether to wait at a stop or walk.",

@@ -53,6 +53,8 @@ export const tracks: Track[] = [
       { name: "Ritual Matcha, intern", start: "2026-03", end: "2026-07", row: 4 },
       { name: "Ritual Matcha, systems consultant", start: "2026-07", end: null, row: 5,
         gloss: { head: "From intern to in charge", text: "The founders had me lead the move off 10+ spreadsheets, at a supplier to 500+ cafés." } },
+      { name: "adeli Academy", start: "2026-12", end: null, row: 3,
+        gloss: { head: "I own the systems behind it", text: "The website, forms, data and search for a consultancy that helps Filipino students get into universities abroad." } },
       { name: "E-Jeep Tracker, app developer", start: "2026-12", end: null, row: 2 },
     ],
   },
