@@ -26,12 +26,13 @@ const entries: ExperienceEntry[] = [
     start: "2026-12", end: null,
     about: "adeli Academy is a boutique consultancy that helps Filipino students and their families apply to universities in Canada and abroad. Its three co-founders bring a record of 5,000+ students admitted and US$5M+ in scholarships.",
     bullets: [
-      "Designed and built the 17-page website for Filipino students, parents and master's applicants, shaping how it works directly with the three co-founders",
-      "Built the systems behind it, connecting booking and message forms, automatic emails, an enquiry inbox and a visitor dashboard",
-      "Organized 539 programs at 31 universities into one searchable offers list, and built comparison tools covering 53 universities in 6 countries and regions, living costs, co-op pay and graduate salaries",
+      "Audited the original site the way a student or parent would read it, then worked through audience, goals and proof with the three co-founders before designing anything",
+      "Structured the new 17-page site around the questions families need answered: where to apply, what it costs, when to start and whether studying abroad pays off, with separate paths for undergraduate and master's applicants",
+      "Turned 539 programs at 31 universities into one searchable list, and planned side-by-side comparisons of 53 universities, living costs, co-op pay and graduate salaries so families can weigh their options",
+      "Designed what happens after a family reaches out, linking the booking and message forms to automatic emails, an enquiry inbox and a visitor dashboard",
       "Lead how families find adeli online, across Google and AI search",
     ],
-    tags: ["Systems design", "Google Apps Script", "Data", "SEO"],
+    tags: ["Information architecture", "Systems design", "Data", "SEO"],
   },
   {
     role: "Mobile Application Developer", org: "Ateneo E-Jeep Tracker", category: "work",
