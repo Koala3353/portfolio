@@ -24,12 +24,12 @@ const entries: ExperienceEntry[] = [
   {
     role: "Digital Systems Architect", org: "adeli Academy", category: "work", type: "Part-time",
     start: "2026-12", end: null,
-    about: "adeli Academy is a small consultancy that helps students in the Philippines get into universities in Canada and abroad. Its three co-founders take only a few students at a time.",
+    about: "adeli Academy is a boutique consultancy that helps Filipino students and their families apply to universities in Canada and abroad. Its three co-founders bring a record of 5,000+ students admitted and US$5M+ in scholarships.",
     bullets: [
-      "Designed and built its new website, and I work with the founders on how it should work as well as how it looks",
-      "Run everything behind it: the booking and message forms, automatic emails, enquiry inbox and visitor dashboard",
-      "Organized the data families use to compare their options, including 539 programs at 31 Canadian universities, living costs, paid work terms and graduate salaries, with cost and salary figures taken from official sources",
-      "Handle how families find it, through Google, AI search and the rest of its online presence",
+      "Designed and built the 17-page website for Filipino students, parents and master's applicants, shaping how it works directly with the three co-founders",
+      "Built the systems behind it, connecting booking and message forms, automatic emails, an enquiry inbox and a visitor dashboard",
+      "Organized 539 programs at 31 universities into one searchable offers list, and built comparison tools covering 53 universities in 6 countries and regions, living costs, co-op pay and graduate salaries",
+      "Lead how families find adeli online, across Google and AI search",
     ],
     tags: ["Systems design", "Google Apps Script", "Data", "SEO"],
   },
